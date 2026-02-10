@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccq9FnMn.s 			page 1
+ARM GAS  /tmp/ccPglH1u.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccq9FnMn.s 			page 1
   28:Core/Src/gpio.c **** /*----------------------------------------------------------------------------*/
   29:Core/Src/gpio.c **** /* Configure GPIO                                                             */
   30:Core/Src/gpio.c **** /*----------------------------------------------------------------------------*/
-ARM GAS  /tmp/ccq9FnMn.s 			page 2
+ARM GAS  /tmp/ccPglH1u.s 			page 2
 
 
   31:Core/Src/gpio.c **** /* USER CODE BEGIN 1 */
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccq9FnMn.s 			page 1
   67              		.loc 1 46 3 view .LVU9
   68 0026 2246     		mov	r2, r4
   69 0028 4FF4E051 		mov	r1, #7168
-ARM GAS  /tmp/ccq9FnMn.s 			page 3
+ARM GAS  /tmp/ccPglH1u.s 			page 3
 
 
   70 002c 4FF09040 		mov	r0, #1207959552
@@ -171,14 +171,14 @@ ARM GAS  /tmp/ccq9FnMn.s 			page 1
  109              		.file 4 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Device/ST/STM32L
  110              		.file 5 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/I
  111              		.file 6 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/I
-ARM GAS  /tmp/ccq9FnMn.s 			page 4
+ARM GAS  /tmp/ccPglH1u.s 			page 4
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 gpio.c
-     /tmp/ccq9FnMn.s:21     .text.MX_GPIO_Init:00000000 $t
-     /tmp/ccq9FnMn.s:27     .text.MX_GPIO_Init:00000000 MX_GPIO_Init
-     /tmp/ccq9FnMn.s:101    .text.MX_GPIO_Init:00000050 $d
+     /tmp/ccPglH1u.s:21     .text.MX_GPIO_Init:00000000 $t
+     /tmp/ccPglH1u.s:27     .text.MX_GPIO_Init:00000000 MX_GPIO_Init
+     /tmp/ccPglH1u.s:101    .text.MX_GPIO_Init:00000050 $d
 
 UNDEFINED SYMBOLS
 HAL_GPIO_WritePin

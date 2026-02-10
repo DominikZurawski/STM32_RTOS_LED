@@ -193,22 +193,28 @@ void vApplicationStackOverflowHook(TaskHandle_t xTask, char *pcTaskName) {
 
 static void led_green_handler(void* parameters)
 {
+  TickType_t last_wakeup_time;
+  last_wakeup_time = xTaskGetTickCount();
+
   while(1)
   {
     SEGGER_SYSVIEW_PrintfTarget("Toggling green LED");
     HAL_GPIO_TogglePin(GPIOA, LED_GREEN_PIN);
     // Używamy vTaskDelay zamiast HAL_Delay dla multitaskingu!
-    vTaskDelay(pdMS_TO_TICKS(1000)); 
+    vTaskDelayUntil(&last_wakeup_time, pdMS_TO_TICKS(1000)); 
   }
 }
 
 static void led_orange_handler(void* parameters)
 {
+  TickType_t last_wakeup_time;
+  last_wakeup_time = xTaskGetTickCount();
+
   while(1)
   {
     SEGGER_SYSVIEW_PrintfTarget("Toggling orange LED");
     HAL_GPIO_TogglePin(GPIOA, LED_ORANGE_PIN);
-    vTaskDelay(pdMS_TO_TICKS(800)); 
+    vTaskDelayUntil(&last_wakeup_time, pdMS_TO_TICKS(800)); 
   }
 }
 
@@ -216,9 +222,12 @@ static void led_red_handler(void* parameters)
 {
   while(1)
   {
+    TickType_t last_wakeup_time;
+    last_wakeup_time = xTaskGetTickCount();
+
     SEGGER_SYSVIEW_PrintfTarget("Toggling red LED");
     HAL_GPIO_TogglePin(GPIOA, LED_RED_PIN);
-    vTaskDelay(pdMS_TO_TICKS(400)); 
+    vTaskDelayUntil(&last_wakeup_time, pdMS_TO_TICKS(400)); 
   }
 }
 /* USER CODE END 4 */
