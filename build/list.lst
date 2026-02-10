@@ -1,0 +1,602 @@
+ARM GAS  /tmp/ccoUeAJy.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"list.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/ThirdParty/FreeRTOS/list.c"
+  20              		.section	.text.vListInitialise,"ax",%progbits
+  21              		.align	1
+  22              		.global	vListInitialise
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	vListInitialise:
+  28              	.LVL0:
+  29              	.LFB5:
+   1:common/ThirdParty/FreeRTOS/list.c **** /*
+   2:common/ThirdParty/FreeRTOS/list.c ****  * FreeRTOS Kernel V11.1.0
+   3:common/ThirdParty/FreeRTOS/list.c ****  * Copyright (C) 2021 Amazon.com, Inc. or its affiliates. All Rights Reserved.
+   4:common/ThirdParty/FreeRTOS/list.c ****  *
+   5:common/ThirdParty/FreeRTOS/list.c ****  * SPDX-License-Identifier: MIT
+   6:common/ThirdParty/FreeRTOS/list.c ****  *
+   7:common/ThirdParty/FreeRTOS/list.c ****  * Permission is hereby granted, free of charge, to any person obtaining a copy of
+   8:common/ThirdParty/FreeRTOS/list.c ****  * this software and associated documentation files (the "Software"), to deal in
+   9:common/ThirdParty/FreeRTOS/list.c ****  * the Software without restriction, including without limitation the rights to
+  10:common/ThirdParty/FreeRTOS/list.c ****  * use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+  11:common/ThirdParty/FreeRTOS/list.c ****  * the Software, and to permit persons to whom the Software is furnished to do so,
+  12:common/ThirdParty/FreeRTOS/list.c ****  * subject to the following conditions:
+  13:common/ThirdParty/FreeRTOS/list.c ****  *
+  14:common/ThirdParty/FreeRTOS/list.c ****  * The above copyright notice and this permission notice shall be included in all
+  15:common/ThirdParty/FreeRTOS/list.c ****  * copies or substantial portions of the Software.
+  16:common/ThirdParty/FreeRTOS/list.c ****  *
+  17:common/ThirdParty/FreeRTOS/list.c ****  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  18:common/ThirdParty/FreeRTOS/list.c ****  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+  19:common/ThirdParty/FreeRTOS/list.c ****  * FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+  20:common/ThirdParty/FreeRTOS/list.c ****  * COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+  21:common/ThirdParty/FreeRTOS/list.c ****  * IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+  22:common/ThirdParty/FreeRTOS/list.c ****  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+  23:common/ThirdParty/FreeRTOS/list.c ****  *
+  24:common/ThirdParty/FreeRTOS/list.c ****  * https://www.FreeRTOS.org
+  25:common/ThirdParty/FreeRTOS/list.c ****  * https://github.com/FreeRTOS
+  26:common/ThirdParty/FreeRTOS/list.c ****  *
+  27:common/ThirdParty/FreeRTOS/list.c ****  */
+  28:common/ThirdParty/FreeRTOS/list.c **** 
+  29:common/ThirdParty/FreeRTOS/list.c **** 
+ARM GAS  /tmp/ccoUeAJy.s 			page 2
+
+
+  30:common/ThirdParty/FreeRTOS/list.c **** #include <stdlib.h>
+  31:common/ThirdParty/FreeRTOS/list.c **** 
+  32:common/ThirdParty/FreeRTOS/list.c **** /* Defining MPU_WRAPPERS_INCLUDED_FROM_API_FILE prevents task.h from redefining
+  33:common/ThirdParty/FreeRTOS/list.c ****  * all the API functions to use the MPU wrappers.  That should only be done when
+  34:common/ThirdParty/FreeRTOS/list.c ****  * task.h is included from an application file. */
+  35:common/ThirdParty/FreeRTOS/list.c **** #define MPU_WRAPPERS_INCLUDED_FROM_API_FILE
+  36:common/ThirdParty/FreeRTOS/list.c **** 
+  37:common/ThirdParty/FreeRTOS/list.c **** #include "FreeRTOS.h"
+  38:common/ThirdParty/FreeRTOS/list.c **** #include "list.h"
+  39:common/ThirdParty/FreeRTOS/list.c **** 
+  40:common/ThirdParty/FreeRTOS/list.c **** /* The MPU ports require MPU_WRAPPERS_INCLUDED_FROM_API_FILE to be
+  41:common/ThirdParty/FreeRTOS/list.c ****  * defined for the header files above, but not in this file, in order to
+  42:common/ThirdParty/FreeRTOS/list.c ****  * generate the correct privileged Vs unprivileged linkage and placement. */
+  43:common/ThirdParty/FreeRTOS/list.c **** #undef MPU_WRAPPERS_INCLUDED_FROM_API_FILE
+  44:common/ThirdParty/FreeRTOS/list.c **** 
+  45:common/ThirdParty/FreeRTOS/list.c **** /*-----------------------------------------------------------
+  46:common/ThirdParty/FreeRTOS/list.c **** * PUBLIC LIST API documented in list.h
+  47:common/ThirdParty/FreeRTOS/list.c **** *----------------------------------------------------------*/
+  48:common/ThirdParty/FreeRTOS/list.c **** 
+  49:common/ThirdParty/FreeRTOS/list.c **** void vListInitialise( List_t * const pxList )
+  50:common/ThirdParty/FreeRTOS/list.c **** {
+  30              		.loc 1 50 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		@ link register save eliminated.
+  51:common/ThirdParty/FreeRTOS/list.c ****     traceENTER_vListInitialise( pxList );
+  35              		.loc 1 51 41 view .LVU1
+  52:common/ThirdParty/FreeRTOS/list.c **** 
+  53:common/ThirdParty/FreeRTOS/list.c ****     /* The list structure contains a list item which is used to mark the
+  54:common/ThirdParty/FreeRTOS/list.c ****      * end of the list.  To initialise the list the list end is inserted
+  55:common/ThirdParty/FreeRTOS/list.c ****      * as the only list entry. */
+  56:common/ThirdParty/FreeRTOS/list.c ****     pxList->pxIndex = ( ListItem_t * ) &( pxList->xListEnd );
+  36              		.loc 1 56 5 view .LVU2
+  37              		.loc 1 56 40 is_stmt 0 view .LVU3
+  38 0000 00F10803 		add	r3, r0, #8
+  39              		.loc 1 56 21 view .LVU4
+  40 0004 4360     		str	r3, [r0, #4]
+  57:common/ThirdParty/FreeRTOS/list.c **** 
+  58:common/ThirdParty/FreeRTOS/list.c ****     listSET_FIRST_LIST_ITEM_INTEGRITY_CHECK_VALUE( &( pxList->xListEnd ) );
+  41              		.loc 1 58 75 is_stmt 1 view .LVU5
+  59:common/ThirdParty/FreeRTOS/list.c **** 
+  60:common/ThirdParty/FreeRTOS/list.c ****     /* The list end value is the highest possible value in the list to
+  61:common/ThirdParty/FreeRTOS/list.c ****      * ensure it remains at the end of the list. */
+  62:common/ThirdParty/FreeRTOS/list.c ****     pxList->xListEnd.xItemValue = portMAX_DELAY;
+  42              		.loc 1 62 5 view .LVU6
+  43              		.loc 1 62 33 is_stmt 0 view .LVU7
+  44 0006 4FF0FF32 		mov	r2, #-1
+  45 000a 8260     		str	r2, [r0, #8]
+  63:common/ThirdParty/FreeRTOS/list.c **** 
+  64:common/ThirdParty/FreeRTOS/list.c ****     /* The list end next and previous pointers point to itself so we know
+  65:common/ThirdParty/FreeRTOS/list.c ****      * when the list is empty. */
+  66:common/ThirdParty/FreeRTOS/list.c ****     pxList->xListEnd.pxNext = ( ListItem_t * ) &( pxList->xListEnd );
+  46              		.loc 1 66 5 is_stmt 1 view .LVU8
+  47              		.loc 1 66 29 is_stmt 0 view .LVU9
+  48 000c C360     		str	r3, [r0, #12]
+  67:common/ThirdParty/FreeRTOS/list.c ****     pxList->xListEnd.pxPrevious = ( ListItem_t * ) &( pxList->xListEnd );
+ARM GAS  /tmp/ccoUeAJy.s 			page 3
+
+
+  49              		.loc 1 67 5 is_stmt 1 view .LVU10
+  50              		.loc 1 67 33 is_stmt 0 view .LVU11
+  51 000e 0361     		str	r3, [r0, #16]
+  68:common/ThirdParty/FreeRTOS/list.c **** 
+  69:common/ThirdParty/FreeRTOS/list.c ****     /* Initialize the remaining fields of xListEnd when it is a proper ListItem_t */
+  70:common/ThirdParty/FreeRTOS/list.c ****     #if ( configUSE_MINI_LIST_ITEM == 0 )
+  71:common/ThirdParty/FreeRTOS/list.c ****     {
+  72:common/ThirdParty/FreeRTOS/list.c ****         pxList->xListEnd.pvOwner = NULL;
+  73:common/ThirdParty/FreeRTOS/list.c ****         pxList->xListEnd.pxContainer = NULL;
+  74:common/ThirdParty/FreeRTOS/list.c ****         listSET_SECOND_LIST_ITEM_INTEGRITY_CHECK_VALUE( &( pxList->xListEnd ) );
+  75:common/ThirdParty/FreeRTOS/list.c ****     }
+  76:common/ThirdParty/FreeRTOS/list.c ****     #endif
+  77:common/ThirdParty/FreeRTOS/list.c **** 
+  78:common/ThirdParty/FreeRTOS/list.c ****     pxList->uxNumberOfItems = ( UBaseType_t ) 0U;
+  52              		.loc 1 78 5 is_stmt 1 view .LVU12
+  53              		.loc 1 78 29 is_stmt 0 view .LVU13
+  54 0010 0023     		movs	r3, #0
+  55 0012 0360     		str	r3, [r0]
+  79:common/ThirdParty/FreeRTOS/list.c **** 
+  80:common/ThirdParty/FreeRTOS/list.c ****     /* Write known values into the list if
+  81:common/ThirdParty/FreeRTOS/list.c ****      * configUSE_LIST_DATA_INTEGRITY_CHECK_BYTES is set to 1. */
+  82:common/ThirdParty/FreeRTOS/list.c ****     listSET_LIST_INTEGRITY_CHECK_1_VALUE( pxList );
+  56              		.loc 1 82 51 is_stmt 1 view .LVU14
+  83:common/ThirdParty/FreeRTOS/list.c ****     listSET_LIST_INTEGRITY_CHECK_2_VALUE( pxList );
+  57              		.loc 1 83 51 view .LVU15
+  84:common/ThirdParty/FreeRTOS/list.c **** 
+  85:common/ThirdParty/FreeRTOS/list.c ****     traceRETURN_vListInitialise();
+  58              		.loc 1 85 34 view .LVU16
+  86:common/ThirdParty/FreeRTOS/list.c **** }
+  59              		.loc 1 86 1 is_stmt 0 view .LVU17
+  60 0014 7047     		bx	lr
+  61              		.cfi_endproc
+  62              	.LFE5:
+  64              		.section	.text.vListInitialiseItem,"ax",%progbits
+  65              		.align	1
+  66              		.global	vListInitialiseItem
+  67              		.syntax unified
+  68              		.thumb
+  69              		.thumb_func
+  71              	vListInitialiseItem:
+  72              	.LVL1:
+  73              	.LFB6:
+  87:common/ThirdParty/FreeRTOS/list.c **** /*-----------------------------------------------------------*/
+  88:common/ThirdParty/FreeRTOS/list.c **** 
+  89:common/ThirdParty/FreeRTOS/list.c **** void vListInitialiseItem( ListItem_t * const pxItem )
+  90:common/ThirdParty/FreeRTOS/list.c **** {
+  74              		.loc 1 90 1 is_stmt 1 view -0
+  75              		.cfi_startproc
+  76              		@ args = 0, pretend = 0, frame = 0
+  77              		@ frame_needed = 0, uses_anonymous_args = 0
+  78              		@ link register save eliminated.
+  91:common/ThirdParty/FreeRTOS/list.c ****     traceENTER_vListInitialiseItem( pxItem );
+  79              		.loc 1 91 45 view .LVU19
+  92:common/ThirdParty/FreeRTOS/list.c **** 
+  93:common/ThirdParty/FreeRTOS/list.c ****     /* Make sure the list item is not recorded as being on a list. */
+  94:common/ThirdParty/FreeRTOS/list.c ****     pxItem->pxContainer = NULL;
+  80              		.loc 1 94 5 view .LVU20
+ARM GAS  /tmp/ccoUeAJy.s 			page 4
+
+
+  81              		.loc 1 94 25 is_stmt 0 view .LVU21
+  82 0000 0023     		movs	r3, #0
+  83 0002 0361     		str	r3, [r0, #16]
+  95:common/ThirdParty/FreeRTOS/list.c **** 
+  96:common/ThirdParty/FreeRTOS/list.c ****     /* Write known values into the list item if
+  97:common/ThirdParty/FreeRTOS/list.c ****      * configUSE_LIST_DATA_INTEGRITY_CHECK_BYTES is set to 1. */
+  98:common/ThirdParty/FreeRTOS/list.c ****     listSET_FIRST_LIST_ITEM_INTEGRITY_CHECK_VALUE( pxItem );
+  84              		.loc 1 98 60 is_stmt 1 view .LVU22
+  99:common/ThirdParty/FreeRTOS/list.c ****     listSET_SECOND_LIST_ITEM_INTEGRITY_CHECK_VALUE( pxItem );
+  85              		.loc 1 99 61 view .LVU23
+ 100:common/ThirdParty/FreeRTOS/list.c **** 
+ 101:common/ThirdParty/FreeRTOS/list.c ****     traceRETURN_vListInitialiseItem();
+  86              		.loc 1 101 38 view .LVU24
+ 102:common/ThirdParty/FreeRTOS/list.c **** }
+  87              		.loc 1 102 1 is_stmt 0 view .LVU25
+  88 0004 7047     		bx	lr
+  89              		.cfi_endproc
+  90              	.LFE6:
+  92              		.section	.text.vListInsertEnd,"ax",%progbits
+  93              		.align	1
+  94              		.global	vListInsertEnd
+  95              		.syntax unified
+  96              		.thumb
+  97              		.thumb_func
+  99              	vListInsertEnd:
+ 100              	.LVL2:
+ 101              	.LFB7:
+ 103:common/ThirdParty/FreeRTOS/list.c **** /*-----------------------------------------------------------*/
+ 104:common/ThirdParty/FreeRTOS/list.c **** 
+ 105:common/ThirdParty/FreeRTOS/list.c **** void vListInsertEnd( List_t * const pxList,
+ 106:common/ThirdParty/FreeRTOS/list.c ****                      ListItem_t * const pxNewListItem )
+ 107:common/ThirdParty/FreeRTOS/list.c **** {
+ 102              		.loc 1 107 1 is_stmt 1 view -0
+ 103              		.cfi_startproc
+ 104              		@ args = 0, pretend = 0, frame = 0
+ 105              		@ frame_needed = 0, uses_anonymous_args = 0
+ 106              		@ link register save eliminated.
+ 108:common/ThirdParty/FreeRTOS/list.c ****     ListItem_t * const pxIndex = pxList->pxIndex;
+ 107              		.loc 1 108 5 view .LVU27
+ 108              		.loc 1 108 24 is_stmt 0 view .LVU28
+ 109 0000 4368     		ldr	r3, [r0, #4]
+ 110              	.LVL3:
+ 109:common/ThirdParty/FreeRTOS/list.c **** 
+ 110:common/ThirdParty/FreeRTOS/list.c ****     traceENTER_vListInsertEnd( pxList, pxNewListItem );
+ 111              		.loc 1 110 55 is_stmt 1 view .LVU29
+ 111:common/ThirdParty/FreeRTOS/list.c **** 
+ 112:common/ThirdParty/FreeRTOS/list.c ****     /* Only effective when configASSERT() is also defined, these tests may catch
+ 113:common/ThirdParty/FreeRTOS/list.c ****      * the list data structures being overwritten in memory.  They will not catch
+ 114:common/ThirdParty/FreeRTOS/list.c ****      * data errors caused by incorrect configuration or use of FreeRTOS. */
+ 115:common/ThirdParty/FreeRTOS/list.c ****     listTEST_LIST_INTEGRITY( pxList );
+ 112              		.loc 1 115 38 view .LVU30
+ 116:common/ThirdParty/FreeRTOS/list.c ****     listTEST_LIST_ITEM_INTEGRITY( pxNewListItem );
+ 113              		.loc 1 116 50 view .LVU31
+ 117:common/ThirdParty/FreeRTOS/list.c **** 
+ 118:common/ThirdParty/FreeRTOS/list.c ****     /* Insert a new list item into pxList, but rather than sort the list,
+ 119:common/ThirdParty/FreeRTOS/list.c ****      * makes the new list item the last item to be removed by a call to
+ 120:common/ThirdParty/FreeRTOS/list.c ****      * listGET_OWNER_OF_NEXT_ENTRY(). */
+ARM GAS  /tmp/ccoUeAJy.s 			page 5
+
+
+ 121:common/ThirdParty/FreeRTOS/list.c ****     pxNewListItem->pxNext = pxIndex;
+ 114              		.loc 1 121 5 view .LVU32
+ 115              		.loc 1 121 27 is_stmt 0 view .LVU33
+ 116 0002 4B60     		str	r3, [r1, #4]
+ 122:common/ThirdParty/FreeRTOS/list.c ****     pxNewListItem->pxPrevious = pxIndex->pxPrevious;
+ 117              		.loc 1 122 5 is_stmt 1 view .LVU34
+ 118              		.loc 1 122 40 is_stmt 0 view .LVU35
+ 119 0004 9A68     		ldr	r2, [r3, #8]
+ 120              		.loc 1 122 31 view .LVU36
+ 121 0006 8A60     		str	r2, [r1, #8]
+ 123:common/ThirdParty/FreeRTOS/list.c **** 
+ 124:common/ThirdParty/FreeRTOS/list.c ****     /* Only used during decision coverage testing. */
+ 125:common/ThirdParty/FreeRTOS/list.c ****     mtCOVERAGE_TEST_DELAY();
+ 122              		.loc 1 125 28 is_stmt 1 view .LVU37
+ 126:common/ThirdParty/FreeRTOS/list.c **** 
+ 127:common/ThirdParty/FreeRTOS/list.c ****     pxIndex->pxPrevious->pxNext = pxNewListItem;
+ 123              		.loc 1 127 5 view .LVU38
+ 124              		.loc 1 127 33 is_stmt 0 view .LVU39
+ 125 0008 5160     		str	r1, [r2, #4]
+ 128:common/ThirdParty/FreeRTOS/list.c ****     pxIndex->pxPrevious = pxNewListItem;
+ 126              		.loc 1 128 5 is_stmt 1 view .LVU40
+ 127              		.loc 1 128 25 is_stmt 0 view .LVU41
+ 128 000a 9960     		str	r1, [r3, #8]
+ 129:common/ThirdParty/FreeRTOS/list.c **** 
+ 130:common/ThirdParty/FreeRTOS/list.c ****     /* Remember which list the item is in. */
+ 131:common/ThirdParty/FreeRTOS/list.c ****     pxNewListItem->pxContainer = pxList;
+ 129              		.loc 1 131 5 is_stmt 1 view .LVU42
+ 130              		.loc 1 131 32 is_stmt 0 view .LVU43
+ 131 000c 0861     		str	r0, [r1, #16]
+ 132:common/ThirdParty/FreeRTOS/list.c **** 
+ 133:common/ThirdParty/FreeRTOS/list.c ****     ( pxList->uxNumberOfItems ) = ( UBaseType_t ) ( pxList->uxNumberOfItems + 1U );
+ 132              		.loc 1 133 5 is_stmt 1 view .LVU44
+ 133              		.loc 1 133 59 is_stmt 0 view .LVU45
+ 134 000e 0368     		ldr	r3, [r0]
+ 135              	.LVL4:
+ 136              		.loc 1 133 35 view .LVU46
+ 137 0010 0133     		adds	r3, r3, #1
+ 138              		.loc 1 133 33 view .LVU47
+ 139 0012 0360     		str	r3, [r0]
+ 134:common/ThirdParty/FreeRTOS/list.c **** 
+ 135:common/ThirdParty/FreeRTOS/list.c ****     traceRETURN_vListInsertEnd();
+ 140              		.loc 1 135 33 is_stmt 1 view .LVU48
+ 136:common/ThirdParty/FreeRTOS/list.c **** }
+ 141              		.loc 1 136 1 is_stmt 0 view .LVU49
+ 142 0014 7047     		bx	lr
+ 143              		.cfi_endproc
+ 144              	.LFE7:
+ 146              		.section	.text.vListInsert,"ax",%progbits
+ 147              		.align	1
+ 148              		.global	vListInsert
+ 149              		.syntax unified
+ 150              		.thumb
+ 151              		.thumb_func
+ 153              	vListInsert:
+ 154              	.LVL5:
+ 155              	.LFB8:
+ 137:common/ThirdParty/FreeRTOS/list.c **** /*-----------------------------------------------------------*/
+ARM GAS  /tmp/ccoUeAJy.s 			page 6
+
+
+ 138:common/ThirdParty/FreeRTOS/list.c **** 
+ 139:common/ThirdParty/FreeRTOS/list.c **** void vListInsert( List_t * const pxList,
+ 140:common/ThirdParty/FreeRTOS/list.c ****                   ListItem_t * const pxNewListItem )
+ 141:common/ThirdParty/FreeRTOS/list.c **** {
+ 156              		.loc 1 141 1 is_stmt 1 view -0
+ 157              		.cfi_startproc
+ 158              		@ args = 0, pretend = 0, frame = 0
+ 159              		@ frame_needed = 0, uses_anonymous_args = 0
+ 160              		@ link register save eliminated.
+ 161              		.loc 1 141 1 is_stmt 0 view .LVU51
+ 162 0000 10B4     		push	{r4}
+ 163              	.LCFI0:
+ 164              		.cfi_def_cfa_offset 4
+ 165              		.cfi_offset 4, -4
+ 166 0002 0246     		mov	r2, r0
+ 167 0004 0846     		mov	r0, r1
+ 168              	.LVL6:
+ 142:common/ThirdParty/FreeRTOS/list.c ****     ListItem_t * pxIterator;
+ 169              		.loc 1 142 5 is_stmt 1 view .LVU52
+ 143:common/ThirdParty/FreeRTOS/list.c ****     const TickType_t xValueOfInsertion = pxNewListItem->xItemValue;
+ 170              		.loc 1 143 5 view .LVU53
+ 171              		.loc 1 143 22 is_stmt 0 view .LVU54
+ 172 0006 D1F800C0 		ldr	ip, [r1]
+ 173              	.LVL7:
+ 144:common/ThirdParty/FreeRTOS/list.c **** 
+ 145:common/ThirdParty/FreeRTOS/list.c ****     traceENTER_vListInsert( pxList, pxNewListItem );
+ 174              		.loc 1 145 52 is_stmt 1 view .LVU55
+ 146:common/ThirdParty/FreeRTOS/list.c **** 
+ 147:common/ThirdParty/FreeRTOS/list.c ****     /* Only effective when configASSERT() is also defined, these tests may catch
+ 148:common/ThirdParty/FreeRTOS/list.c ****      * the list data structures being overwritten in memory.  They will not catch
+ 149:common/ThirdParty/FreeRTOS/list.c ****      * data errors caused by incorrect configuration or use of FreeRTOS. */
+ 150:common/ThirdParty/FreeRTOS/list.c ****     listTEST_LIST_INTEGRITY( pxList );
+ 175              		.loc 1 150 38 view .LVU56
+ 151:common/ThirdParty/FreeRTOS/list.c ****     listTEST_LIST_ITEM_INTEGRITY( pxNewListItem );
+ 176              		.loc 1 151 50 view .LVU57
+ 152:common/ThirdParty/FreeRTOS/list.c **** 
+ 153:common/ThirdParty/FreeRTOS/list.c ****     /* Insert the new list item into the list, sorted in xItemValue order.
+ 154:common/ThirdParty/FreeRTOS/list.c ****      *
+ 155:common/ThirdParty/FreeRTOS/list.c ****      * If the list already contains a list item with the same item value then the
+ 156:common/ThirdParty/FreeRTOS/list.c ****      * new list item should be placed after it.  This ensures that TCBs which are
+ 157:common/ThirdParty/FreeRTOS/list.c ****      * stored in ready lists (all of which have the same xItemValue value) get a
+ 158:common/ThirdParty/FreeRTOS/list.c ****      * share of the CPU.  However, if the xItemValue is the same as the back marker
+ 159:common/ThirdParty/FreeRTOS/list.c ****      * the iteration loop below will not end.  Therefore the value is checked
+ 160:common/ThirdParty/FreeRTOS/list.c ****      * first, and the algorithm slightly modified if necessary. */
+ 161:common/ThirdParty/FreeRTOS/list.c ****     if( xValueOfInsertion == portMAX_DELAY )
+ 177              		.loc 1 161 5 view .LVU58
+ 178              		.loc 1 161 7 is_stmt 0 view .LVU59
+ 179 000a BCF1FF3F 		cmp	ip, #-1
+ 180 000e 11D0     		beq	.L9
+ 162:common/ThirdParty/FreeRTOS/list.c ****     {
+ 163:common/ThirdParty/FreeRTOS/list.c ****         pxIterator = pxList->xListEnd.pxPrevious;
+ 164:common/ThirdParty/FreeRTOS/list.c ****     }
+ 165:common/ThirdParty/FreeRTOS/list.c ****     else
+ 166:common/ThirdParty/FreeRTOS/list.c ****     {
+ 167:common/ThirdParty/FreeRTOS/list.c ****         /* *** NOTE ***********************************************************
+ 168:common/ThirdParty/FreeRTOS/list.c ****         *  If you find your application is crashing here then likely causes are
+ 169:common/ThirdParty/FreeRTOS/list.c ****         *  listed below.  In addition see https://www.FreeRTOS.org/FAQHelp.html for
+ARM GAS  /tmp/ccoUeAJy.s 			page 7
+
+
+ 170:common/ThirdParty/FreeRTOS/list.c ****         *  more tips, and ensure configASSERT() is defined!
+ 171:common/ThirdParty/FreeRTOS/list.c ****         *  https://www.FreeRTOS.org/a00110.html#configASSERT
+ 172:common/ThirdParty/FreeRTOS/list.c ****         *
+ 173:common/ThirdParty/FreeRTOS/list.c ****         *   1) Stack overflow -
+ 174:common/ThirdParty/FreeRTOS/list.c ****         *      see https://www.FreeRTOS.org/Stacks-and-stack-overflow-checking.html
+ 175:common/ThirdParty/FreeRTOS/list.c ****         *   2) Incorrect interrupt priority assignment, especially on Cortex-M
+ 176:common/ThirdParty/FreeRTOS/list.c ****         *      parts where numerically high priority values denote low actual
+ 177:common/ThirdParty/FreeRTOS/list.c ****         *      interrupt priorities, which can seem counter intuitive.  See
+ 178:common/ThirdParty/FreeRTOS/list.c ****         *      https://www.FreeRTOS.org/RTOS-Cortex-M3-M4.html and the definition
+ 179:common/ThirdParty/FreeRTOS/list.c ****         *      of configMAX_SYSCALL_INTERRUPT_PRIORITY on
+ 180:common/ThirdParty/FreeRTOS/list.c ****         *      https://www.FreeRTOS.org/a00110.html
+ 181:common/ThirdParty/FreeRTOS/list.c ****         *   3) Calling an API function from within a critical section or when
+ 182:common/ThirdParty/FreeRTOS/list.c ****         *      the scheduler is suspended, or calling an API function that does
+ 183:common/ThirdParty/FreeRTOS/list.c ****         *      not end in "FromISR" from an interrupt.
+ 184:common/ThirdParty/FreeRTOS/list.c ****         *   4) Using a queue or semaphore before it has been initialised or
+ 185:common/ThirdParty/FreeRTOS/list.c ****         *      before the scheduler has been started (are interrupts firing
+ 186:common/ThirdParty/FreeRTOS/list.c ****         *      before vTaskStartScheduler() has been called?).
+ 187:common/ThirdParty/FreeRTOS/list.c ****         *   5) If the FreeRTOS port supports interrupt nesting then ensure that
+ 188:common/ThirdParty/FreeRTOS/list.c ****         *      the priority of the tick interrupt is at or below
+ 189:common/ThirdParty/FreeRTOS/list.c ****         *      configMAX_SYSCALL_INTERRUPT_PRIORITY.
+ 190:common/ThirdParty/FreeRTOS/list.c ****         **********************************************************************/
+ 191:common/ThirdParty/FreeRTOS/list.c **** 
+ 192:common/ThirdParty/FreeRTOS/list.c ****         for( pxIterator = ( ListItem_t * ) &( pxList->xListEnd ); pxIterator->pxNext->xItemValue <=
+ 181              		.loc 1 192 9 is_stmt 1 view .LVU60
+ 182              		.loc 1 192 25 is_stmt 0 view .LVU61
+ 183 0010 02F10803 		add	r3, r2, #8
+ 184              	.LVL8:
+ 185              	.L7:
+ 186              		.loc 1 192 98 is_stmt 1 discriminator 1 view .LVU62
+ 187 0014 1946     		mov	r1, r3
+ 188              		.loc 1 192 77 is_stmt 0 discriminator 1 view .LVU63
+ 189 0016 5B68     		ldr	r3, [r3, #4]
+ 190              	.LVL9:
+ 191              		.loc 1 192 98 discriminator 1 view .LVU64
+ 192 0018 1C68     		ldr	r4, [r3]
+ 193 001a 6445     		cmp	r4, ip
+ 194 001c FAD9     		bls	.L7
+ 195              	.L6:
+ 193:common/ThirdParty/FreeRTOS/list.c ****         {
+ 194:common/ThirdParty/FreeRTOS/list.c ****             /* There is nothing to do here, just iterating to the wanted
+ 195:common/ThirdParty/FreeRTOS/list.c ****              * insertion position. */
+ 196:common/ThirdParty/FreeRTOS/list.c ****         }
+ 197:common/ThirdParty/FreeRTOS/list.c ****     }
+ 198:common/ThirdParty/FreeRTOS/list.c **** 
+ 199:common/ThirdParty/FreeRTOS/list.c ****     pxNewListItem->pxNext = pxIterator->pxNext;
+ 196              		.loc 1 199 5 is_stmt 1 view .LVU65
+ 197              		.loc 1 199 39 is_stmt 0 view .LVU66
+ 198 001e 4B68     		ldr	r3, [r1, #4]
+ 199              		.loc 1 199 27 view .LVU67
+ 200 0020 4360     		str	r3, [r0, #4]
+ 200:common/ThirdParty/FreeRTOS/list.c ****     pxNewListItem->pxNext->pxPrevious = pxNewListItem;
+ 201              		.loc 1 200 5 is_stmt 1 view .LVU68
+ 202              		.loc 1 200 39 is_stmt 0 view .LVU69
+ 203 0022 9860     		str	r0, [r3, #8]
+ 201:common/ThirdParty/FreeRTOS/list.c ****     pxNewListItem->pxPrevious = pxIterator;
+ 204              		.loc 1 201 5 is_stmt 1 view .LVU70
+ 205              		.loc 1 201 31 is_stmt 0 view .LVU71
+ARM GAS  /tmp/ccoUeAJy.s 			page 8
+
+
+ 206 0024 8160     		str	r1, [r0, #8]
+ 202:common/ThirdParty/FreeRTOS/list.c ****     pxIterator->pxNext = pxNewListItem;
+ 207              		.loc 1 202 5 is_stmt 1 view .LVU72
+ 208              		.loc 1 202 24 is_stmt 0 view .LVU73
+ 209 0026 4860     		str	r0, [r1, #4]
+ 203:common/ThirdParty/FreeRTOS/list.c **** 
+ 204:common/ThirdParty/FreeRTOS/list.c ****     /* Remember which list the item is in.  This allows fast removal of the
+ 205:common/ThirdParty/FreeRTOS/list.c ****      * item later. */
+ 206:common/ThirdParty/FreeRTOS/list.c ****     pxNewListItem->pxContainer = pxList;
+ 210              		.loc 1 206 5 is_stmt 1 view .LVU74
+ 211              		.loc 1 206 32 is_stmt 0 view .LVU75
+ 212 0028 0261     		str	r2, [r0, #16]
+ 207:common/ThirdParty/FreeRTOS/list.c **** 
+ 208:common/ThirdParty/FreeRTOS/list.c ****     ( pxList->uxNumberOfItems ) = ( UBaseType_t ) ( pxList->uxNumberOfItems + 1U );
+ 213              		.loc 1 208 5 is_stmt 1 view .LVU76
+ 214              		.loc 1 208 59 is_stmt 0 view .LVU77
+ 215 002a 1368     		ldr	r3, [r2]
+ 216              		.loc 1 208 35 view .LVU78
+ 217 002c 0133     		adds	r3, r3, #1
+ 218              		.loc 1 208 33 view .LVU79
+ 219 002e 1360     		str	r3, [r2]
+ 209:common/ThirdParty/FreeRTOS/list.c **** 
+ 210:common/ThirdParty/FreeRTOS/list.c ****     traceRETURN_vListInsert();
+ 220              		.loc 1 210 30 is_stmt 1 view .LVU80
+ 211:common/ThirdParty/FreeRTOS/list.c **** }
+ 221              		.loc 1 211 1 is_stmt 0 view .LVU81
+ 222 0030 10BC     		pop	{r4}
+ 223              	.LCFI1:
+ 224              		.cfi_remember_state
+ 225              		.cfi_restore 4
+ 226              		.cfi_def_cfa_offset 0
+ 227 0032 7047     		bx	lr
+ 228              	.LVL10:
+ 229              	.L9:
+ 230              	.LCFI2:
+ 231              		.cfi_restore_state
+ 163:common/ThirdParty/FreeRTOS/list.c ****     }
+ 232              		.loc 1 163 9 is_stmt 1 view .LVU82
+ 163:common/ThirdParty/FreeRTOS/list.c ****     }
+ 233              		.loc 1 163 20 is_stmt 0 view .LVU83
+ 234 0034 1169     		ldr	r1, [r2, #16]
+ 235              	.LVL11:
+ 163:common/ThirdParty/FreeRTOS/list.c ****     }
+ 236              		.loc 1 163 20 view .LVU84
+ 237 0036 F2E7     		b	.L6
+ 238              		.cfi_endproc
+ 239              	.LFE8:
+ 241              		.section	.text.uxListRemove,"ax",%progbits
+ 242              		.align	1
+ 243              		.global	uxListRemove
+ 244              		.syntax unified
+ 245              		.thumb
+ 246              		.thumb_func
+ 248              	uxListRemove:
+ 249              	.LVL12:
+ 250              	.LFB9:
+ 212:common/ThirdParty/FreeRTOS/list.c **** /*-----------------------------------------------------------*/
+ARM GAS  /tmp/ccoUeAJy.s 			page 9
+
+
+ 213:common/ThirdParty/FreeRTOS/list.c **** 
+ 214:common/ThirdParty/FreeRTOS/list.c **** 
+ 215:common/ThirdParty/FreeRTOS/list.c **** UBaseType_t uxListRemove( ListItem_t * const pxItemToRemove )
+ 216:common/ThirdParty/FreeRTOS/list.c **** {
+ 251              		.loc 1 216 1 is_stmt 1 view -0
+ 252              		.cfi_startproc
+ 253              		@ args = 0, pretend = 0, frame = 0
+ 254              		@ frame_needed = 0, uses_anonymous_args = 0
+ 255              		@ link register save eliminated.
+ 217:common/ThirdParty/FreeRTOS/list.c ****     /* The list item knows which list it is in.  Obtain the list from the list
+ 218:common/ThirdParty/FreeRTOS/list.c ****      * item. */
+ 219:common/ThirdParty/FreeRTOS/list.c ****     List_t * const pxList = pxItemToRemove->pxContainer;
+ 256              		.loc 1 219 5 view .LVU86
+ 257              		.loc 1 219 20 is_stmt 0 view .LVU87
+ 258 0000 0369     		ldr	r3, [r0, #16]
+ 259              	.LVL13:
+ 220:common/ThirdParty/FreeRTOS/list.c **** 
+ 221:common/ThirdParty/FreeRTOS/list.c ****     traceENTER_uxListRemove( pxItemToRemove );
+ 260              		.loc 1 221 46 is_stmt 1 view .LVU88
+ 222:common/ThirdParty/FreeRTOS/list.c **** 
+ 223:common/ThirdParty/FreeRTOS/list.c ****     pxItemToRemove->pxNext->pxPrevious = pxItemToRemove->pxPrevious;
+ 261              		.loc 1 223 5 view .LVU89
+ 262              		.loc 1 223 19 is_stmt 0 view .LVU90
+ 263 0002 4168     		ldr	r1, [r0, #4]
+ 264              		.loc 1 223 56 view .LVU91
+ 265 0004 8268     		ldr	r2, [r0, #8]
+ 266              		.loc 1 223 40 view .LVU92
+ 267 0006 8A60     		str	r2, [r1, #8]
+ 224:common/ThirdParty/FreeRTOS/list.c ****     pxItemToRemove->pxPrevious->pxNext = pxItemToRemove->pxNext;
+ 268              		.loc 1 224 5 is_stmt 1 view .LVU93
+ 269              		.loc 1 224 56 is_stmt 0 view .LVU94
+ 270 0008 4168     		ldr	r1, [r0, #4]
+ 271              		.loc 1 224 40 view .LVU95
+ 272 000a 5160     		str	r1, [r2, #4]
+ 225:common/ThirdParty/FreeRTOS/list.c **** 
+ 226:common/ThirdParty/FreeRTOS/list.c ****     /* Only used during decision coverage testing. */
+ 227:common/ThirdParty/FreeRTOS/list.c ****     mtCOVERAGE_TEST_DELAY();
+ 273              		.loc 1 227 28 is_stmt 1 view .LVU96
+ 228:common/ThirdParty/FreeRTOS/list.c **** 
+ 229:common/ThirdParty/FreeRTOS/list.c ****     /* Make sure the index is left pointing to a valid item. */
+ 230:common/ThirdParty/FreeRTOS/list.c ****     if( pxList->pxIndex == pxItemToRemove )
+ 274              		.loc 1 230 5 view .LVU97
+ 275              		.loc 1 230 15 is_stmt 0 view .LVU98
+ 276 000c 5A68     		ldr	r2, [r3, #4]
+ 277              		.loc 1 230 7 view .LVU99
+ 278 000e 8242     		cmp	r2, r0
+ 279 0010 05D0     		beq	.L12
+ 280              	.L11:
+ 231:common/ThirdParty/FreeRTOS/list.c ****     {
+ 232:common/ThirdParty/FreeRTOS/list.c ****         pxList->pxIndex = pxItemToRemove->pxPrevious;
+ 233:common/ThirdParty/FreeRTOS/list.c ****     }
+ 234:common/ThirdParty/FreeRTOS/list.c ****     else
+ 235:common/ThirdParty/FreeRTOS/list.c ****     {
+ 236:common/ThirdParty/FreeRTOS/list.c ****         mtCOVERAGE_TEST_MARKER();
+ 281              		.loc 1 236 33 is_stmt 1 view .LVU100
+ 237:common/ThirdParty/FreeRTOS/list.c ****     }
+ 238:common/ThirdParty/FreeRTOS/list.c **** 
+ARM GAS  /tmp/ccoUeAJy.s 			page 10
+
+
+ 239:common/ThirdParty/FreeRTOS/list.c ****     pxItemToRemove->pxContainer = NULL;
+ 282              		.loc 1 239 5 view .LVU101
+ 283              		.loc 1 239 33 is_stmt 0 view .LVU102
+ 284 0012 0022     		movs	r2, #0
+ 285 0014 0261     		str	r2, [r0, #16]
+ 240:common/ThirdParty/FreeRTOS/list.c ****     ( pxList->uxNumberOfItems ) = ( UBaseType_t ) ( pxList->uxNumberOfItems - 1U );
+ 286              		.loc 1 240 5 is_stmt 1 view .LVU103
+ 287              		.loc 1 240 59 is_stmt 0 view .LVU104
+ 288 0016 1868     		ldr	r0, [r3]
+ 289              	.LVL14:
+ 290              		.loc 1 240 35 view .LVU105
+ 291 0018 0138     		subs	r0, r0, #1
+ 292              		.loc 1 240 33 view .LVU106
+ 293 001a 1860     		str	r0, [r3]
+ 241:common/ThirdParty/FreeRTOS/list.c **** 
+ 242:common/ThirdParty/FreeRTOS/list.c ****     traceRETURN_uxListRemove( pxList->uxNumberOfItems );
+ 294              		.loc 1 242 56 is_stmt 1 view .LVU107
+ 243:common/ThirdParty/FreeRTOS/list.c **** 
+ 244:common/ThirdParty/FreeRTOS/list.c ****     return pxList->uxNumberOfItems;
+ 295              		.loc 1 244 5 view .LVU108
+ 245:common/ThirdParty/FreeRTOS/list.c **** }
+ 296              		.loc 1 245 1 is_stmt 0 view .LVU109
+ 297 001c 7047     		bx	lr
+ 298              	.LVL15:
+ 299              	.L12:
+ 232:common/ThirdParty/FreeRTOS/list.c ****     }
+ 300              		.loc 1 232 9 is_stmt 1 view .LVU110
+ 232:common/ThirdParty/FreeRTOS/list.c ****     }
+ 301              		.loc 1 232 41 is_stmt 0 view .LVU111
+ 302 001e 8268     		ldr	r2, [r0, #8]
+ 232:common/ThirdParty/FreeRTOS/list.c ****     }
+ 303              		.loc 1 232 25 view .LVU112
+ 304 0020 5A60     		str	r2, [r3, #4]
+ 305 0022 F6E7     		b	.L11
+ 306              		.cfi_endproc
+ 307              	.LFE9:
+ 309              		.text
+ 310              	.Letext0:
+ 311              		.file 2 "/usr/arm-none-eabi/include/machine/_default_types.h"
+ 312              		.file 3 "/usr/arm-none-eabi/include/sys/_stdint.h"
+ 313              		.file 4 "common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h"
+ 314              		.file 5 "common/ThirdParty/FreeRTOS/include/list.h"
+ARM GAS  /tmp/ccoUeAJy.s 			page 11
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 list.c
+     /tmp/ccoUeAJy.s:21     .text.vListInitialise:00000000 $t
+     /tmp/ccoUeAJy.s:27     .text.vListInitialise:00000000 vListInitialise
+     /tmp/ccoUeAJy.s:65     .text.vListInitialiseItem:00000000 $t
+     /tmp/ccoUeAJy.s:71     .text.vListInitialiseItem:00000000 vListInitialiseItem
+     /tmp/ccoUeAJy.s:93     .text.vListInsertEnd:00000000 $t
+     /tmp/ccoUeAJy.s:99     .text.vListInsertEnd:00000000 vListInsertEnd
+     /tmp/ccoUeAJy.s:147    .text.vListInsert:00000000 $t
+     /tmp/ccoUeAJy.s:153    .text.vListInsert:00000000 vListInsert
+     /tmp/ccoUeAJy.s:242    .text.uxListRemove:00000000 $t
+     /tmp/ccoUeAJy.s:248    .text.uxListRemove:00000000 uxListRemove
+
+NO UNDEFINED SYMBOLS

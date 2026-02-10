@@ -1,0 +1,1021 @@
+ARM GAS  /tmp/cc2OV3I7.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"SEGGER_SYSVIEW_FreeRTOS.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c"
+  20              		.section	.text._cbGetTime,"ax",%progbits
+  21              		.align	1
+  22              		.syntax unified
+  23              		.thumb
+  24              		.thumb_func
+  26              	_cbGetTime:
+  27              	.LFB6:
+   1:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** /*********************************************************************
+   2:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *                    SEGGER Microcontroller GmbH                     *
+   3:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *                        The Embedded Experts                        *
+   4:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** **********************************************************************
+   5:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *                                                                    *
+   6:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *            (c) 1995 - 2024 SEGGER Microcontroller GmbH             *
+   7:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *                                                                    *
+   8:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *       www.segger.com     Support: support@segger.com               *
+   9:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *                                                                    *
+  10:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** **********************************************************************
+  11:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *                                                                    *
+  12:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *       SEGGER SystemView * Real-time application analysis           *
+  13:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *                                                                    *
+  14:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** **********************************************************************
+  15:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *                                                                    *
+  16:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** * All rights reserved.                                               *
+  17:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *                                                                    *
+  18:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** * SEGGER strongly recommends to not make any changes                 *
+  19:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** * to or modify the source code of this software in order to stay     *
+  20:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** * compatible with the SystemView and RTT protocol, and J-Link.       *
+  21:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *                                                                    *
+  22:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** * Redistribution and use in source and binary forms, with or         *
+  23:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** * without modification, are permitted provided that the following    *
+  24:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** * condition is met:                                                  *
+  25:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *                                                                    *
+  26:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** * o Redistributions of source code must retain the above copyright   *
+  27:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *   notice, this condition and the following disclaimer.             *
+  28:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *                                                                    *
+  29:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND             *
+  30:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** * CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,        *
+  31:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** * INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF           *
+ARM GAS  /tmp/cc2OV3I7.s 			page 2
+
+
+  32:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** * MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE           *
+  33:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** * DISCLAIMED. IN NO EVENT SHALL SEGGER Microcontroller BE LIABLE FOR *
+  34:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** * ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR           *
+  35:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT  *
+  36:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** * OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;    *
+  37:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** * OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF      *
+  38:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** * LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT          *
+  39:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE  *
+  40:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** * USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH   *
+  41:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** * DAMAGE.                                                            *
+  42:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *                                                                    *
+  43:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** **********************************************************************
+  44:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** -------------------------- END-OF-HEADER -----------------------------
+  45:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+  46:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** File    : SEGGER_SYSVIEW_FreeRTOS.c
+  47:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** Purpose : Interface between FreeRTOS and SystemView.
+  48:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** Revision: $Rev: 7947 $
+  49:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** */
+  50:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** #include "FreeRTOS.h"
+  51:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** #include "task.h"
+  52:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** #include "SEGGER_SYSVIEW.h"
+  53:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** #include "SEGGER_SYSVIEW_FreeRTOS.h"
+  54:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** #include "string.h" // Required for memset
+  55:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+  56:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+  57:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+  58:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** typedef struct SYSVIEW_FREERTOS_TASK_STATUS SYSVIEW_FREERTOS_TASK_STATUS;
+  59:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+  60:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** struct SYSVIEW_FREERTOS_TASK_STATUS {
+  61:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   U32         xHandle;
+  62:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   const char* pcTaskName;
+  63:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   unsigned    uxCurrentPriority;
+  64:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   U32         pxStack;
+  65:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   unsigned    uStackHighWaterMark;
+  66:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** };
+  67:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+  68:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** static SYSVIEW_FREERTOS_TASK_STATUS _aTasks[SYSVIEW_FREERTOS_MAX_NOF_TASKS];
+  69:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** static unsigned _NumTasks;
+  70:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+  71:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** /*********************************************************************
+  72:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *
+  73:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *       _cbSendTaskList()
+  74:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *
+  75:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *  Function description
+  76:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *    This function is part of the link between FreeRTOS and SYSVIEW.
+  77:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *    Called from SystemView when asked by the host, it uses SYSVIEW
+  78:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *    functions to send the entire task list to the host.
+  79:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** */
+  80:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** static void _cbSendTaskList(void) {
+  81:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   unsigned n;
+  82:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+  83:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   for (n = 0; n < _NumTasks; n++) {
+  84:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** #if INCLUDE_uxTaskGetStackHighWaterMark // Report Task Stack High Watermark
+  85:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     _aTasks[n].uStackHighWaterMark = uxTaskGetStackHighWaterMark((TaskHandle_t)_aTasks[n].xHandle);
+  86:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** #endif
+  87:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     SYSVIEW_SendTaskInfo((U32)_aTasks[n].xHandle, _aTasks[n].pcTaskName, (unsigned)_aTasks[n].uxCur
+  88:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   }
+ARM GAS  /tmp/cc2OV3I7.s 			page 3
+
+
+  89:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** }
+  90:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+  91:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** /*********************************************************************
+  92:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *
+  93:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *       _cbGetTime()
+  94:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *
+  95:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *  Function description
+  96:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *    This function is part of the link between FreeRTOS and SYSVIEW.
+  97:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *    Called from SystemView when asked by the host, returns the
+  98:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *    current system time in micro seconds.
+  99:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** */
+ 100:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** static U64 _cbGetTime(void) {
+  28              		.loc 1 100 29 view -0
+  29              		.cfi_startproc
+  30              		@ args = 0, pretend = 0, frame = 0
+  31              		@ frame_needed = 0, uses_anonymous_args = 0
+  32 0000 08B5     		push	{r3, lr}
+  33              	.LCFI0:
+  34              		.cfi_def_cfa_offset 8
+  35              		.cfi_offset 3, -8
+  36              		.cfi_offset 14, -4
+ 101:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   U64 Time;
+  37              		.loc 1 101 3 view .LVU1
+ 102:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** #if SYSVIEW_PORT_PROVIDES_CONTEXT_CHECK
+ 103:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   if (xPortIsInsideInterrupt() == pdTRUE) {
+ 104:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     Time = xTaskGetTickCountFromISR();
+ 105:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   } else {
+ 106:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     Time = xTaskGetTickCount();
+ 107:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   }
+ 108:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** #else
+ 109:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   Time = xTaskGetTickCountFromISR();
+  38              		.loc 1 109 3 view .LVU2
+  39              		.loc 1 109 10 is_stmt 0 view .LVU3
+  40 0002 FFF7FEFF 		bl	xTaskGetTickCountFromISR
+  41              	.LVL0:
+ 110:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** #endif
+ 111:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   Time *= portTICK_PERIOD_MS;
+  42              		.loc 1 111 3 is_stmt 1 view .LVU4
+ 112:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   Time *= 1000;
+  43              		.loc 1 112 3 view .LVU5
+  44              		.loc 1 112 8 is_stmt 0 view .LVU6
+  45 0006 C30E     		lsrs	r3, r0, #27
+  46 0008 4101     		lsls	r1, r0, #5
+  47 000a 091A     		subs	r1, r1, r0
+  48 000c 63F10003 		sbc	r3, r3, #0
+  49 0010 9B00     		lsls	r3, r3, #2
+  50 0012 43EA9173 		orr	r3, r3, r1, lsr #30
+  51 0016 8900     		lsls	r1, r1, #2
+  52 0018 0918     		adds	r1, r1, r0
+  53 001a 43F10003 		adc	r3, r3, #0
+  54 001e DB00     		lsls	r3, r3, #3
+  55              	.LVL1:
+ 113:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   return Time;
+  56              		.loc 1 113 3 is_stmt 1 view .LVU7
+ 114:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** }
+  57              		.loc 1 114 1 is_stmt 0 view .LVU8
+  58 0020 C800     		lsls	r0, r1, #3
+ARM GAS  /tmp/cc2OV3I7.s 			page 4
+
+
+  59 0022 43EA5171 		orr	r1, r3, r1, lsr #29
+  60              	.LVL2:
+  61              		.loc 1 114 1 view .LVU9
+  62 0026 08BD     		pop	{r3, pc}
+  63              		.cfi_endproc
+  64              	.LFE6:
+  66              		.section	.text.SYSVIEW_DeleteTask,"ax",%progbits
+  67              		.align	1
+  68              		.global	SYSVIEW_DeleteTask
+  69              		.syntax unified
+  70              		.thumb
+  71              		.thumb_func
+  73              	SYSVIEW_DeleteTask:
+  74              	.LVL3:
+  75              	.LFB9:
+ 115:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+ 116:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** /*********************************************************************
+ 117:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *
+ 118:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *       Global functions
+ 119:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *
+ 120:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** **********************************************************************
+ 121:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** */
+ 122:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** /*********************************************************************
+ 123:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *
+ 124:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *       SYSVIEW_AddTask()
+ 125:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *
+ 126:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *  Function description
+ 127:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *    Add a task to the internal list and record its information.
+ 128:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** */
+ 129:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** void SYSVIEW_AddTask(U32 xHandle, const char* pcTaskName, unsigned uxCurrentPriority, U32  pxStack,
+ 130:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   
+ 131:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   if (memcmp(pcTaskName, "IDLE", 5) == 0) {
+ 132:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     return;
+ 133:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   }
+ 134:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   
+ 135:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   if (_NumTasks >= SYSVIEW_FREERTOS_MAX_NOF_TASKS) {
+ 136:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     SEGGER_SYSVIEW_Warn("SYSTEMVIEW: Could not record task information. Maximum number of tasks rea
+ 137:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     return;
+ 138:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   }
+ 139:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+ 140:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   _aTasks[_NumTasks].xHandle = xHandle;
+ 141:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   _aTasks[_NumTasks].pcTaskName = pcTaskName;
+ 142:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   _aTasks[_NumTasks].uxCurrentPriority = uxCurrentPriority;
+ 143:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   _aTasks[_NumTasks].pxStack = pxStack;
+ 144:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   _aTasks[_NumTasks].uStackHighWaterMark = uStackHighWaterMark;
+ 145:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+ 146:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   _NumTasks++;
+ 147:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+ 148:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   SYSVIEW_SendTaskInfo(xHandle, pcTaskName,uxCurrentPriority, pxStack, uStackHighWaterMark);
+ 149:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+ 150:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** }
+ 151:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+ 152:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** /*********************************************************************
+ 153:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *
+ 154:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *       SYSVIEW_UpdateTask()
+ 155:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *
+ 156:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *  Function description
+ARM GAS  /tmp/cc2OV3I7.s 			page 5
+
+
+ 157:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *    Update a task in the internal list and record its information.
+ 158:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** */
+ 159:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** void SYSVIEW_UpdateTask(U32 xHandle, const char* pcTaskName, unsigned uxCurrentPriority, U32 pxStac
+ 160:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   unsigned n;
+ 161:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   
+ 162:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   if (memcmp(pcTaskName, "IDLE", 5) == 0) {
+ 163:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     return;
+ 164:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   }
+ 165:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+ 166:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   for (n = 0; n < _NumTasks; n++) {
+ 167:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     if (_aTasks[n].xHandle == xHandle) {
+ 168:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****       break;
+ 169:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     }
+ 170:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   }
+ 171:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   if (n < _NumTasks) {
+ 172:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     _aTasks[n].pcTaskName = pcTaskName;
+ 173:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     _aTasks[n].uxCurrentPriority = uxCurrentPriority;
+ 174:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     _aTasks[n].pxStack = pxStack;
+ 175:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     _aTasks[n].uStackHighWaterMark = uStackHighWaterMark;
+ 176:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+ 177:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     SYSVIEW_SendTaskInfo(xHandle, pcTaskName, uxCurrentPriority, pxStack, uStackHighWaterMark);
+ 178:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   } else {
+ 179:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     SYSVIEW_AddTask(xHandle, pcTaskName, uxCurrentPriority, pxStack, uStackHighWaterMark);
+ 180:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   }
+ 181:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** }
+ 182:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+ 183:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** /*********************************************************************
+ 184:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *
+ 185:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *       SYSVIEW_DeleteTask()
+ 186:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *
+ 187:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *  Function description
+ 188:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *    Delete a task from the internal list.
+ 189:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** */
+ 190:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** void SYSVIEW_DeleteTask(U32 xHandle) {
+  76              		.loc 1 190 38 is_stmt 1 view -0
+  77              		.cfi_startproc
+  78              		@ args = 0, pretend = 0, frame = 0
+  79              		@ frame_needed = 0, uses_anonymous_args = 0
+  80              		.loc 1 190 38 is_stmt 0 view .LVU11
+  81 0000 8446     		mov	ip, r0
+ 191:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   unsigned n;
+  82              		.loc 1 191 3 is_stmt 1 view .LVU12
+ 192:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   
+ 193:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   if (_NumTasks == 0) {
+  83              		.loc 1 193 3 view .LVU13
+  84              		.loc 1 193 17 is_stmt 0 view .LVU14
+  85 0002 264B     		ldr	r3, .L15
+  86 0004 1868     		ldr	r0, [r3]
+  87              	.LVL4:
+  88              		.loc 1 193 6 view .LVU15
+  89 0006 88B1     		cbz	r0, .L10
+ 194:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     return; // Early out
+ 195:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   }  
+ 196:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   for (n = 0; n < _NumTasks; n++) {
+  90              		.loc 1 196 10 view .LVU16
+  91 0008 0023     		movs	r3, #0
+  92              	.L5:
+ARM GAS  /tmp/cc2OV3I7.s 			page 6
+
+
+  93              	.LVL5:
+  94              		.loc 1 196 17 is_stmt 1 discriminator 1 view .LVU17
+  95 000a 9842     		cmp	r0, r3
+  96 000c 08D9     		bls	.L6
+ 197:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     if (_aTasks[n].xHandle == xHandle) {
+  97              		.loc 1 197 5 view .LVU18
+  98              		.loc 1 197 19 is_stmt 0 view .LVU19
+  99 000e 03EB8302 		add	r2, r3, r3, lsl #2
+ 100 0012 2349     		ldr	r1, .L15+4
+ 101 0014 51F82220 		ldr	r2, [r1, r2, lsl #2]
+ 102              		.loc 1 197 8 view .LVU20
+ 103 0018 6245     		cmp	r2, ip
+ 104 001a 01D0     		beq	.L6
+ 196:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     if (_aTasks[n].xHandle == xHandle) {
+ 105              		.loc 1 196 31 is_stmt 1 discriminator 2 view .LVU21
+ 106 001c 0133     		adds	r3, r3, #1
+ 107              	.LVL6:
+ 196:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     if (_aTasks[n].xHandle == xHandle) {
+ 108              		.loc 1 196 31 is_stmt 0 discriminator 2 view .LVU22
+ 109 001e F4E7     		b	.L5
+ 110              	.LVL7:
+ 111              	.L6:
+ 198:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****       break;
+ 199:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     }
+ 200:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   }
+ 201:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   if (n == (_NumTasks - 1)) {  
+ 112              		.loc 1 201 3 is_stmt 1 view .LVU23
+ 113              		.loc 1 201 23 is_stmt 0 view .LVU24
+ 114 0020 00F1FF3C 		add	ip, r0, #-1
+ 115              	.LVL8:
+ 116              		.loc 1 201 6 view .LVU25
+ 117 0024 9C45     		cmp	ip, r3
+ 118 0026 02D0     		beq	.L13
+ 202:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     //
+ 203:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     // Task is last item in list.
+ 204:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     // Simply zero the item and decrement number of tasks.
+ 205:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     //
+ 206:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     memset(&_aTasks[n], 0, sizeof(_aTasks[n]));
+ 207:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     _NumTasks--;
+ 208:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   } else if (n < _NumTasks) {
+ 119              		.loc 1 208 10 is_stmt 1 view .LVU26
+ 120              		.loc 1 208 13 is_stmt 0 view .LVU27
+ 121 0028 9842     		cmp	r0, r3
+ 122 002a 10D8     		bhi	.L14
+ 123              	.LVL9:
+ 124              	.L10:
+ 125              		.loc 1 208 13 view .LVU28
+ 126 002c 7047     		bx	lr
+ 127              	.LVL10:
+ 128              	.L13:
+ 206:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     _NumTasks--;
+ 129              		.loc 1 206 5 is_stmt 1 view .LVU29
+ 206:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     _NumTasks--;
+ 130              		.loc 1 206 12 is_stmt 0 view .LVU30
+ 131 002e 03EB8303 		add	r3, r3, r3, lsl #2
+ 132              	.LVL11:
+ 206:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     _NumTasks--;
+ARM GAS  /tmp/cc2OV3I7.s 			page 7
+
+
+ 133              		.loc 1 206 12 view .LVU31
+ 134 0032 1B48     		ldr	r0, .L15+4
+ 135 0034 00EB8301 		add	r1, r0, r3, lsl #2
+ 206:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     _NumTasks--;
+ 136              		.loc 1 206 5 view .LVU32
+ 137 0038 0022     		movs	r2, #0
+ 138 003a 40F82320 		str	r2, [r0, r3, lsl #2]	@ unaligned
+ 139 003e 4A60     		str	r2, [r1, #4]	@ unaligned
+ 140 0040 8A60     		str	r2, [r1, #8]	@ unaligned
+ 141 0042 CA60     		str	r2, [r1, #12]	@ unaligned
+ 142 0044 0A61     		str	r2, [r1, #16]	@ unaligned
+ 207:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   } else if (n < _NumTasks) {
+ 143              		.loc 1 207 5 is_stmt 1 view .LVU33
+ 207:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   } else if (n < _NumTasks) {
+ 144              		.loc 1 207 14 is_stmt 0 view .LVU34
+ 145 0046 154B     		ldr	r3, .L15
+ 146 0048 C3F800C0 		str	ip, [r3]
+ 147 004c 7047     		bx	lr
+ 148              	.LVL12:
+ 149              	.L14:
+ 190:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   unsigned n;
+ 150              		.loc 1 190 38 view .LVU35
+ 151 004e 30B5     		push	{r4, r5, lr}
+ 152              	.LCFI1:
+ 153              		.cfi_def_cfa_offset 12
+ 154              		.cfi_offset 4, -12
+ 155              		.cfi_offset 5, -8
+ 156              		.cfi_offset 14, -4
+ 209:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     //
+ 210:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     // Task is in the middle of the list.
+ 211:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     // Move last item to current position and decrement number of tasks.
+ 212:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     // Order of tasks does not really matter, so no need to move all following items.
+ 213:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     //
+ 214:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     _aTasks[n].xHandle             = _aTasks[_NumTasks - 1].xHandle;
+ 157              		.loc 1 214 5 is_stmt 1 view .LVU36
+ 158              		.loc 1 214 60 is_stmt 0 view .LVU37
+ 159 0050 DFF84CE0 		ldr	lr, .L15+4
+ 160 0054 0CEB8C02 		add	r2, ip, ip, lsl #2
+ 161 0058 9000     		lsls	r0, r2, #2
+ 162 005a 0EEB8202 		add	r2, lr, r2, lsl #2
+ 163              		.loc 1 214 36 view .LVU38
+ 164 005e 03EB8304 		add	r4, r3, r3, lsl #2
+ 165 0062 0EEB8401 		add	r1, lr, r4, lsl #2
+ 166 0066 5EF80050 		ldr	r5, [lr, r0]
+ 167 006a 4EF82450 		str	r5, [lr, r4, lsl #2]
+ 215:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     _aTasks[n].pcTaskName          = _aTasks[_NumTasks - 1].pcTaskName;
+ 168              		.loc 1 215 5 is_stmt 1 view .LVU39
+ 169              		.loc 1 215 36 is_stmt 0 view .LVU40
+ 170 006e 5468     		ldr	r4, [r2, #4]
+ 171 0070 4C60     		str	r4, [r1, #4]
+ 216:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     _aTasks[n].uxCurrentPriority   = _aTasks[_NumTasks - 1].uxCurrentPriority;
+ 172              		.loc 1 216 5 is_stmt 1 view .LVU41
+ 173              		.loc 1 216 36 is_stmt 0 view .LVU42
+ 174 0072 9468     		ldr	r4, [r2, #8]
+ 175 0074 8C60     		str	r4, [r1, #8]
+ 217:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     _aTasks[n].pxStack             = _aTasks[_NumTasks - 1].pxStack;
+ 176              		.loc 1 217 5 is_stmt 1 view .LVU43
+ARM GAS  /tmp/cc2OV3I7.s 			page 8
+
+
+ 177              		.loc 1 217 36 is_stmt 0 view .LVU44
+ 178 0076 D468     		ldr	r4, [r2, #12]
+ 179 0078 CC60     		str	r4, [r1, #12]
+ 218:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     _aTasks[n].uStackHighWaterMark = _aTasks[_NumTasks - 1].uStackHighWaterMark;
+ 180              		.loc 1 218 5 is_stmt 1 view .LVU45
+ 181              		.loc 1 218 60 is_stmt 0 view .LVU46
+ 182 007a 1169     		ldr	r1, [r2, #16]
+ 183              		.loc 1 218 36 view .LVU47
+ 184 007c 03EB8303 		add	r3, r3, r3, lsl #2
+ 185              	.LVL13:
+ 186              		.loc 1 218 36 view .LVU48
+ 187 0080 0EEB8303 		add	r3, lr, r3, lsl #2
+ 188 0084 1961     		str	r1, [r3, #16]
+ 219:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     memset(&_aTasks[_NumTasks - 1], 0, sizeof(_aTasks[_NumTasks - 1]));
+ 189              		.loc 1 219 5 is_stmt 1 view .LVU49
+ 190 0086 0023     		movs	r3, #0
+ 191 0088 4EF80030 		str	r3, [lr, r0]	@ unaligned
+ 192 008c 5360     		str	r3, [r2, #4]	@ unaligned
+ 193 008e 9360     		str	r3, [r2, #8]	@ unaligned
+ 194 0090 D360     		str	r3, [r2, #12]	@ unaligned
+ 195 0092 1361     		str	r3, [r2, #16]	@ unaligned
+ 220:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     _NumTasks--;
+ 196              		.loc 1 220 5 view .LVU50
+ 197              		.loc 1 220 14 is_stmt 0 view .LVU51
+ 198 0094 014B     		ldr	r3, .L15
+ 199 0096 C3F800C0 		str	ip, [r3]
+ 221:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   }
+ 222:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** }
+ 200              		.loc 1 222 1 view .LVU52
+ 201 009a 30BD     		pop	{r4, r5, pc}
+ 202              	.L16:
+ 203              		.align	2
+ 204              	.L15:
+ 205 009c 00000000 		.word	_NumTasks
+ 206 00a0 00000000 		.word	_aTasks
+ 207              		.cfi_endproc
+ 208              	.LFE9:
+ 210              		.section	.text.SYSVIEW_SendTaskInfo,"ax",%progbits
+ 211              		.align	1
+ 212              		.global	SYSVIEW_SendTaskInfo
+ 213              		.syntax unified
+ 214              		.thumb
+ 215              		.thumb_func
+ 217              	SYSVIEW_SendTaskInfo:
+ 218              	.LVL14:
+ 219              	.LFB10:
+ 223:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+ 224:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** /*********************************************************************
+ 225:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *
+ 226:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *       SYSVIEW_SendTaskInfo()
+ 227:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *
+ 228:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *  Function description
+ 229:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *    Record task information.
+ 230:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** */
+ 231:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** void SYSVIEW_SendTaskInfo(U32 TaskID, const char* sName, unsigned Prio, U32 StackBase, unsigned Sta
+ 220              		.loc 1 231 108 is_stmt 1 view -0
+ 221              		.cfi_startproc
+ARM GAS  /tmp/cc2OV3I7.s 			page 9
+
+
+ 222              		@ args = 4, pretend = 0, frame = 24
+ 223              		@ frame_needed = 0, uses_anonymous_args = 0
+ 224              		.loc 1 231 108 is_stmt 0 view .LVU54
+ 225 0000 00B5     		push	{lr}
+ 226              	.LCFI2:
+ 227              		.cfi_def_cfa_offset 4
+ 228              		.cfi_offset 14, -4
+ 229 0002 87B0     		sub	sp, sp, #28
+ 230              	.LCFI3:
+ 231              		.cfi_def_cfa_offset 32
+ 232 0004 8646     		mov	lr, r0
+ 233 0006 9C46     		mov	ip, r3
+ 232:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   SEGGER_SYSVIEW_TASKINFO TaskInfo;
+ 234              		.loc 1 232 3 is_stmt 1 view .LVU55
+ 233:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+ 234:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   memset(&TaskInfo, 0, sizeof(TaskInfo)); // Fill all elements with 0 to allow extending the struct
+ 235              		.loc 1 234 3 view .LVU56
+ 236 0008 6846     		mov	r0, sp
+ 237              	.LVL15:
+ 238              		.loc 1 234 3 is_stmt 0 view .LVU57
+ 239 000a 0023     		movs	r3, #0
+ 240              	.LVL16:
+ 241              		.loc 1 234 3 view .LVU58
+ 242 000c 0093     		str	r3, [sp]
+ 243 000e 0193     		str	r3, [sp, #4]
+ 244 0010 0293     		str	r3, [sp, #8]
+ 245 0012 0393     		str	r3, [sp, #12]
+ 246 0014 0493     		str	r3, [sp, #16]
+ 247 0016 0593     		str	r3, [sp, #20]
+ 235:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   TaskInfo.TaskID     = TaskID;
+ 248              		.loc 1 235 3 is_stmt 1 view .LVU59
+ 249              		.loc 1 235 23 is_stmt 0 view .LVU60
+ 250 0018 CDF800E0 		str	lr, [sp]
+ 236:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   TaskInfo.sName      = sName;
+ 251              		.loc 1 236 3 is_stmt 1 view .LVU61
+ 252              		.loc 1 236 23 is_stmt 0 view .LVU62
+ 253 001c 0191     		str	r1, [sp, #4]
+ 237:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   TaskInfo.Prio       = Prio;
+ 254              		.loc 1 237 3 is_stmt 1 view .LVU63
+ 255              		.loc 1 237 23 is_stmt 0 view .LVU64
+ 256 001e 0292     		str	r2, [sp, #8]
+ 238:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   TaskInfo.StackBase  = StackBase;
+ 257              		.loc 1 238 3 is_stmt 1 view .LVU65
+ 258              		.loc 1 238 23 is_stmt 0 view .LVU66
+ 259 0020 CDF80CC0 		str	ip, [sp, #12]
+ 239:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   TaskInfo.StackSize  = StackSize;
+ 260              		.loc 1 239 3 is_stmt 1 view .LVU67
+ 261              		.loc 1 239 23 is_stmt 0 view .LVU68
+ 262 0024 089B     		ldr	r3, [sp, #32]
+ 263 0026 0493     		str	r3, [sp, #16]
+ 240:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   SEGGER_SYSVIEW_SendTaskInfo(&TaskInfo);
+ 264              		.loc 1 240 3 is_stmt 1 view .LVU69
+ 265 0028 FFF7FEFF 		bl	SEGGER_SYSVIEW_SendTaskInfo
+ 266              	.LVL17:
+ 241:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** }
+ 267              		.loc 1 241 1 is_stmt 0 view .LVU70
+ 268 002c 07B0     		add	sp, sp, #28
+ARM GAS  /tmp/cc2OV3I7.s 			page 10
+
+
+ 269              	.LCFI4:
+ 270              		.cfi_def_cfa_offset 4
+ 271              		@ sp needed
+ 272 002e 00BD     		pop	{pc}
+ 273              		.loc 1 241 1 view .LVU71
+ 274              		.cfi_endproc
+ 275              	.LFE10:
+ 277              		.section	.rodata.SYSVIEW_AddTask.str1.4,"aMS",%progbits,1
+ 278              		.align	2
+ 279              	.LC0:
+ 280 0000 49444C45 		.ascii	"IDLE\000"
+ 280      00
+ 281 0005 000000   		.align	2
+ 282              	.LC1:
+ 283 0008 53595354 		.ascii	"SYSTEMVIEW: Could not record task information. Maxi"
+ 283      454D5649 
+ 283      45573A20 
+ 283      436F756C 
+ 283      64206E6F 
+ 284 003b 6D756D20 		.ascii	"mum number of tasks reached.\000"
+ 284      6E756D62 
+ 284      6572206F 
+ 284      66207461 
+ 284      736B7320 
+ 285              		.section	.text.SYSVIEW_AddTask,"ax",%progbits
+ 286              		.align	1
+ 287              		.global	SYSVIEW_AddTask
+ 288              		.syntax unified
+ 289              		.thumb
+ 290              		.thumb_func
+ 292              	SYSVIEW_AddTask:
+ 293              	.LVL18:
+ 294              	.LFB7:
+ 129:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   
+ 295              		.loc 1 129 131 is_stmt 1 view -0
+ 296              		.cfi_startproc
+ 297              		@ args = 4, pretend = 0, frame = 0
+ 298              		@ frame_needed = 0, uses_anonymous_args = 0
+ 129:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   
+ 299              		.loc 1 129 131 is_stmt 0 view .LVU73
+ 300 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+ 301              	.LCFI5:
+ 302              		.cfi_def_cfa_offset 20
+ 303              		.cfi_offset 4, -20
+ 304              		.cfi_offset 5, -16
+ 305              		.cfi_offset 6, -12
+ 306              		.cfi_offset 7, -8
+ 307              		.cfi_offset 14, -4
+ 308 0002 83B0     		sub	sp, sp, #12
+ 309              	.LCFI6:
+ 310              		.cfi_def_cfa_offset 32
+ 311 0004 0446     		mov	r4, r0
+ 312 0006 0846     		mov	r0, r1
+ 313              	.LVL19:
+ 129:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   
+ 314              		.loc 1 129 131 view .LVU74
+ 315 0008 0D46     		mov	r5, r1
+ARM GAS  /tmp/cc2OV3I7.s 			page 11
+
+
+ 316 000a 1646     		mov	r6, r2
+ 317 000c 1F46     		mov	r7, r3
+ 131:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     return;
+ 318              		.loc 1 131 3 is_stmt 1 view .LVU75
+ 131:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     return;
+ 319              		.loc 1 131 7 is_stmt 0 view .LVU76
+ 320 000e 0522     		movs	r2, #5
+ 321              	.LVL20:
+ 131:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     return;
+ 322              		.loc 1 131 7 view .LVU77
+ 323 0010 1249     		ldr	r1, .L24
+ 324              	.LVL21:
+ 131:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     return;
+ 325              		.loc 1 131 7 view .LVU78
+ 326 0012 FFF7FEFF 		bl	memcmp
+ 327              	.LVL22:
+ 131:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     return;
+ 328              		.loc 1 131 6 discriminator 1 view .LVU79
+ 329 0016 D8B1     		cbz	r0, .L19
+ 135:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     SEGGER_SYSVIEW_Warn("SYSTEMVIEW: Could not record task information. Maximum number of tasks rea
+ 330              		.loc 1 135 3 is_stmt 1 view .LVU80
+ 135:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     SEGGER_SYSVIEW_Warn("SYSTEMVIEW: Could not record task information. Maximum number of tasks rea
+ 331              		.loc 1 135 17 is_stmt 0 view .LVU81
+ 332 0018 114B     		ldr	r3, .L24+4
+ 333 001a 1A68     		ldr	r2, [r3]
+ 135:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     SEGGER_SYSVIEW_Warn("SYSTEMVIEW: Could not record task information. Maximum number of tasks rea
+ 334              		.loc 1 135 6 view .LVU82
+ 335 001c 072A     		cmp	r2, #7
+ 336 001e 19D8     		bhi	.L23
+ 140:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   _aTasks[_NumTasks].pcTaskName = pcTaskName;
+ 337              		.loc 1 140 3 is_stmt 1 view .LVU83
+ 140:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   _aTasks[_NumTasks].pcTaskName = pcTaskName;
+ 338              		.loc 1 140 30 is_stmt 0 view .LVU84
+ 339 0020 104B     		ldr	r3, .L24+8
+ 340 0022 02EB8200 		add	r0, r2, r2, lsl #2
+ 341 0026 03EB8001 		add	r1, r3, r0, lsl #2
+ 342 002a 43F82040 		str	r4, [r3, r0, lsl #2]
+ 141:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   _aTasks[_NumTasks].uxCurrentPriority = uxCurrentPriority;
+ 343              		.loc 1 141 3 is_stmt 1 view .LVU85
+ 141:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   _aTasks[_NumTasks].uxCurrentPriority = uxCurrentPriority;
+ 344              		.loc 1 141 33 is_stmt 0 view .LVU86
+ 345 002e 2846     		mov	r0, r5
+ 346 0030 4D60     		str	r5, [r1, #4]
+ 142:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   _aTasks[_NumTasks].pxStack = pxStack;
+ 347              		.loc 1 142 3 is_stmt 1 view .LVU87
+ 142:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   _aTasks[_NumTasks].pxStack = pxStack;
+ 348              		.loc 1 142 40 is_stmt 0 view .LVU88
+ 349 0032 8E60     		str	r6, [r1, #8]
+ 143:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   _aTasks[_NumTasks].uStackHighWaterMark = uStackHighWaterMark;
+ 350              		.loc 1 143 3 is_stmt 1 view .LVU89
+ 143:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   _aTasks[_NumTasks].uStackHighWaterMark = uStackHighWaterMark;
+ 351              		.loc 1 143 30 is_stmt 0 view .LVU90
+ 352 0034 CF60     		str	r7, [r1, #12]
+ 144:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+ 353              		.loc 1 144 3 is_stmt 1 view .LVU91
+ 144:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+ 354              		.loc 1 144 42 is_stmt 0 view .LVU92
+ARM GAS  /tmp/cc2OV3I7.s 			page 12
+
+
+ 355 0036 089B     		ldr	r3, [sp, #32]
+ 356 0038 0B61     		str	r3, [r1, #16]
+ 146:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+ 357              		.loc 1 146 3 is_stmt 1 view .LVU93
+ 146:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+ 358              		.loc 1 146 12 is_stmt 0 view .LVU94
+ 359 003a 0132     		adds	r2, r2, #1
+ 360 003c 084B     		ldr	r3, .L24+4
+ 361 003e 1A60     		str	r2, [r3]
+ 148:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+ 362              		.loc 1 148 3 is_stmt 1 view .LVU95
+ 363 0040 089B     		ldr	r3, [sp, #32]
+ 364 0042 0093     		str	r3, [sp]
+ 365 0044 3B46     		mov	r3, r7
+ 366 0046 3246     		mov	r2, r6
+ 367 0048 0146     		mov	r1, r0
+ 368 004a 2046     		mov	r0, r4
+ 369 004c FFF7FEFF 		bl	SYSVIEW_SendTaskInfo
+ 370              	.LVL23:
+ 371              	.L19:
+ 150:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+ 372              		.loc 1 150 1 is_stmt 0 view .LVU96
+ 373 0050 03B0     		add	sp, sp, #12
+ 374              	.LCFI7:
+ 375              		.cfi_remember_state
+ 376              		.cfi_def_cfa_offset 20
+ 377              		@ sp needed
+ 378 0052 F0BD     		pop	{r4, r5, r6, r7, pc}
+ 379              	.LVL24:
+ 380              	.L23:
+ 381              	.LCFI8:
+ 382              		.cfi_restore_state
+ 136:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     return;
+ 383              		.loc 1 136 5 is_stmt 1 view .LVU97
+ 384 0054 0448     		ldr	r0, .L24+12
+ 385 0056 FFF7FEFF 		bl	SEGGER_SYSVIEW_Warn
+ 386              	.LVL25:
+ 137:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   }
+ 387              		.loc 1 137 5 view .LVU98
+ 388 005a F9E7     		b	.L19
+ 389              	.L25:
+ 390              		.align	2
+ 391              	.L24:
+ 392 005c 00000000 		.word	.LC0
+ 393 0060 00000000 		.word	_NumTasks
+ 394 0064 00000000 		.word	_aTasks
+ 395 0068 08000000 		.word	.LC1
+ 396              		.cfi_endproc
+ 397              	.LFE7:
+ 399              		.section	.text.SYSVIEW_UpdateTask,"ax",%progbits
+ 400              		.align	1
+ 401              		.global	SYSVIEW_UpdateTask
+ 402              		.syntax unified
+ 403              		.thumb
+ 404              		.thumb_func
+ 406              	SYSVIEW_UpdateTask:
+ 407              	.LVL26:
+ARM GAS  /tmp/cc2OV3I7.s 			page 13
+
+
+ 408              	.LFB8:
+ 159:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   unsigned n;
+ 409              		.loc 1 159 133 view -0
+ 410              		.cfi_startproc
+ 411              		@ args = 4, pretend = 0, frame = 0
+ 412              		@ frame_needed = 0, uses_anonymous_args = 0
+ 159:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   unsigned n;
+ 413              		.loc 1 159 133 is_stmt 0 view .LVU100
+ 414 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+ 415              	.LCFI9:
+ 416              		.cfi_def_cfa_offset 20
+ 417              		.cfi_offset 4, -20
+ 418              		.cfi_offset 5, -16
+ 419              		.cfi_offset 6, -12
+ 420              		.cfi_offset 7, -8
+ 421              		.cfi_offset 14, -4
+ 422 0002 83B0     		sub	sp, sp, #12
+ 423              	.LCFI10:
+ 424              		.cfi_def_cfa_offset 32
+ 425 0004 0446     		mov	r4, r0
+ 426 0006 0846     		mov	r0, r1
+ 427              	.LVL27:
+ 159:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   unsigned n;
+ 428              		.loc 1 159 133 view .LVU101
+ 429 0008 0D46     		mov	r5, r1
+ 430 000a 1646     		mov	r6, r2
+ 431 000c 1F46     		mov	r7, r3
+ 160:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   
+ 432              		.loc 1 160 3 is_stmt 1 view .LVU102
+ 162:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     return;
+ 433              		.loc 1 162 3 view .LVU103
+ 162:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     return;
+ 434              		.loc 1 162 7 is_stmt 0 view .LVU104
+ 435 000e 0522     		movs	r2, #5
+ 436              	.LVL28:
+ 162:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     return;
+ 437              		.loc 1 162 7 view .LVU105
+ 438 0010 1949     		ldr	r1, .L33
+ 439              	.LVL29:
+ 162:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     return;
+ 440              		.loc 1 162 7 view .LVU106
+ 441 0012 FFF7FEFF 		bl	memcmp
+ 442              	.LVL30:
+ 162:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     return;
+ 443              		.loc 1 162 6 discriminator 1 view .LVU107
+ 444 0016 18B3     		cbz	r0, .L26
+ 166:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     if (_aTasks[n].xHandle == xHandle) {
+ 445              		.loc 1 166 10 view .LVU108
+ 446 0018 4FF0000C 		mov	ip, #0
+ 447              	.L28:
+ 448              	.LVL31:
+ 166:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     if (_aTasks[n].xHandle == xHandle) {
+ 449              		.loc 1 166 17 is_stmt 1 discriminator 1 view .LVU109
+ 450 001c 174B     		ldr	r3, .L33+4
+ 451 001e 1B68     		ldr	r3, [r3]
+ 452 0020 6345     		cmp	r3, ip
+ 453 0022 09D9     		bls	.L29
+ARM GAS  /tmp/cc2OV3I7.s 			page 14
+
+
+ 167:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****       break;
+ 454              		.loc 1 167 5 view .LVU110
+ 167:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****       break;
+ 455              		.loc 1 167 19 is_stmt 0 view .LVU111
+ 456 0024 0CEB8C0E 		add	lr, ip, ip, lsl #2
+ 457 0028 154A     		ldr	r2, .L33+8
+ 458 002a 52F82E20 		ldr	r2, [r2, lr, lsl #2]
+ 167:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****       break;
+ 459              		.loc 1 167 8 view .LVU112
+ 460 002e A242     		cmp	r2, r4
+ 461 0030 02D0     		beq	.L29
+ 166:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     if (_aTasks[n].xHandle == xHandle) {
+ 462              		.loc 1 166 31 is_stmt 1 discriminator 2 view .LVU113
+ 463 0032 0CF1010C 		add	ip, ip, #1
+ 464              	.LVL32:
+ 166:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     if (_aTasks[n].xHandle == xHandle) {
+ 465              		.loc 1 166 31 is_stmt 0 discriminator 2 view .LVU114
+ 466 0036 F1E7     		b	.L28
+ 467              	.LVL33:
+ 468              	.L29:
+ 171:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     _aTasks[n].pcTaskName = pcTaskName;
+ 469              		.loc 1 171 3 is_stmt 1 view .LVU115
+ 171:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     _aTasks[n].pcTaskName = pcTaskName;
+ 470              		.loc 1 171 6 is_stmt 0 view .LVU116
+ 471 0038 6345     		cmp	r3, ip
+ 472 003a 13D9     		bls	.L31
+ 172:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     _aTasks[n].uxCurrentPriority = uxCurrentPriority;
+ 473              		.loc 1 172 5 is_stmt 1 view .LVU117
+ 172:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     _aTasks[n].uxCurrentPriority = uxCurrentPriority;
+ 474              		.loc 1 172 27 is_stmt 0 view .LVU118
+ 475 003c 104A     		ldr	r2, .L33+8
+ 476 003e 0CEB8C03 		add	r3, ip, ip, lsl #2
+ 477 0042 02EB8303 		add	r3, r2, r3, lsl #2
+ 478 0046 2946     		mov	r1, r5
+ 479 0048 5D60     		str	r5, [r3, #4]
+ 173:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     _aTasks[n].pxStack = pxStack;
+ 480              		.loc 1 173 5 is_stmt 1 view .LVU119
+ 173:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     _aTasks[n].pxStack = pxStack;
+ 481              		.loc 1 173 34 is_stmt 0 view .LVU120
+ 482 004a 9E60     		str	r6, [r3, #8]
+ 174:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     _aTasks[n].uStackHighWaterMark = uStackHighWaterMark;
+ 483              		.loc 1 174 5 is_stmt 1 view .LVU121
+ 174:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     _aTasks[n].uStackHighWaterMark = uStackHighWaterMark;
+ 484              		.loc 1 174 24 is_stmt 0 view .LVU122
+ 485 004c DF60     		str	r7, [r3, #12]
+ 175:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+ 486              		.loc 1 175 5 is_stmt 1 view .LVU123
+ 175:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+ 487              		.loc 1 175 36 is_stmt 0 view .LVU124
+ 488 004e 1A46     		mov	r2, r3
+ 489 0050 089B     		ldr	r3, [sp, #32]
+ 490 0052 1361     		str	r3, [r2, #16]
+ 177:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   } else {
+ 491              		.loc 1 177 5 is_stmt 1 view .LVU125
+ 492 0054 0093     		str	r3, [sp]
+ 493 0056 3B46     		mov	r3, r7
+ 494 0058 3246     		mov	r2, r6
+ARM GAS  /tmp/cc2OV3I7.s 			page 15
+
+
+ 495 005a 2046     		mov	r0, r4
+ 496 005c FFF7FEFF 		bl	SYSVIEW_SendTaskInfo
+ 497              	.LVL34:
+ 498              	.L26:
+ 181:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+ 499              		.loc 1 181 1 is_stmt 0 view .LVU126
+ 500 0060 03B0     		add	sp, sp, #12
+ 501              	.LCFI11:
+ 502              		.cfi_remember_state
+ 503              		.cfi_def_cfa_offset 20
+ 504              		@ sp needed
+ 505 0062 F0BD     		pop	{r4, r5, r6, r7, pc}
+ 506              	.LVL35:
+ 507              	.L31:
+ 508              	.LCFI12:
+ 509              		.cfi_restore_state
+ 179:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   }
+ 510              		.loc 1 179 5 is_stmt 1 view .LVU127
+ 511 0064 089B     		ldr	r3, [sp, #32]
+ 512 0066 0093     		str	r3, [sp]
+ 513 0068 3B46     		mov	r3, r7
+ 514 006a 3246     		mov	r2, r6
+ 515 006c 2946     		mov	r1, r5
+ 516 006e 2046     		mov	r0, r4
+ 517 0070 FFF7FEFF 		bl	SYSVIEW_AddTask
+ 518              	.LVL36:
+ 179:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   }
+ 519              		.loc 1 179 5 is_stmt 0 view .LVU128
+ 520 0074 F4E7     		b	.L26
+ 521              	.L34:
+ 522 0076 00BF     		.align	2
+ 523              	.L33:
+ 524 0078 00000000 		.word	.LC0
+ 525 007c 00000000 		.word	_NumTasks
+ 526 0080 00000000 		.word	_aTasks
+ 527              		.cfi_endproc
+ 528              	.LFE8:
+ 530              		.section	.text._cbSendTaskList,"ax",%progbits
+ 531              		.align	1
+ 532              		.syntax unified
+ 533              		.thumb
+ 534              		.thumb_func
+ 536              	_cbSendTaskList:
+ 537              	.LFB5:
+  80:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   unsigned n;
+ 538              		.loc 1 80 35 is_stmt 1 view -0
+ 539              		.cfi_startproc
+ 540              		@ args = 0, pretend = 0, frame = 0
+ 541              		@ frame_needed = 0, uses_anonymous_args = 0
+ 542 0000 30B5     		push	{r4, r5, lr}
+ 543              	.LCFI13:
+ 544              		.cfi_def_cfa_offset 12
+ 545              		.cfi_offset 4, -12
+ 546              		.cfi_offset 5, -8
+ 547              		.cfi_offset 14, -4
+ 548 0002 83B0     		sub	sp, sp, #12
+ 549              	.LCFI14:
+ARM GAS  /tmp/cc2OV3I7.s 			page 16
+
+
+ 550              		.cfi_def_cfa_offset 24
+  81:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+ 551              		.loc 1 81 3 view .LVU130
+  83:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** #if INCLUDE_uxTaskGetStackHighWaterMark // Report Task Stack High Watermark
+ 552              		.loc 1 83 3 view .LVU131
+ 553              	.LVL37:
+  83:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** #if INCLUDE_uxTaskGetStackHighWaterMark // Report Task Stack High Watermark
+ 554              		.loc 1 83 10 is_stmt 0 view .LVU132
+ 555 0004 0024     		movs	r4, #0
+  83:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** #if INCLUDE_uxTaskGetStackHighWaterMark // Report Task Stack High Watermark
+ 556              		.loc 1 83 3 view .LVU133
+ 557 0006 12E0     		b	.L36
+ 558              	.LVL38:
+ 559              	.L37:
+  87:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   }
+ 560              		.loc 1 87 5 is_stmt 1 view .LVU134
+ 561 0008 0C48     		ldr	r0, .L39
+ 562 000a 04EB840E 		add	lr, r4, r4, lsl #2
+ 563 000e 00EB8E0C 		add	ip, r0, lr, lsl #2
+ 564 0012 DCF80C30 		ldr	r3, [ip, #12]
+ 565 0016 DCF80820 		ldr	r2, [ip, #8]
+ 566 001a DCF80410 		ldr	r1, [ip, #4]
+ 567 001e 50F82E00 		ldr	r0, [r0, lr, lsl #2]
+ 568 0022 DCF81050 		ldr	r5, [ip, #16]
+ 569 0026 0095     		str	r5, [sp]
+ 570 0028 FFF7FEFF 		bl	SYSVIEW_SendTaskInfo
+ 571              	.LVL39:
+  83:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** #if INCLUDE_uxTaskGetStackHighWaterMark // Report Task Stack High Watermark
+ 572              		.loc 1 83 31 discriminator 3 view .LVU135
+ 573 002c 0134     		adds	r4, r4, #1
+ 574              	.LVL40:
+ 575              	.L36:
+  83:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** #if INCLUDE_uxTaskGetStackHighWaterMark // Report Task Stack High Watermark
+ 576              		.loc 1 83 17 discriminator 1 view .LVU136
+ 577 002e 044B     		ldr	r3, .L39+4
+ 578 0030 1B68     		ldr	r3, [r3]
+ 579 0032 A342     		cmp	r3, r4
+ 580 0034 E8D8     		bhi	.L37
+  89:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+ 581              		.loc 1 89 1 is_stmt 0 view .LVU137
+ 582 0036 03B0     		add	sp, sp, #12
+ 583              	.LCFI15:
+ 584              		.cfi_def_cfa_offset 12
+ 585              		@ sp needed
+ 586 0038 30BD     		pop	{r4, r5, pc}
+ 587              	.LVL41:
+ 588              	.L40:
+  89:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
+ 589              		.loc 1 89 1 view .LVU138
+ 590 003a 00BF     		.align	2
+ 591              	.L39:
+ 592 003c 00000000 		.word	_aTasks
+ 593 0040 00000000 		.word	_NumTasks
+ 594              		.cfi_endproc
+ 595              	.LFE5:
+ 597              		.global	SYSVIEW_X_OS_TraceAPI
+ 598              		.section	.rodata.SYSVIEW_X_OS_TraceAPI,"a"
+ARM GAS  /tmp/cc2OV3I7.s 			page 17
+
+
+ 599              		.align	2
+ 602              	SYSVIEW_X_OS_TraceAPI:
+ 603 0000 00000000 		.word	_cbGetTime
+ 604 0004 00000000 		.word	_cbSendTaskList
+ 605              		.section	.bss._NumTasks,"aw",%nobits
+ 606              		.align	2
+ 609              	_NumTasks:
+ 610 0000 00000000 		.space	4
+ 611              		.section	.bss._aTasks,"aw",%nobits
+ 612              		.align	2
+ 615              	_aTasks:
+ 616 0000 00000000 		.space	160
+ 616      00000000 
+ 616      00000000 
+ 616      00000000 
+ 616      00000000 
+ 617              		.text
+ 618              	.Letext0:
+ 619              		.file 2 "/usr/arm-none-eabi/include/machine/_default_types.h"
+ 620              		.file 3 "/usr/arm-none-eabi/include/sys/_stdint.h"
+ 621              		.file 4 "common/ThirdParty/Segger/SEGGER/SEGGER_SYSVIEW.h"
+ 622              		.file 5 "common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h"
+ 623              		.file 6 "/usr/arm-none-eabi/include/string.h"
+ 624              		.file 7 "common/ThirdParty/FreeRTOS/include/task.h"
+ARM GAS  /tmp/cc2OV3I7.s 			page 18
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 SEGGER_SYSVIEW_FreeRTOS.c
+     /tmp/cc2OV3I7.s:21     .text._cbGetTime:00000000 $t
+     /tmp/cc2OV3I7.s:26     .text._cbGetTime:00000000 _cbGetTime
+     /tmp/cc2OV3I7.s:67     .text.SYSVIEW_DeleteTask:00000000 $t
+     /tmp/cc2OV3I7.s:73     .text.SYSVIEW_DeleteTask:00000000 SYSVIEW_DeleteTask
+     /tmp/cc2OV3I7.s:205    .text.SYSVIEW_DeleteTask:0000009c $d
+     /tmp/cc2OV3I7.s:609    .bss._NumTasks:00000000 _NumTasks
+     /tmp/cc2OV3I7.s:615    .bss._aTasks:00000000 _aTasks
+     /tmp/cc2OV3I7.s:211    .text.SYSVIEW_SendTaskInfo:00000000 $t
+     /tmp/cc2OV3I7.s:217    .text.SYSVIEW_SendTaskInfo:00000000 SYSVIEW_SendTaskInfo
+     /tmp/cc2OV3I7.s:278    .rodata.SYSVIEW_AddTask.str1.4:00000000 $d
+     /tmp/cc2OV3I7.s:286    .text.SYSVIEW_AddTask:00000000 $t
+     /tmp/cc2OV3I7.s:292    .text.SYSVIEW_AddTask:00000000 SYSVIEW_AddTask
+     /tmp/cc2OV3I7.s:392    .text.SYSVIEW_AddTask:0000005c $d
+     /tmp/cc2OV3I7.s:400    .text.SYSVIEW_UpdateTask:00000000 $t
+     /tmp/cc2OV3I7.s:406    .text.SYSVIEW_UpdateTask:00000000 SYSVIEW_UpdateTask
+     /tmp/cc2OV3I7.s:524    .text.SYSVIEW_UpdateTask:00000078 $d
+     /tmp/cc2OV3I7.s:531    .text._cbSendTaskList:00000000 $t
+     /tmp/cc2OV3I7.s:536    .text._cbSendTaskList:00000000 _cbSendTaskList
+     /tmp/cc2OV3I7.s:592    .text._cbSendTaskList:0000003c $d
+     /tmp/cc2OV3I7.s:602    .rodata.SYSVIEW_X_OS_TraceAPI:00000000 SYSVIEW_X_OS_TraceAPI
+     /tmp/cc2OV3I7.s:599    .rodata.SYSVIEW_X_OS_TraceAPI:00000000 $d
+     /tmp/cc2OV3I7.s:606    .bss._NumTasks:00000000 $d
+     /tmp/cc2OV3I7.s:612    .bss._aTasks:00000000 $d
+
+UNDEFINED SYMBOLS
+xTaskGetTickCountFromISR
+SEGGER_SYSVIEW_SendTaskInfo
+memcmp
+SEGGER_SYSVIEW_Warn

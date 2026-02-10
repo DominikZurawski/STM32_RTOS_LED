@@ -1,0 +1,156 @@
+ARM GAS  /tmp/ccW0uSpQ.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"SEGGER_SYSVIEW_Conf.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "common/ThirdParty/Segger/Config/SEGGER_SYSVIEW_Conf.c"
+  20              		.section	.rodata._cbSendSystemDesc.str1.4,"aMS",%progbits,1
+  21              		.align	2
+  22              	.LC0:
+  23 0000 4E3D4672 		.ascii	"N=FreeRTOS App,D=STM32\000"
+  23      65655254 
+  23      4F532041 
+  23      70702C44 
+  23      3D53544D 
+  24 0017 00       		.align	2
+  25              	.LC1:
+  26 0018 49233135 		.ascii	"I#15=SysTick\000"
+  26      3D537973 
+  26      5469636B 
+  26      00
+  27              		.section	.text._cbSendSystemDesc,"ax",%progbits
+  28              		.align	1
+  29              		.syntax unified
+  30              		.thumb
+  31              		.thumb_func
+  33              	_cbSendSystemDesc:
+  34              	.LFB228:
+   1:common/ThirdParty/Segger/Config/SEGGER_SYSVIEW_Conf.c **** /*********************************************************************
+   2:common/ThirdParty/Segger/Config/SEGGER_SYSVIEW_Conf.c **** *       File    : SEGGER_SYSVIEW_Conf.c                             *
+   3:common/ThirdParty/Segger/Config/SEGGER_SYSVIEW_Conf.c **** *       Purpose : SEGGER SystemView Configuration                   *
+   4:common/ThirdParty/Segger/Config/SEGGER_SYSVIEW_Conf.c **** **********************************************************************
+   5:common/ThirdParty/Segger/Config/SEGGER_SYSVIEW_Conf.c **** */
+   6:common/ThirdParty/Segger/Config/SEGGER_SYSVIEW_Conf.c **** 
+   7:common/ThirdParty/Segger/Config/SEGGER_SYSVIEW_Conf.c **** #include "SEGGER_SYSVIEW.h"
+   8:common/ThirdParty/Segger/Config/SEGGER_SYSVIEW_Conf.c **** #include "stm32l4xx.h"  
+   9:common/ThirdParty/Segger/Config/SEGGER_SYSVIEW_Conf.c **** 
+  10:common/ThirdParty/Segger/Config/SEGGER_SYSVIEW_Conf.c **** #define SYSVIEW_CPU_FREQ         (SystemCoreClock)
+  11:common/ThirdParty/Segger/Config/SEGGER_SYSVIEW_Conf.c **** #define SYSVIEW_TIMESTAMP_FREQ   (SystemCoreClock)
+  12:common/ThirdParty/Segger/Config/SEGGER_SYSVIEW_Conf.c **** #define SYSVIEW_APP_NAME         "FreeRTOS App"
+  13:common/ThirdParty/Segger/Config/SEGGER_SYSVIEW_Conf.c **** #define SYSVIEW_DEVICE_NAME      "STM32"
+  14:common/ThirdParty/Segger/Config/SEGGER_SYSVIEW_Conf.c **** 
+  15:common/ThirdParty/Segger/Config/SEGGER_SYSVIEW_Conf.c **** static void _cbSendSystemDesc(void) {
+  35              		.loc 1 15 37 view -0
+  36              		.cfi_startproc
+ARM GAS  /tmp/ccW0uSpQ.s 			page 2
+
+
+  37              		@ args = 0, pretend = 0, frame = 0
+  38              		@ frame_needed = 0, uses_anonymous_args = 0
+  39 0000 08B5     		push	{r3, lr}
+  40              	.LCFI0:
+  41              		.cfi_def_cfa_offset 8
+  42              		.cfi_offset 3, -8
+  43              		.cfi_offset 14, -4
+  16:common/ThirdParty/Segger/Config/SEGGER_SYSVIEW_Conf.c ****   SEGGER_SYSVIEW_SendSysDesc("N=" SYSVIEW_APP_NAME ",D=" SYSVIEW_DEVICE_NAME);
+  44              		.loc 1 16 3 view .LVU1
+  45 0002 0348     		ldr	r0, .L3
+  46 0004 FFF7FEFF 		bl	SEGGER_SYSVIEW_SendSysDesc
+  47              	.LVL0:
+  17:common/ThirdParty/Segger/Config/SEGGER_SYSVIEW_Conf.c ****   SEGGER_SYSVIEW_SendSysDesc("I#15=SysTick");
+  48              		.loc 1 17 3 view .LVU2
+  49 0008 0248     		ldr	r0, .L3+4
+  50 000a FFF7FEFF 		bl	SEGGER_SYSVIEW_SendSysDesc
+  51              	.LVL1:
+  18:common/ThirdParty/Segger/Config/SEGGER_SYSVIEW_Conf.c **** }
+  52              		.loc 1 18 1 is_stmt 0 view .LVU3
+  53 000e 08BD     		pop	{r3, pc}
+  54              	.L4:
+  55              		.align	2
+  56              	.L3:
+  57 0010 00000000 		.word	.LC0
+  58 0014 18000000 		.word	.LC1
+  59              		.cfi_endproc
+  60              	.LFE228:
+  62              		.section	.text.SEGGER_SYSVIEW_Conf,"ax",%progbits
+  63              		.align	1
+  64              		.global	SEGGER_SYSVIEW_Conf
+  65              		.syntax unified
+  66              		.thumb
+  67              		.thumb_func
+  69              	SEGGER_SYSVIEW_Conf:
+  70              	.LFB229:
+  19:common/ThirdParty/Segger/Config/SEGGER_SYSVIEW_Conf.c **** 
+  20:common/ThirdParty/Segger/Config/SEGGER_SYSVIEW_Conf.c **** void SEGGER_SYSVIEW_Conf(void) {
+  71              		.loc 1 20 32 is_stmt 1 view -0
+  72              		.cfi_startproc
+  73              		@ args = 0, pretend = 0, frame = 0
+  74              		@ frame_needed = 0, uses_anonymous_args = 0
+  75 0000 08B5     		push	{r3, lr}
+  76              	.LCFI1:
+  77              		.cfi_def_cfa_offset 8
+  78              		.cfi_offset 3, -8
+  79              		.cfi_offset 14, -4
+  21:common/ThirdParty/Segger/Config/SEGGER_SYSVIEW_Conf.c ****   SEGGER_SYSVIEW_Init(SYSVIEW_TIMESTAMP_FREQ, SYSVIEW_CPU_FREQ,
+  80              		.loc 1 21 3 view .LVU5
+  81 0002 044B     		ldr	r3, .L7
+  82 0004 1868     		ldr	r0, [r3]
+  83 0006 044B     		ldr	r3, .L7+4
+  84 0008 0022     		movs	r2, #0
+  85 000a 0146     		mov	r1, r0
+  86 000c FFF7FEFF 		bl	SEGGER_SYSVIEW_Init
+  87              	.LVL2:
+  22:common/ThirdParty/Segger/Config/SEGGER_SYSVIEW_Conf.c ****                       NULL, _cbSendSystemDesc);
+  23:common/ThirdParty/Segger/Config/SEGGER_SYSVIEW_Conf.c **** }
+ARM GAS  /tmp/ccW0uSpQ.s 			page 3
+
+
+  88              		.loc 1 23 1 is_stmt 0 view .LVU6
+  89 0010 08BD     		pop	{r3, pc}
+  90              	.L8:
+  91 0012 00BF     		.align	2
+  92              	.L7:
+  93 0014 00000000 		.word	SystemCoreClock
+  94 0018 00000000 		.word	_cbSendSystemDesc
+  95              		.cfi_endproc
+  96              	.LFE229:
+  98              		.text
+  99              	.Letext0:
+ 100              		.file 2 "common/ThirdParty/Segger/SEGGER/SEGGER_SYSVIEW.h"
+ 101              		.file 3 "/usr/arm-none-eabi/include/machine/_default_types.h"
+ 102              		.file 4 "/usr/arm-none-eabi/include/sys/_stdint.h"
+ 103              		.file 5 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Device/ST/STM32L
+ 104              		.file 6 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/I
+ARM GAS  /tmp/ccW0uSpQ.s 			page 4
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 SEGGER_SYSVIEW_Conf.c
+     /tmp/ccW0uSpQ.s:21     .rodata._cbSendSystemDesc.str1.4:00000000 $d
+     /tmp/ccW0uSpQ.s:28     .text._cbSendSystemDesc:00000000 $t
+     /tmp/ccW0uSpQ.s:33     .text._cbSendSystemDesc:00000000 _cbSendSystemDesc
+     /tmp/ccW0uSpQ.s:57     .text._cbSendSystemDesc:00000010 $d
+     /tmp/ccW0uSpQ.s:63     .text.SEGGER_SYSVIEW_Conf:00000000 $t
+     /tmp/ccW0uSpQ.s:69     .text.SEGGER_SYSVIEW_Conf:00000000 SEGGER_SYSVIEW_Conf
+     /tmp/ccW0uSpQ.s:93     .text.SEGGER_SYSVIEW_Conf:00000014 $d
+
+UNDEFINED SYMBOLS
+SEGGER_SYSVIEW_SendSysDesc
+SEGGER_SYSVIEW_Init
+SystemCoreClock
