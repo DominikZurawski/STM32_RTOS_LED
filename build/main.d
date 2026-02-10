@@ -44,7 +44,8 @@ build/main.o: Core/Src/main.c Core/Inc/main.h \
  common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h \
  common/ThirdParty/FreeRTOS/include/mpu_wrappers.h \
  common/ThirdParty/FreeRTOS/include/task.h \
- common/ThirdParty/FreeRTOS/include/list.h
+ common/ThirdParty/FreeRTOS/include/list.h \
+ common/ThirdParty/Segger/SEGGER/SEGGER_RTT.h
 Core/Inc/main.h:
 /home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Inc/stm32l4xx_hal.h:
 Core/Inc/stm32l4xx_hal_conf.h:
@@ -94,3 +95,4 @@ common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h:
 common/ThirdParty/FreeRTOS/include/mpu_wrappers.h:
 common/ThirdParty/FreeRTOS/include/task.h:
 common/ThirdParty/FreeRTOS/include/list.h:
+common/ThirdParty/Segger/SEGGER/SEGGER_RTT.h:

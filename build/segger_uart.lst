@@ -1,4 +1,4 @@
-ARM GAS  /tmp/cccIoUbx.s 			page 1
+ARM GAS  /tmp/ccTUgzhU.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -42,184 +42,115 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
   13:common/ThirdParty/Segger/Rec/segger_uart.c **** #include "SEGGER_RTT.h"
   14:common/ThirdParty/Segger/Rec/segger_uart.c **** #include "stm32l4xx.h"
   15:common/ThirdParty/Segger/Rec/segger_uart.c **** 
-  16:common/ThirdParty/Segger/Rec/segger_uart.c **** //USART1 configuration
-  17:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define OS_FSYS 80000000L   // MCU core frequency of Flasher ARM Pro V4
-  18:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define RCC_BASE_ADDR       0x40023800
-  19:common/ThirdParty/Segger/Rec/segger_uart.c **** 
-  20:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define OFF_AHB1ENR         0x30        // AHB1 peripheral clock enable register
-  21:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define OFF_APB1ENR         0x40        // APB1 peripheral clock enable register
-  22:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define OFF_APB2ENR         0x44        // APB2 peripheral clock enable register
-  23:common/ThirdParty/Segger/Rec/segger_uart.c **** 
-  24:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define RCC_AHB1ENR         *(volatile uint32_t*)(RCC_BASE_ADDR + OFF_AHB1ENR)
-  25:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define RCC_APB1ENR         *(volatile uint32_t*)(RCC_BASE_ADDR + OFF_APB1ENR)
-  26:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define RCC_APB2ENR         *(volatile uint32_t*)(RCC_BASE_ADDR + OFF_APB2ENR)
-  27:common/ThirdParty/Segger/Rec/segger_uart.c **** 
-  28:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define GPIOA_BASE_ADDR     0x40020000
-  29:common/ThirdParty/Segger/Rec/segger_uart.c **** 
-  30:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define OFF_MODER           0x00        // GPIOx_MODER    (GPIO port mode register)
-  31:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define OFF_OTYPER          0x04        // GPIOx_OTYPER   (GPIO port output type register)
-ARM GAS  /tmp/cccIoUbx.s 			page 2
+  16:common/ThirdParty/Segger/Rec/segger_uart.c **** #define OS_FSYS             32000000L   
+  17:common/ThirdParty/Segger/Rec/segger_uart.c **** #define RCC_BASE_ADDR       0x40021000
+  18:common/ThirdParty/Segger/Rec/segger_uart.c **** #define GPIO_BASE_ADDR      0x48000000  // GPIOA (PA2/PA3)
+  19:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_BASE_ADDR     0x40004400  // USART2
+  20:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+  21:common/ThirdParty/Segger/Rec/segger_uart.c **** // --- Offsety Rejestrów RCC ---
+  22:common/ThirdParty/Segger/Rec/segger_uart.c **** #define OFF_AHB2ENR         0x4C        // GPIO Clock Enable
+  23:common/ThirdParty/Segger/Rec/segger_uart.c **** #define OFF_APB1ENR1        0x58        // USART2 Clock Enable
+  24:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+  25:common/ThirdParty/Segger/Rec/segger_uart.c **** // --- Mapowanie Rejestrów RCC ---
+  26:common/ThirdParty/Segger/Rec/segger_uart.c **** #define RCC_AHB2ENR         *(volatile uint32_t*)(RCC_BASE_ADDR + OFF_AHB2ENR)
+  27:common/ThirdParty/Segger/Rec/segger_uart.c **** #define RCC_APB1ENR1        *(volatile uint32_t*)(RCC_BASE_ADDR + OFF_APB1ENR1)
+  28:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+  29:common/ThirdParty/Segger/Rec/segger_uart.c **** // --- Mapowanie Rejestrów GPIO (GPIOA) ---
+  30:common/ThirdParty/Segger/Rec/segger_uart.c **** #define GPIO_MODER          *(volatile uint32_t*)(GPIO_BASE_ADDR + 0x00)
+  31:common/ThirdParty/Segger/Rec/segger_uart.c **** #define GPIO_AFRL           *(volatile uint32_t*)(GPIO_BASE_ADDR + 0x20) 
+ARM GAS  /tmp/ccTUgzhU.s 			page 2
 
 
-  32:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define OFF_OSPEEDR         0x08        // GPIOx_OSPEEDR  (GPIO port output speed register)
-  33:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define OFF_PUPDR           0x0C        // GPIOx_PUPDR    (GPIO port pull-up/pull-down register)
-  34:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define OFF_IDR             0x10        // GPIOx_IDR      (GPIO port input data register)
-  35:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define OFF_ODR             0x14        // GPIOx_ODR      (GPIO port output data register)
-  36:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define OFF_BSRR            0x18        // GPIOx_BSRR     (GPIO port bit set/reset register)
-  37:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define OFF_LCKR            0x1C        // GPIOx_LCKR     (GPIO port configuration lock register
-  38:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define OFF_AFRL            0x20        // GPIOx_AFRL     (GPIO alternate function low register)
-  39:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define OFF_AFRH            0x24        // GPIOx_AFRH     (GPIO alternate function high register
-  40:common/ThirdParty/Segger/Rec/segger_uart.c **** 
-  41:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define USART1_BASE_ADDR    0x40011000
-  42:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define USART2_BASE_ADDR    0x40004400
-  43:common/ThirdParty/Segger/Rec/segger_uart.c **** 
-  44:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define OFF_SR              0x00        // Status register
-  45:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define OFF_DR              0x04        // Data register
-  46:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define OFF_BRR             0x08        // Baudrate register
-  47:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define OFF_CR1             0x0C        // Control register 1
-  48:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define OFF_CR2             0x10        // Control register 2
-  49:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define OFF_CR3             0x14        // Control register 3
-  50:common/ThirdParty/Segger/Rec/segger_uart.c **** 
-  51:common/ThirdParty/Segger/Rec/segger_uart.c **** 
-  52:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define UART_BASECLK        OS_FSYS / 2       // USART2 runs on APB1 clock
-  53:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define GPIO_BASE_ADDR      GPIOA_BASE_ADDR
-  54:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define USART_BASE_ADDR     USART2_BASE_ADDR
-  55:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define GPIO_UART_TX_BIT    2                // USART2 TX: Pin pa2
-  56:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define GPIO_UART_RX_BIT    3                 // USART2 RX: Pin pa3
-  57:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define USART_IRQn          USART2_IRQn
-  58:common/ThirdParty/Segger/Rec/segger_uart.c **** 
-  59:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define GPIO_MODER          *(volatile uint32_t*)(GPIO_BASE_ADDR + OFF_MODER)
-  60:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define GPIO_AFRH           *(volatile uint32_t*)(GPIO_BASE_ADDR + OFF_AFRH)
-  61:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define GPIO_AFRL           *(volatile uint32_t*)(GPIO_BASE_ADDR + OFF_AFRL)
-  62:common/ThirdParty/Segger/Rec/segger_uart.c **** 
-  63:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define USART_SR            *(volatile uint32_t*)(USART_BASE_ADDR + OFF_SR)
-  64:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define USART_DR            *(volatile uint32_t*)(USART_BASE_ADDR + OFF_DR)
-  65:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define USART_BRR           *(volatile uint32_t*)(USART_BASE_ADDR + OFF_BRR)
-  66:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define USART_CR1           *(volatile uint32_t*)(USART_BASE_ADDR + OFF_CR1)
-  67:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define USART_CR2           *(volatile uint32_t*)(USART_BASE_ADDR + OFF_CR2)
-  68:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define USART_CR3           *(volatile uint32_t*)(USART_BASE_ADDR + OFF_CR3)
-  69:common/ThirdParty/Segger/Rec/segger_uart.c **** 
-  70:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define USART_RXNE              5     // Read data register not empty flag (SR)
-  71:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define USART_TC                6     // Transmission complete flag (SR)
-  72:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define USART_RX_ERROR_FLAGS  0xB     // Parity, framing, overrun error flags (SR)
-  73:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define USART_RXNEIE            5     // Read data register not empty interrupt enable (CR1)
-  74:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define USART_TCIE              6     // Transmission complete interrupt enable (CR1)
-  75:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define USART_TXE               7     // Transmit data register empty (Does NOT indicate that by
-  76:common/ThirdParty/Segger/Rec/segger_uart.c **** // #define USART_TXEIE             7     // Transmit data register empty interrupt enable
-  77:common/ThirdParty/Segger/Rec/segger_uart.c **** 
-  78:common/ThirdParty/Segger/Rec/segger_uart.c **** #define OS_FSYS             32000000L   // Zgodnie z konfiguracją zegarów w main.c
-  79:common/ThirdParty/Segger/Rec/segger_uart.c **** 
-  80:common/ThirdParty/Segger/Rec/segger_uart.c **** // --- Adresy Bazowe dla STM32L476RG (USART2 na PA2/PA3) ---
-  81:common/ThirdParty/Segger/Rec/segger_uart.c **** #define RCC_BASE_ADDR       0x40021000
-  82:common/ThirdParty/Segger/Rec/segger_uart.c **** #define GPIO_BASE_ADDR      0x48000000  // GPIOA (dla PA2/PA3)
-  83:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_BASE_ADDR     0x40004400  // USART2
-  84:common/ThirdParty/Segger/Rec/segger_uart.c **** 
-  85:common/ThirdParty/Segger/Rec/segger_uart.c **** // --- Offsety Rejestrów RCC ---
-  86:common/ThirdParty/Segger/Rec/segger_uart.c **** #define OFF_AHB2ENR         0x4C        // GPIO Clock Enable
-  87:common/ThirdParty/Segger/Rec/segger_uart.c **** #define OFF_APB1ENR1        0x58        // USART2 Clock Enable
-  88:common/ThirdParty/Segger/Rec/segger_uart.c **** 
-ARM GAS  /tmp/cccIoUbx.s 			page 3
-
-
-  89:common/ThirdParty/Segger/Rec/segger_uart.c **** // --- Mapowanie Rejestrów RCC ---
-  90:common/ThirdParty/Segger/Rec/segger_uart.c **** #define RCC_AHB2ENR         *(volatile uint32_t*)(RCC_BASE_ADDR + OFF_AHB2ENR)
-  91:common/ThirdParty/Segger/Rec/segger_uart.c **** #define RCC_APB1ENR1        *(volatile uint32_t*)(RCC_BASE_ADDR + OFF_APB1ENR1)
-  92:common/ThirdParty/Segger/Rec/segger_uart.c **** 
-  93:common/ThirdParty/Segger/Rec/segger_uart.c **** // --- Mapowanie Rejestrów GPIO (GPIOA) ---
-  94:common/ThirdParty/Segger/Rec/segger_uart.c **** #define GPIO_MODER          *(volatile uint32_t*)(GPIO_BASE_ADDR + 0x00)
-  95:common/ThirdParty/Segger/Rec/segger_uart.c **** #define GPIO_AFRL           *(volatile uint32_t*)(GPIO_BASE_ADDR + 0x20) // Używamy AFRL bo piny <
-  96:common/ThirdParty/Segger/Rec/segger_uart.c **** 
-  97:common/ThirdParty/Segger/Rec/segger_uart.c **** // --- Mapowanie Rejestrów USART (USART2) ---
-  98:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_ISR           *(volatile uint32_t*)(USART_BASE_ADDR + 0x1C)
-  99:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_RDR           *(volatile uint32_t*)(USART_BASE_ADDR + 0x24)
- 100:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_TDR           *(volatile uint32_t*)(USART_BASE_ADDR + 0x28)
- 101:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_BRR           *(volatile uint32_t*)(USART_BASE_ADDR + 0x0C)
- 102:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_CR1           *(volatile uint32_t*)(USART_BASE_ADDR + 0x00)
- 103:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_CR2           *(volatile uint32_t*)(USART_BASE_ADDR + 0x04)
- 104:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_CR3           *(volatile uint32_t*)(USART_BASE_ADDR + 0x08)
- 105:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 106:common/ThirdParty/Segger/Rec/segger_uart.c **** // --- Parametry Przerwań i Pinów ---
- 107:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_IRQn          USART2_IRQn  // Przerwanie dla USART2
- 108:common/ThirdParty/Segger/Rec/segger_uart.c **** #define GPIO_UART_TX_BIT    2            // PA2
- 109:common/ThirdParty/Segger/Rec/segger_uart.c **** #define GPIO_UART_RX_BIT    3            // PA3
- 110:common/ThirdParty/Segger/Rec/segger_uart.c **** #define UART_BASECLK        OS_FSYS      // PCLK1 = HCLK (zgodnie z main.c)
- 111:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 112:common/ThirdParty/Segger/Rec/segger_uart.c **** // --- Bity Flag USART (L4) ---
- 113:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_RXNE          5
- 114:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_TC            6
- 115:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_TXE           7
- 116:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_TXEIE         7
- 117:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_RXNEIE        5
- 118:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 119:common/ThirdParty/Segger/Rec/segger_uart.c **** // Parametry PIN-ów (PB10, PB11)
- 120:common/ThirdParty/Segger/Rec/segger_uart.c **** #define GPIO_UART_TX_BIT    10    // PB10
- 121:common/ThirdParty/Segger/Rec/segger_uart.c **** #define GPIO_UART_RX_BIT    11    // PB11
- 122:common/ThirdParty/Segger/Rec/segger_uart.c **** #define UART_BASECLK        OS_FSYS // Zazwyczaj PCLK=SysClk w L4 (sprawdź main.c)
- 123:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 124:common/ThirdParty/Segger/Rec/segger_uart.c **** typedef void UART_ON_RX_FUNC(uint8_t Data);
- 125:common/ThirdParty/Segger/Rec/segger_uart.c **** typedef int  UART_ON_TX_FUNC(uint8_t* pChar);
- 126:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 127:common/ThirdParty/Segger/Rec/segger_uart.c **** typedef UART_ON_TX_FUNC* UART_ON_TX_FUNC_P;
- 128:common/ThirdParty/Segger/Rec/segger_uart.c **** typedef UART_ON_RX_FUNC* UART_ON_RX_FUNC_P;
- 129:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 130:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 131:common/ThirdParty/Segger/Rec/segger_uart.c **** static UART_ON_RX_FUNC_P _cbOnRx;
- 132:common/ThirdParty/Segger/Rec/segger_uart.c **** static UART_ON_TX_FUNC_P _cbOnTx;
- 133:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 134:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 135:common/ThirdParty/Segger/Rec/segger_uart.c **** void HIF_UART_Init(uint32_t Baudrate, UART_ON_TX_FUNC_P cbOnTx, UART_ON_RX_FUNC_P cbOnRx);
- 136:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 137:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 138:common/ThirdParty/Segger/Rec/segger_uart.c **** #define _SERVER_HELLO_SIZE        (4)
- 139:common/ThirdParty/Segger/Rec/segger_uart.c **** #define _TARGET_HELLO_SIZE        (4)
- 140:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 141:common/ThirdParty/Segger/Rec/segger_uart.c **** static const U8 _abHelloMsg[_TARGET_HELLO_SIZE] = { 'S', 'V', (SEGGER_SYSVIEW_VERSION / 10000), (SE
- 142:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 143:common/ThirdParty/Segger/Rec/segger_uart.c **** static struct {
- 144:common/ThirdParty/Segger/Rec/segger_uart.c ****   U8         NumBytesHelloRcvd;
- 145:common/ThirdParty/Segger/Rec/segger_uart.c ****   U8         NumBytesHelloSent;
-ARM GAS  /tmp/cccIoUbx.s 			page 4
-
-
- 146:common/ThirdParty/Segger/Rec/segger_uart.c ****   int        ChannelID;
- 147:common/ThirdParty/Segger/Rec/segger_uart.c **** } _SVInfo = {0,0,1};
- 148:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 149:common/ThirdParty/Segger/Rec/segger_uart.c **** static void _StartSysView(void) {
-  28              		.loc 1 149 33 view -0
+  32:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+  33:common/ThirdParty/Segger/Rec/segger_uart.c **** // --- Mapowanie Rejestrów USART (USART2) ---
+  34:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_ISR           *(volatile uint32_t*)(USART_BASE_ADDR + 0x1C)
+  35:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_RDR           *(volatile uint32_t*)(USART_BASE_ADDR + 0x24)
+  36:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_TDR           *(volatile uint32_t*)(USART_BASE_ADDR + 0x28)
+  37:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_BRR           *(volatile uint32_t*)(USART_BASE_ADDR + 0x0C)
+  38:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_CR1           *(volatile uint32_t*)(USART_BASE_ADDR + 0x00)
+  39:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_CR2           *(volatile uint32_t*)(USART_BASE_ADDR + 0x04)
+  40:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_CR3           *(volatile uint32_t*)(USART_BASE_ADDR + 0x08)
+  41:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+  42:common/ThirdParty/Segger/Rec/segger_uart.c **** // --- Parametry Przerwań i Pinów ---
+  43:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_IRQn          USART2_IRQn  // Przerwanie dla USART2
+  44:common/ThirdParty/Segger/Rec/segger_uart.c **** #define GPIO_UART_TX_BIT    2            // PA2
+  45:common/ThirdParty/Segger/Rec/segger_uart.c **** #define GPIO_UART_RX_BIT    3            // PA3
+  46:common/ThirdParty/Segger/Rec/segger_uart.c **** #define UART_BASECLK        OS_FSYS      // PCLK1 = HCLK 
+  47:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+  48:common/ThirdParty/Segger/Rec/segger_uart.c **** // --- Bity Flag USART (L4) ---
+  49:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_RXNE          5
+  50:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_TC            6
+  51:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_TXE           7
+  52:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_TXEIE         7
+  53:common/ThirdParty/Segger/Rec/segger_uart.c **** #define USART_RXNEIE        5
+  54:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+  55:common/ThirdParty/Segger/Rec/segger_uart.c **** // Parametry PIN-ów (PB10, PB11)
+  56:common/ThirdParty/Segger/Rec/segger_uart.c **** #define UART_BASECLK        OS_FSYS 
+  57:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+  58:common/ThirdParty/Segger/Rec/segger_uart.c **** typedef void UART_ON_RX_FUNC(uint8_t Data);
+  59:common/ThirdParty/Segger/Rec/segger_uart.c **** typedef int  UART_ON_TX_FUNC(uint8_t* pChar);
+  60:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+  61:common/ThirdParty/Segger/Rec/segger_uart.c **** typedef UART_ON_TX_FUNC* UART_ON_TX_FUNC_P;
+  62:common/ThirdParty/Segger/Rec/segger_uart.c **** typedef UART_ON_RX_FUNC* UART_ON_RX_FUNC_P;
+  63:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+  64:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+  65:common/ThirdParty/Segger/Rec/segger_uart.c **** static UART_ON_RX_FUNC_P _cbOnRx;
+  66:common/ThirdParty/Segger/Rec/segger_uart.c **** static UART_ON_TX_FUNC_P _cbOnTx;
+  67:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+  68:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+  69:common/ThirdParty/Segger/Rec/segger_uart.c **** void HIF_UART_Init(uint32_t Baudrate, UART_ON_TX_FUNC_P cbOnTx, UART_ON_RX_FUNC_P cbOnRx);
+  70:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+  71:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+  72:common/ThirdParty/Segger/Rec/segger_uart.c **** #define _SERVER_HELLO_SIZE        (4)
+  73:common/ThirdParty/Segger/Rec/segger_uart.c **** #define _TARGET_HELLO_SIZE        (4)
+  74:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+  75:common/ThirdParty/Segger/Rec/segger_uart.c **** static const U8 _abHelloMsg[_TARGET_HELLO_SIZE] = { 'S', 'V', (SEGGER_SYSVIEW_VERSION / 10000), (SE
+  76:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+  77:common/ThirdParty/Segger/Rec/segger_uart.c **** static struct {
+  78:common/ThirdParty/Segger/Rec/segger_uart.c ****   U8         NumBytesHelloRcvd;
+  79:common/ThirdParty/Segger/Rec/segger_uart.c ****   U8         NumBytesHelloSent;
+  80:common/ThirdParty/Segger/Rec/segger_uart.c ****   int        ChannelID;
+  81:common/ThirdParty/Segger/Rec/segger_uart.c **** } _SVInfo = {0,0,1};
+  82:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+  83:common/ThirdParty/Segger/Rec/segger_uart.c **** static void _StartSysView(void) {
+  28              		.loc 1 83 33 view -0
   29              		.cfi_startproc
   30              		@ args = 0, pretend = 0, frame = 0
   31              		@ frame_needed = 0, uses_anonymous_args = 0
   32 0000 08B5     		push	{r3, lr}
+ARM GAS  /tmp/ccTUgzhU.s 			page 3
+
+
   33              	.LCFI0:
   34              		.cfi_def_cfa_offset 8
   35              		.cfi_offset 3, -8
   36              		.cfi_offset 14, -4
- 150:common/ThirdParty/Segger/Rec/segger_uart.c ****   int r;
-  37              		.loc 1 150 3 view .LVU1
- 151:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 152:common/ThirdParty/Segger/Rec/segger_uart.c ****   r = SEGGER_SYSVIEW_IsStarted();
-  38              		.loc 1 152 3 view .LVU2
-  39              		.loc 1 152 7 is_stmt 0 view .LVU3
+  84:common/ThirdParty/Segger/Rec/segger_uart.c ****   int r;
+  37              		.loc 1 84 3 view .LVU1
+  85:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+  86:common/ThirdParty/Segger/Rec/segger_uart.c ****   r = SEGGER_SYSVIEW_IsStarted();
+  38              		.loc 1 86 3 view .LVU2
+  39              		.loc 1 86 7 is_stmt 0 view .LVU3
   40 0002 FFF7FEFF 		bl	SEGGER_SYSVIEW_IsStarted
   41              	.LVL0:
- 153:common/ThirdParty/Segger/Rec/segger_uart.c ****   if (r == 0) {
-  42              		.loc 1 153 3 is_stmt 1 view .LVU4
-  43              		.loc 1 153 6 is_stmt 0 view .LVU5
+  87:common/ThirdParty/Segger/Rec/segger_uart.c ****   if (r == 0) {
+  42              		.loc 1 87 3 is_stmt 1 view .LVU4
+  43              		.loc 1 87 6 is_stmt 0 view .LVU5
   44 0006 00B1     		cbz	r0, .L4
   45              	.LVL1:
   46              	.L1:
- 154:common/ThirdParty/Segger/Rec/segger_uart.c ****     SEGGER_SYSVIEW_Start();
- 155:common/ThirdParty/Segger/Rec/segger_uart.c ****   }
- 156:common/ThirdParty/Segger/Rec/segger_uart.c **** }
-  47              		.loc 1 156 1 view .LVU6
+  88:common/ThirdParty/Segger/Rec/segger_uart.c ****     SEGGER_SYSVIEW_Start();
+  89:common/ThirdParty/Segger/Rec/segger_uart.c ****   }
+  90:common/ThirdParty/Segger/Rec/segger_uart.c **** }
+  47              		.loc 1 90 1 view .LVU6
   48 0008 08BD     		pop	{r3, pc}
   49              	.LVL2:
   50              	.L4:
- 154:common/ThirdParty/Segger/Rec/segger_uart.c ****     SEGGER_SYSVIEW_Start();
-  51              		.loc 1 154 5 is_stmt 1 view .LVU7
+  88:common/ThirdParty/Segger/Rec/segger_uart.c ****     SEGGER_SYSVIEW_Start();
+  51              		.loc 1 88 5 is_stmt 1 view .LVU7
   52 000a FFF7FEFF 		bl	SEGGER_SYSVIEW_Start
   53              	.LVL3:
-  54              		.loc 1 156 1 is_stmt 0 view .LVU8
+  54              		.loc 1 90 1 is_stmt 0 view .LVU8
   55 000e FBE7     		b	.L1
   56              		.cfi_endproc
   57              	.LFE228:
@@ -231,16 +162,13 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
   65              	_cbOnUARTRx:
   66              	.LVL4:
   67              	.LFB229:
- 157:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 158:common/ThirdParty/Segger/Rec/segger_uart.c **** static void _cbOnUARTRx(U8 Data) {
-  68              		.loc 1 158 34 is_stmt 1 view -0
+  91:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+  92:common/ThirdParty/Segger/Rec/segger_uart.c **** static void _cbOnUARTRx(U8 Data) {
+  68              		.loc 1 92 34 is_stmt 1 view -0
   69              		.cfi_startproc
   70              		@ args = 0, pretend = 0, frame = 8
   71              		@ frame_needed = 0, uses_anonymous_args = 0
-  72              		.loc 1 158 34 is_stmt 0 view .LVU10
-ARM GAS  /tmp/cccIoUbx.s 			page 5
-
-
+  72              		.loc 1 92 34 is_stmt 0 view .LVU10
   73 0000 00B5     		push	{lr}
   74              	.LCFI1:
   75              		.cfi_def_cfa_offset 4
@@ -249,32 +177,35 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
   78              	.LCFI2:
   79              		.cfi_def_cfa_offset 16
   80 0004 8DF80700 		strb	r0, [sp, #7]
- 159:common/ThirdParty/Segger/Rec/segger_uart.c ****   if (_SVInfo.NumBytesHelloRcvd < _SERVER_HELLO_SIZE) {  // Not all bytes of <Hello> message receiv
-  81              		.loc 1 159 3 is_stmt 1 view .LVU11
-  82              		.loc 1 159 14 is_stmt 0 view .LVU12
+  93:common/ThirdParty/Segger/Rec/segger_uart.c ****   if (_SVInfo.NumBytesHelloRcvd < _SERVER_HELLO_SIZE) {  
+ARM GAS  /tmp/ccTUgzhU.s 			page 4
+
+
+  81              		.loc 1 93 3 is_stmt 1 view .LVU11
+  82              		.loc 1 93 14 is_stmt 0 view .LVU12
   83 0008 094B     		ldr	r3, .L9
   84 000a 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
-  85              		.loc 1 159 6 view .LVU13
+  85              		.loc 1 93 6 view .LVU13
   86 000c 032B     		cmp	r3, #3
   87 000e 04D8     		bhi	.L6
- 160:common/ThirdParty/Segger/Rec/segger_uart.c ****     _SVInfo.NumBytesHelloRcvd++;
-  88              		.loc 1 160 5 is_stmt 1 view .LVU14
-  89              		.loc 1 160 30 is_stmt 0 view .LVU15
+  94:common/ThirdParty/Segger/Rec/segger_uart.c ****     _SVInfo.NumBytesHelloRcvd++;
+  88              		.loc 1 94 5 is_stmt 1 view .LVU14
+  89              		.loc 1 94 30 is_stmt 0 view .LVU15
   90 0010 0133     		adds	r3, r3, #1
   91 0012 074A     		ldr	r2, .L9
   92 0014 1370     		strb	r3, [r2]
- 161:common/ThirdParty/Segger/Rec/segger_uart.c ****     goto Done;
-  93              		.loc 1 161 5 is_stmt 1 view .LVU16
+  95:common/ThirdParty/Segger/Rec/segger_uart.c ****     goto Done;
+  93              		.loc 1 95 5 is_stmt 1 view .LVU16
   94              	.L7:
   95              	.LVL5:
   96              	.L5:
- 162:common/ThirdParty/Segger/Rec/segger_uart.c ****   }
- 163:common/ThirdParty/Segger/Rec/segger_uart.c ****   _StartSysView();
- 164:common/ThirdParty/Segger/Rec/segger_uart.c ****   SEGGER_RTT_WriteDownBuffer(_SVInfo.ChannelID, &Data, 1);  // Write data into corresponding RTT bu
- 165:common/ThirdParty/Segger/Rec/segger_uart.c **** Done:
- 166:common/ThirdParty/Segger/Rec/segger_uart.c ****   return;
- 167:common/ThirdParty/Segger/Rec/segger_uart.c **** }
-  97              		.loc 1 167 1 is_stmt 0 view .LVU17
+  96:common/ThirdParty/Segger/Rec/segger_uart.c ****   }
+  97:common/ThirdParty/Segger/Rec/segger_uart.c ****   _StartSysView();
+  98:common/ThirdParty/Segger/Rec/segger_uart.c ****   SEGGER_RTT_WriteDownBuffer(_SVInfo.ChannelID, &Data, 1);  
+  99:common/ThirdParty/Segger/Rec/segger_uart.c **** Done:
+ 100:common/ThirdParty/Segger/Rec/segger_uart.c ****   return;
+ 101:common/ThirdParty/Segger/Rec/segger_uart.c **** }
+  97              		.loc 1 101 1 is_stmt 0 view .LVU17
   98 0016 03B0     		add	sp, sp, #12
   99              	.LCFI3:
  100              		.cfi_remember_state
@@ -285,23 +216,20 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  105              	.L6:
  106              	.LCFI4:
  107              		.cfi_restore_state
- 163:common/ThirdParty/Segger/Rec/segger_uart.c ****   SEGGER_RTT_WriteDownBuffer(_SVInfo.ChannelID, &Data, 1);  // Write data into corresponding RTT bu
- 108              		.loc 1 163 3 is_stmt 1 view .LVU18
+  97:common/ThirdParty/Segger/Rec/segger_uart.c ****   SEGGER_RTT_WriteDownBuffer(_SVInfo.ChannelID, &Data, 1);  
+ 108              		.loc 1 97 3 is_stmt 1 view .LVU18
  109 001a FFF7FEFF 		bl	_StartSysView
  110              	.LVL7:
- 164:common/ThirdParty/Segger/Rec/segger_uart.c **** Done:
- 111              		.loc 1 164 3 view .LVU19
+  98:common/ThirdParty/Segger/Rec/segger_uart.c **** Done:
+ 111              		.loc 1 98 3 view .LVU19
  112 001e 0122     		movs	r2, #1
  113 0020 0DF10701 		add	r1, sp, #7
  114 0024 024B     		ldr	r3, .L9
  115 0026 5868     		ldr	r0, [r3, #4]
  116 0028 FFF7FEFF 		bl	SEGGER_RTT_WriteDownBuffer
  117              	.LVL8:
- 166:common/ThirdParty/Segger/Rec/segger_uart.c **** }
-ARM GAS  /tmp/cccIoUbx.s 			page 6
-
-
- 118              		.loc 1 166 3 view .LVU20
+ 100:common/ThirdParty/Segger/Rec/segger_uart.c **** }
+ 118              		.loc 1 100 3 view .LVU20
  119 002c F3E7     		b	.L5
  120              	.L10:
  121 002e 00BF     		.align	2
@@ -310,6 +238,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  124              		.cfi_endproc
  125              	.LFE229:
  127              		.section	.text._cbOnUARTTx,"ax",%progbits
+ARM GAS  /tmp/ccTUgzhU.s 			page 5
+
+
  128              		.align	1
  129              		.syntax unified
  130              		.thumb
@@ -317,97 +248,97 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  133              	_cbOnUARTTx:
  134              	.LVL9:
  135              	.LFB230:
- 168:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 169:common/ThirdParty/Segger/Rec/segger_uart.c **** static int _cbOnUARTTx(U8* pChar) {
- 136              		.loc 1 169 35 view -0
+ 102:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+ 103:common/ThirdParty/Segger/Rec/segger_uart.c **** static int _cbOnUARTTx(U8* pChar) {
+ 136              		.loc 1 103 35 view -0
  137              		.cfi_startproc
  138              		@ args = 0, pretend = 0, frame = 0
  139              		@ frame_needed = 0, uses_anonymous_args = 0
- 140              		.loc 1 169 35 is_stmt 0 view .LVU22
+ 140              		.loc 1 103 35 is_stmt 0 view .LVU22
  141 0000 08B5     		push	{r3, lr}
  142              	.LCFI5:
  143              		.cfi_def_cfa_offset 8
  144              		.cfi_offset 3, -8
  145              		.cfi_offset 14, -4
- 170:common/ThirdParty/Segger/Rec/segger_uart.c ****   int r;
- 146              		.loc 1 170 3 is_stmt 1 view .LVU23
- 171:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 172:common/ThirdParty/Segger/Rec/segger_uart.c ****   if (_SVInfo.NumBytesHelloSent < _TARGET_HELLO_SIZE) {  // Not all bytes of <Hello> message sent t
- 147              		.loc 1 172 3 view .LVU24
- 148              		.loc 1 172 14 is_stmt 0 view .LVU25
+ 104:common/ThirdParty/Segger/Rec/segger_uart.c ****   int r;
+ 146              		.loc 1 104 3 is_stmt 1 view .LVU23
+ 105:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+ 106:common/ThirdParty/Segger/Rec/segger_uart.c ****   if (_SVInfo.NumBytesHelloSent < _TARGET_HELLO_SIZE) {  
+ 147              		.loc 1 106 3 view .LVU24
+ 148              		.loc 1 106 14 is_stmt 0 view .LVU25
  149 0002 0B4B     		ldr	r3, .L16
  150 0004 5B78     		ldrb	r3, [r3, #1]	@ zero_extendqisi2
- 151              		.loc 1 172 6 view .LVU26
+ 151              		.loc 1 106 6 view .LVU26
  152 0006 032B     		cmp	r3, #3
  153 0008 07D8     		bhi	.L12
- 173:common/ThirdParty/Segger/Rec/segger_uart.c ****     *pChar = _abHelloMsg[_SVInfo.NumBytesHelloSent];
- 154              		.loc 1 173 5 is_stmt 1 view .LVU27
- 155              		.loc 1 173 25 is_stmt 0 view .LVU28
+ 107:common/ThirdParty/Segger/Rec/segger_uart.c ****     *pChar = _abHelloMsg[_SVInfo.NumBytesHelloSent];
+ 154              		.loc 1 107 5 is_stmt 1 view .LVU27
+ 155              		.loc 1 107 25 is_stmt 0 view .LVU28
  156 000a 0A4A     		ldr	r2, .L16+4
  157 000c D25C     		ldrb	r2, [r2, r3]	@ zero_extendqisi2
- 158              		.loc 1 173 12 view .LVU29
+ 158              		.loc 1 107 12 view .LVU29
  159 000e 0270     		strb	r2, [r0]
- 174:common/ThirdParty/Segger/Rec/segger_uart.c ****     _SVInfo.NumBytesHelloSent++;
- 160              		.loc 1 174 5 is_stmt 1 view .LVU30
- 161              		.loc 1 174 30 is_stmt 0 view .LVU31
+ 108:common/ThirdParty/Segger/Rec/segger_uart.c ****     _SVInfo.NumBytesHelloSent++;
+ 160              		.loc 1 108 5 is_stmt 1 view .LVU30
+ 161              		.loc 1 108 30 is_stmt 0 view .LVU31
  162 0010 0133     		adds	r3, r3, #1
  163 0012 074A     		ldr	r2, .L16
  164 0014 5370     		strb	r3, [r2, #1]
- 175:common/ThirdParty/Segger/Rec/segger_uart.c ****     r = 1;
- 165              		.loc 1 175 5 is_stmt 1 view .LVU32
+ 109:common/ThirdParty/Segger/Rec/segger_uart.c ****     r = 1;
+ 165              		.loc 1 109 5 is_stmt 1 view .LVU32
  166              	.LVL10:
- 176:common/ThirdParty/Segger/Rec/segger_uart.c ****     goto Done;
- 167              		.loc 1 176 5 view .LVU33
-ARM GAS  /tmp/cccIoUbx.s 			page 7
-
-
- 175:common/ThirdParty/Segger/Rec/segger_uart.c ****     r = 1;
- 168              		.loc 1 175 7 is_stmt 0 view .LVU34
+ 110:common/ThirdParty/Segger/Rec/segger_uart.c ****     goto Done;
+ 167              		.loc 1 110 5 view .LVU33
+ 109:common/ThirdParty/Segger/Rec/segger_uart.c ****     r = 1;
+ 168              		.loc 1 109 7 is_stmt 0 view .LVU34
  169 0016 0120     		movs	r0, #1
  170              	.LVL11:
  171              	.L11:
- 177:common/ThirdParty/Segger/Rec/segger_uart.c ****   }
- 178:common/ThirdParty/Segger/Rec/segger_uart.c ****   r = SEGGER_RTT_ReadUpBufferNoLock(_SVInfo.ChannelID, pChar, 1);
- 179:common/ThirdParty/Segger/Rec/segger_uart.c ****   if (r < 0) {  // Failed to read from up buffer?
- 180:common/ThirdParty/Segger/Rec/segger_uart.c ****     r = 0;
- 181:common/ThirdParty/Segger/Rec/segger_uart.c ****   }
- 182:common/ThirdParty/Segger/Rec/segger_uart.c **** Done:
- 183:common/ThirdParty/Segger/Rec/segger_uart.c ****   return r;
- 184:common/ThirdParty/Segger/Rec/segger_uart.c **** }
- 172              		.loc 1 184 1 view .LVU35
+ 111:common/ThirdParty/Segger/Rec/segger_uart.c ****   }
+ 112:common/ThirdParty/Segger/Rec/segger_uart.c ****   r = SEGGER_RTT_ReadUpBufferNoLock(_SVInfo.ChannelID, pChar, 1);
+ 113:common/ThirdParty/Segger/Rec/segger_uart.c ****   if (r < 0) {  // Failed to read from up buffer?
+ 114:common/ThirdParty/Segger/Rec/segger_uart.c ****     r = 0;
+ARM GAS  /tmp/ccTUgzhU.s 			page 6
+
+
+ 115:common/ThirdParty/Segger/Rec/segger_uart.c ****   }
+ 116:common/ThirdParty/Segger/Rec/segger_uart.c **** Done:
+ 117:common/ThirdParty/Segger/Rec/segger_uart.c ****   return r;
+ 118:common/ThirdParty/Segger/Rec/segger_uart.c **** }
+ 172              		.loc 1 118 1 view .LVU35
  173 0018 08BD     		pop	{r3, pc}
  174              	.LVL12:
  175              	.L12:
- 178:common/ThirdParty/Segger/Rec/segger_uart.c ****   if (r < 0) {  // Failed to read from up buffer?
- 176              		.loc 1 178 3 is_stmt 1 view .LVU36
- 178:common/ThirdParty/Segger/Rec/segger_uart.c ****   if (r < 0) {  // Failed to read from up buffer?
- 177              		.loc 1 178 7 is_stmt 0 view .LVU37
+ 112:common/ThirdParty/Segger/Rec/segger_uart.c ****   if (r < 0) {  // Failed to read from up buffer?
+ 176              		.loc 1 112 3 is_stmt 1 view .LVU36
+ 112:common/ThirdParty/Segger/Rec/segger_uart.c ****   if (r < 0) {  // Failed to read from up buffer?
+ 177              		.loc 1 112 7 is_stmt 0 view .LVU37
  178 001a 0122     		movs	r2, #1
  179 001c 0146     		mov	r1, r0
  180 001e 044B     		ldr	r3, .L16
  181 0020 5868     		ldr	r0, [r3, #4]
  182              	.LVL13:
- 178:common/ThirdParty/Segger/Rec/segger_uart.c ****   if (r < 0) {  // Failed to read from up buffer?
- 183              		.loc 1 178 7 view .LVU38
+ 112:common/ThirdParty/Segger/Rec/segger_uart.c ****   if (r < 0) {  // Failed to read from up buffer?
+ 183              		.loc 1 112 7 view .LVU38
  184 0022 FFF7FEFF 		bl	SEGGER_RTT_ReadUpBufferNoLock
  185              	.LVL14:
- 179:common/ThirdParty/Segger/Rec/segger_uart.c ****     r = 0;
- 186              		.loc 1 179 3 is_stmt 1 view .LVU39
- 179:common/ThirdParty/Segger/Rec/segger_uart.c ****     r = 0;
- 187              		.loc 1 179 6 is_stmt 0 view .LVU40
+ 113:common/ThirdParty/Segger/Rec/segger_uart.c ****     r = 0;
+ 186              		.loc 1 113 3 is_stmt 1 view .LVU39
+ 113:common/ThirdParty/Segger/Rec/segger_uart.c ****     r = 0;
+ 187              		.loc 1 113 6 is_stmt 0 view .LVU40
  188 0026 0028     		cmp	r0, #0
- 179:common/ThirdParty/Segger/Rec/segger_uart.c ****     r = 0;
- 189              		.loc 1 179 6 view .LVU41
+ 113:common/ThirdParty/Segger/Rec/segger_uart.c ****     r = 0;
+ 189              		.loc 1 113 6 view .LVU41
  190 0028 F6DA     		bge	.L11
- 180:common/ThirdParty/Segger/Rec/segger_uart.c ****   }
- 191              		.loc 1 180 7 view .LVU42
+ 114:common/ThirdParty/Segger/Rec/segger_uart.c ****   }
+ 191              		.loc 1 114 7 view .LVU42
  192 002a 0020     		movs	r0, #0
  193              	.LVL15:
  194              	.L13:
- 183:common/ThirdParty/Segger/Rec/segger_uart.c **** }
- 195              		.loc 1 183 3 is_stmt 1 view .LVU43
- 183:common/ThirdParty/Segger/Rec/segger_uart.c **** }
- 196              		.loc 1 183 10 is_stmt 0 view .LVU44
+ 117:common/ThirdParty/Segger/Rec/segger_uart.c **** }
+ 195              		.loc 1 117 3 is_stmt 1 view .LVU43
+ 117:common/ThirdParty/Segger/Rec/segger_uart.c **** }
+ 196              		.loc 1 117 10 is_stmt 0 view .LVU44
  197 002c F4E7     		b	.L11
  198              	.L17:
  199 002e 00BF     		.align	2
@@ -418,58 +349,53 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  204              	.LFE230:
  206              		.section	.text.HIF_UART_WaitForTxEnd,"ax",%progbits
  207              		.align	1
-ARM GAS  /tmp/cccIoUbx.s 			page 8
-
-
  208              		.global	HIF_UART_WaitForTxEnd
  209              		.syntax unified
  210              		.thumb
  211              		.thumb_func
  213              	HIF_UART_WaitForTxEnd:
  214              	.LFB232:
- 185:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 186:common/ThirdParty/Segger/Rec/segger_uart.c **** void SEGGER_UART_init(U32 baud)
- 187:common/ThirdParty/Segger/Rec/segger_uart.c **** {
- 188:common/ThirdParty/Segger/Rec/segger_uart.c **** 	HIF_UART_Init(baud, _cbOnUARTTx, _cbOnUARTRx);
- 189:common/ThirdParty/Segger/Rec/segger_uart.c **** }
- 190:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 191:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 192:common/ThirdParty/Segger/Rec/segger_uart.c **** /*********************************************************************
- 193:common/ThirdParty/Segger/Rec/segger_uart.c **** *
- 194:common/ThirdParty/Segger/Rec/segger_uart.c **** *       HIF_UART_WaitForTxEnd
- 195:common/ThirdParty/Segger/Rec/segger_uart.c **** */
- 196:common/ThirdParty/Segger/Rec/segger_uart.c **** void HIF_UART_WaitForTxEnd(void) {
- 215              		.loc 1 196 34 is_stmt 1 view -0
+ 119:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+ 120:common/ThirdParty/Segger/Rec/segger_uart.c **** void SEGGER_UART_init(U32 baud)
+ 121:common/ThirdParty/Segger/Rec/segger_uart.c **** {
+ARM GAS  /tmp/ccTUgzhU.s 			page 7
+
+
+ 122:common/ThirdParty/Segger/Rec/segger_uart.c **** 	HIF_UART_Init(baud, _cbOnUARTTx, _cbOnUARTRx);
+ 123:common/ThirdParty/Segger/Rec/segger_uart.c **** }
+ 124:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+ 125:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+ 126:common/ThirdParty/Segger/Rec/segger_uart.c **** /*********************************************************************
+ 127:common/ThirdParty/Segger/Rec/segger_uart.c **** *
+ 128:common/ThirdParty/Segger/Rec/segger_uart.c **** *       HIF_UART_WaitForTxEnd
+ 129:common/ThirdParty/Segger/Rec/segger_uart.c **** */
+ 130:common/ThirdParty/Segger/Rec/segger_uart.c **** void HIF_UART_WaitForTxEnd(void) {
+ 215              		.loc 1 130 34 is_stmt 1 view -0
  216              		.cfi_startproc
  217              		@ args = 0, pretend = 0, frame = 0
  218              		@ frame_needed = 0, uses_anonymous_args = 0
  219              		@ link register save eliminated.
  220              	.L19:
- 197:common/ThirdParty/Segger/Rec/segger_uart.c ****   //
- 198:common/ThirdParty/Segger/Rec/segger_uart.c ****   // Wait until transmission has finished (e.g. before changing baudrate).
- 199:common/ThirdParty/Segger/Rec/segger_uart.c ****   //
- 200:common/ThirdParty/Segger/Rec/segger_uart.c ****   // while ((USART_SR & (1 << USART_TXE)) == 0);  // Wait until transmit buffer empty (Last byte sh
- 201:common/ThirdParty/Segger/Rec/segger_uart.c ****   // while ((USART_SR & (1 << USART_TC)) == 0);   // Wait until transmission is complete
- 202:common/ThirdParty/Segger/Rec/segger_uart.c ****   while ((USART_ISR & (1 << USART_TXE)) == 0);
- 221              		.loc 1 202 41 discriminator 1 view .LVU46
- 222              		.loc 1 202 11 is_stmt 0 discriminator 1 view .LVU47
+ 131:common/ThirdParty/Segger/Rec/segger_uart.c ****   while ((USART_ISR & (1 << USART_TXE)) == 0);
+ 221              		.loc 1 131 41 discriminator 1 view .LVU46
+ 222              		.loc 1 131 11 is_stmt 0 discriminator 1 view .LVU47
  223 0000 4FF04023 		mov	r3, #1073758208
  224 0004 D3F81C34 		ldr	r3, [r3, #1052]
- 225              		.loc 1 202 41 discriminator 1 view .LVU48
+ 225              		.loc 1 131 41 discriminator 1 view .LVU48
  226 0008 13F0800F 		tst	r3, #128
  227 000c F8D0     		beq	.L19
  228              	.L20:
- 203:common/ThirdParty/Segger/Rec/segger_uart.c ****   while ((USART_ISR & (1 << USART_TC)) == 0);
- 229              		.loc 1 203 40 is_stmt 1 discriminator 1 view .LVU49
- 230              		.loc 1 203 11 is_stmt 0 discriminator 1 view .LVU50
+ 132:common/ThirdParty/Segger/Rec/segger_uart.c ****   while ((USART_ISR & (1 << USART_TC)) == 0);
+ 229              		.loc 1 132 40 is_stmt 1 discriminator 1 view .LVU49
+ 230              		.loc 1 132 11 is_stmt 0 discriminator 1 view .LVU50
  231 000e 4FF04023 		mov	r3, #1073758208
  232 0012 D3F81C34 		ldr	r3, [r3, #1052]
- 233              		.loc 1 203 40 discriminator 1 view .LVU51
+ 233              		.loc 1 132 40 discriminator 1 view .LVU51
  234 0016 13F0400F 		tst	r3, #64
  235 001a F8D0     		beq	.L20
- 204:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 205:common/ThirdParty/Segger/Rec/segger_uart.c **** }
- 236              		.loc 1 205 1 view .LVU52
+ 133:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+ 134:common/ThirdParty/Segger/Rec/segger_uart.c **** }
+ 236              		.loc 1 134 1 view .LVU52
  237 001c 7047     		bx	lr
  238              		.cfi_endproc
  239              	.LFE232:
@@ -478,32 +404,32 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  243              		.global	HIF_UART_EnableTXEInterrupt
  244              		.syntax unified
  245              		.thumb
-ARM GAS  /tmp/cccIoUbx.s 			page 9
-
-
  246              		.thumb_func
  248              	HIF_UART_EnableTXEInterrupt:
  249              	.LFB233:
- 206:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 207:common/ThirdParty/Segger/Rec/segger_uart.c **** /*********************************************************************
- 208:common/ThirdParty/Segger/Rec/segger_uart.c **** *
- 209:common/ThirdParty/Segger/Rec/segger_uart.c **** *       HIF_UART_EnableTXEInterrupt()
- 210:common/ThirdParty/Segger/Rec/segger_uart.c **** */
- 211:common/ThirdParty/Segger/Rec/segger_uart.c **** void HIF_UART_EnableTXEInterrupt(void) {
- 250              		.loc 1 211 40 is_stmt 1 view -0
+ 135:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+ 136:common/ThirdParty/Segger/Rec/segger_uart.c **** /*********************************************************************
+ 137:common/ThirdParty/Segger/Rec/segger_uart.c **** *
+ 138:common/ThirdParty/Segger/Rec/segger_uart.c **** *       HIF_UART_EnableTXEInterrupt()
+ 139:common/ThirdParty/Segger/Rec/segger_uart.c **** */
+ 140:common/ThirdParty/Segger/Rec/segger_uart.c **** void HIF_UART_EnableTXEInterrupt(void) {
+ 250              		.loc 1 140 40 is_stmt 1 view -0
  251              		.cfi_startproc
  252              		@ args = 0, pretend = 0, frame = 0
  253              		@ frame_needed = 0, uses_anonymous_args = 0
  254              		@ link register save eliminated.
- 212:common/ThirdParty/Segger/Rec/segger_uart.c ****   USART_CR1 |= (1 << USART_TXEIE);
- 255              		.loc 1 212 3 view .LVU54
+ARM GAS  /tmp/ccTUgzhU.s 			page 8
+
+
+ 141:common/ThirdParty/Segger/Rec/segger_uart.c ****   USART_CR1 |= (1 << USART_TXEIE);
+ 255              		.loc 1 141 3 view .LVU54
  256 0000 4FF04022 		mov	r2, #1073758208
  257 0004 D2F80034 		ldr	r3, [r2, #1024]
- 258              		.loc 1 212 13 is_stmt 0 view .LVU55
+ 258              		.loc 1 141 13 is_stmt 0 view .LVU55
  259 0008 43F08003 		orr	r3, r3, #128
  260 000c C2F80034 		str	r3, [r2, #1024]
- 213:common/ThirdParty/Segger/Rec/segger_uart.c **** }
- 261              		.loc 1 213 1 view .LVU56
+ 142:common/ThirdParty/Segger/Rec/segger_uart.c **** }
+ 261              		.loc 1 142 1 view .LVU56
  262 0010 7047     		bx	lr
  263              		.cfi_endproc
  264              	.LFE233:
@@ -516,98 +442,45 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  273              	HIF_UART_Init:
  274              	.LVL16:
  275              	.LFB234:
- 214:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 215:common/ThirdParty/Segger/Rec/segger_uart.c **** /*********************************************************************
- 216:common/ThirdParty/Segger/Rec/segger_uart.c **** *
- 217:common/ThirdParty/Segger/Rec/segger_uart.c **** *       HIF_UART_Init()
- 218:common/ThirdParty/Segger/Rec/segger_uart.c **** */
- 219:common/ThirdParty/Segger/Rec/segger_uart.c **** // void HIF_UART_Init(uint32_t Baudrate, UART_ON_TX_FUNC_P cbOnTx, UART_ON_RX_FUNC_P cbOnRx) {
- 220:common/ThirdParty/Segger/Rec/segger_uart.c **** //   uint32_t v;
- 221:common/ThirdParty/Segger/Rec/segger_uart.c **** //   uint32_t Div;
- 222:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 223:common/ThirdParty/Segger/Rec/segger_uart.c **** //   // 1. Włącz zegary (USART2, GPIOA)
- 224:common/ThirdParty/Segger/Rec/segger_uart.c **** //   RCC_APB1ENR1 |= (1 << 17);
- 225:common/ThirdParty/Segger/Rec/segger_uart.c **** //   RCC_AHB2ENR  |= (1 << 0);
- 226:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 227:common/ThirdParty/Segger/Rec/segger_uart.c **** //   // 2. Konfiguracja AF7 dla PA2 i PA3
- 228:common/ThirdParty/Segger/Rec/segger_uart.c **** //   v  = GPIO_AFRL;
- 229:common/ThirdParty/Segger/Rec/segger_uart.c **** //   v &= ~((15UL << (GPIO_UART_TX_BIT * 4)) | (15UL << (GPIO_UART_RX_BIT * 4)));
- 230:common/ThirdParty/Segger/Rec/segger_uart.c **** //   v |=  (( 7UL << (GPIO_UART_TX_BIT * 4)) | ( 7UL << (GPIO_UART_RX_BIT * 4)));
- 231:common/ThirdParty/Segger/Rec/segger_uart.c **** //   GPIO_AFRL = v;
- 232:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 233:common/ThirdParty/Segger/Rec/segger_uart.c **** //   // 3. Konfiguracja MODER
- 234:common/ThirdParty/Segger/Rec/segger_uart.c **** //   v  = GPIO_MODER;
- 235:common/ThirdParty/Segger/Rec/segger_uart.c **** //   v &= ~((3UL << (GPIO_UART_TX_BIT * 2)) | (3UL << (GPIO_UART_RX_BIT * 2)));
-ARM GAS  /tmp/cccIoUbx.s 			page 10
-
-
- 236:common/ThirdParty/Segger/Rec/segger_uart.c **** //   v |=  ((2UL << (GPIO_UART_TX_BIT * 2)) | (2UL << (GPIO_UART_RX_BIT * 2)));
- 237:common/ThirdParty/Segger/Rec/segger_uart.c **** //   GPIO_MODER = v;
- 238:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 239:common/ThirdParty/Segger/Rec/segger_uart.c **** //   // 4. Inicjalizacja USART2
- 240:common/ThirdParty/Segger/Rec/segger_uart.c **** //   USART_CR1 &= ~1; // Wyłącz UE
- 241:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 242:common/ThirdParty/Segger/Rec/segger_uart.c **** //   USART_CR1 = 0
- 243:common/ThirdParty/Segger/Rec/segger_uart.c **** //             | (0 << 28) | (0 << 12) | (1 << 15) | (0 << 10)
- 244:common/ThirdParty/Segger/Rec/segger_uart.c **** //             | (1 <<  5) | (1 <<  3) | (1 <<  2);
- 245:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 246:common/ThirdParty/Segger/Rec/segger_uart.c **** //   // 5. Ustawienie Baudrate
- 247:common/ThirdParty/Segger/Rec/segger_uart.c **** //   Div = (2 * UART_BASECLK) / Baudrate;
- 248:common/ThirdParty/Segger/Rec/segger_uart.c **** //   uint32_t brr = Div & 0xFFF0;
- 249:common/ThirdParty/Segger/Rec/segger_uart.c **** //   brr |= (Div & 0x000F) >> 1;
- 250:common/ThirdParty/Segger/Rec/segger_uart.c **** //   USART_BRR = brr;
- 251:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 252:common/ThirdParty/Segger/Rec/segger_uart.c **** //   USART_CR1 |= 1; // Włącz UE
- 253:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 254:common/ThirdParty/Segger/Rec/segger_uart.c **** //   // 6. Przerwania
- 255:common/ThirdParty/Segger/Rec/segger_uart.c **** //   _cbOnRx = cbOnRx;
- 256:common/ThirdParty/Segger/Rec/segger_uart.c **** //   _cbOnTx = cbOnTx;
- 257:common/ThirdParty/Segger/Rec/segger_uart.c **** //   NVIC_SetPriority(USART_IRQn, 6);
- 258:common/ThirdParty/Segger/Rec/segger_uart.c **** //   NVIC_EnableIRQ(USART_IRQn);
- 259:common/ThirdParty/Segger/Rec/segger_uart.c **** // }
- 260:common/ThirdParty/Segger/Rec/segger_uart.c **** void HIF_UART_Init(uint32_t Baudrate, UART_ON_TX_FUNC_P cbOnTx, UART_ON_RX_FUNC_P cbOnRx) {
- 276              		.loc 1 260 91 is_stmt 1 view -0
+ 143:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+ 144:common/ThirdParty/Segger/Rec/segger_uart.c **** /*********************************************************************
+ 145:common/ThirdParty/Segger/Rec/segger_uart.c **** *
+ 146:common/ThirdParty/Segger/Rec/segger_uart.c **** *       HIF_UART_Init()
+ 147:common/ThirdParty/Segger/Rec/segger_uart.c **** */
+ 148:common/ThirdParty/Segger/Rec/segger_uart.c **** void HIF_UART_Init(uint32_t Baudrate, UART_ON_TX_FUNC_P cbOnTx, UART_ON_RX_FUNC_P cbOnRx) {
+ 276              		.loc 1 148 91 is_stmt 1 view -0
  277              		.cfi_startproc
  278              		@ args = 0, pretend = 0, frame = 0
  279              		@ frame_needed = 0, uses_anonymous_args = 0
  280              		@ link register save eliminated.
- 261:common/ThirdParty/Segger/Rec/segger_uart.c ****   // 1. Zignoruj Baudrate tutaj - zakładamy, że MX_USART2_UART_Init() w main() ustawił go na 115
- 262:common/ThirdParty/Segger/Rec/segger_uart.c ****   // Jeśli chcesz zmieniać dynamicznie, musiałbyś użyć HAL_UART_Init ponownie.
- 263:common/ThirdParty/Segger/Rec/segger_uart.c ****   
- 264:common/ThirdParty/Segger/Rec/segger_uart.c ****   // 2. Zapisz callbacki
- 265:common/ThirdParty/Segger/Rec/segger_uart.c ****   _cbOnRx = cbOnRx;
- 281              		.loc 1 265 3 view .LVU58
- 282              		.loc 1 265 11 is_stmt 0 view .LVU59
+ 149:common/ThirdParty/Segger/Rec/segger_uart.c ****   _cbOnRx = cbOnRx;
+ 281              		.loc 1 149 3 view .LVU58
+ 282              		.loc 1 149 11 is_stmt 0 view .LVU59
  283 0000 074B     		ldr	r3, .L23
  284 0002 1A60     		str	r2, [r3]
- 266:common/ThirdParty/Segger/Rec/segger_uart.c ****   _cbOnTx = cbOnTx;
- 285              		.loc 1 266 3 is_stmt 1 view .LVU60
- 286              		.loc 1 266 11 is_stmt 0 view .LVU61
+ 150:common/ThirdParty/Segger/Rec/segger_uart.c ****   _cbOnTx = cbOnTx;
+ 285              		.loc 1 150 3 is_stmt 1 view .LVU60
+ 286              		.loc 1 150 11 is_stmt 0 view .LVU61
  287 0004 074B     		ldr	r3, .L23+4
  288 0006 1960     		str	r1, [r3]
- 267:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 268:common/ThirdParty/Segger/Rec/segger_uart.c ****   // 3. Włącz przerwania w rejestrach (HAL tego domyślnie nie robi dla RXNE/TXE w trybie ciągł
- 269:common/ThirdParty/Segger/Rec/segger_uart.c ****   // Włącz RXNE Interrupt (Odbieranie)
- 270:common/ThirdParty/Segger/Rec/segger_uart.c ****   USART2->CR1 |= (1 << 5); // RXNEIE
- 289              		.loc 1 270 3 is_stmt 1 view .LVU62
- 290              		.loc 1 270 9 is_stmt 0 view .LVU63
+ 151:common/ThirdParty/Segger/Rec/segger_uart.c ****   USART2->CR1 |= (1 << 5); // RXNEIE
+ 289              		.loc 1 151 3 is_stmt 1 view .LVU62
+ 290              		.loc 1 151 9 is_stmt 0 view .LVU63
  291 0008 074A     		ldr	r2, .L23+8
  292              	.LVL17:
- 293              		.loc 1 270 9 view .LVU64
+ 293              		.loc 1 151 9 view .LVU64
  294 000a 1368     		ldr	r3, [r2]
- 295              		.loc 1 270 15 view .LVU65
+ 295              		.loc 1 151 15 view .LVU65
  296 000c 43F02003 		orr	r3, r3, #32
  297 0010 1360     		str	r3, [r2]
-ARM GAS  /tmp/cccIoUbx.s 			page 11
-
-
  298              	.LVL18:
- 271:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 272:common/ThirdParty/Segger/Rec/segger_uart.c ****   // 4. Włącz przerwanie w NVIC (HAL to robi, ale dla pewności)
- 273:common/ThirdParty/Segger/Rec/segger_uart.c ****   NVIC_SetPriority(USART2_IRQn, 6);
- 299              		.loc 1 273 3 is_stmt 1 view .LVU66
+ 152:common/ThirdParty/Segger/Rec/segger_uart.c ****   NVIC_SetPriority(USART2_IRQn, 6);
+ 299              		.loc 1 152 3 is_stmt 1 view .LVU66
  300              	.LBB6:
  301              	.LBI6:
+ARM GAS  /tmp/ccTUgzhU.s 			page 9
+
+
  302              		.file 2 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4
    1:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /**************************************************************************//**
    2:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****  * @file     core_cm4.h
@@ -658,9 +531,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
   47:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****    \li Required Rule 18.4, declaration of union type or object of union type: '{...}'.<br>
   48:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****      Unions are used for effective representation of core registers.
   49:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
-ARM GAS  /tmp/cccIoUbx.s 			page 12
-
-
   50:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****    \li Advisory Rule 19.7, Function-like macro defined.<br>
   51:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****      Function-like macros are used to allow more efficient code.
   52:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****  */
@@ -668,6 +538,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
   54:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
   55:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /*******************************************************************************
   56:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****  *                 CMSIS definitions
+ARM GAS  /tmp/ccTUgzhU.s 			page 10
+
+
   57:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****  ******************************************************************************/
   58:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /**
   59:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   \ingroup Cortex_M4
@@ -718,9 +591,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  104:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****     #else
  105:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****       #error "Compiler generates FPU instructions for a device without an FPU (check __FPU_PRESENT)
  106:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****       #define __FPU_USED       0U
-ARM GAS  /tmp/cccIoUbx.s 			page 13
-
-
  107:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****     #endif
  108:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   #else
  109:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****     #define __FPU_USED         0U
@@ -728,6 +598,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  111:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
  112:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #elif defined ( __ICCARM__ )
  113:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   #if defined __ARMVFP__
+ARM GAS  /tmp/ccTUgzhU.s 			page 11
+
+
  114:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****     #if defined (__FPU_PRESENT) && (__FPU_PRESENT == 1U)
  115:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****       #define __FPU_USED       1U
  116:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****     #else
@@ -778,9 +651,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  161:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
  162:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #include "cmsis_compiler.h"               /* CMSIS compiler specific defines */
  163:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
-ARM GAS  /tmp/cccIoUbx.s 			page 14
-
-
  164:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
  165:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #ifdef __cplusplus
  166:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** }
@@ -788,6 +658,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  168:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
  169:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #endif /* __CORE_CM4_H_GENERIC */
  170:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
+ARM GAS  /tmp/ccTUgzhU.s 			page 12
+
+
  171:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #ifndef __CMSIS_GENERIC
  172:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
  173:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #ifndef __CORE_CM4_H_DEPENDANT
@@ -838,9 +711,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  218:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #else
  219:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   #define   __I     volatile const       /*!< Defines 'read only' permissions */
  220:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #endif
-ARM GAS  /tmp/cccIoUbx.s 			page 15
-
-
  221:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define     __O     volatile             /*!< Defines 'write only' permissions */
  222:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define     __IO    volatile             /*!< Defines 'read / write' permissions */
  223:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
@@ -848,6 +718,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  225:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define     __IM     volatile const      /*! Defines 'read only' structure member permissions */
  226:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define     __OM     volatile            /*! Defines 'write only' structure member permissions */
  227:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define     __IOM    volatile            /*! Defines 'read / write' structure member permissions */
+ARM GAS  /tmp/ccTUgzhU.s 			page 13
+
+
  228:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
  229:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /*@} end of group Cortex_M4 */
  230:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
@@ -898,9 +771,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  275:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /* APSR Register Definitions */
  276:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define APSR_N_Pos                         31U                                            /*!< APSR
  277:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define APSR_N_Msk                         (1UL << APSR_N_Pos)                            /*!< APSR
-ARM GAS  /tmp/cccIoUbx.s 			page 16
-
-
  278:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
  279:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define APSR_Z_Pos                         30U                                            /*!< APSR
  280:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define APSR_Z_Msk                         (1UL << APSR_Z_Pos)                            /*!< APSR
@@ -908,6 +778,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  282:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define APSR_C_Pos                         29U                                            /*!< APSR
  283:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define APSR_C_Msk                         (1UL << APSR_C_Pos)                            /*!< APSR
  284:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
+ARM GAS  /tmp/ccTUgzhU.s 			page 14
+
+
  285:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define APSR_V_Pos                         28U                                            /*!< APSR
  286:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define APSR_V_Msk                         (1UL << APSR_V_Pos)                            /*!< APSR
  287:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
@@ -958,9 +831,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  332:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   } b;                                   /*!< Structure used for bit  access */
  333:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   uint32_t w;                            /*!< Type      used for word access */
  334:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** } xPSR_Type;
-ARM GAS  /tmp/cccIoUbx.s 			page 17
-
-
  335:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
  336:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /* xPSR Register Definitions */
  337:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define xPSR_N_Pos                         31U                                            /*!< xPSR
@@ -968,6 +838,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  339:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
  340:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define xPSR_Z_Pos                         30U                                            /*!< xPSR
  341:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define xPSR_Z_Msk                         (1UL << xPSR_Z_Pos)                            /*!< xPSR
+ARM GAS  /tmp/ccTUgzhU.s 			page 15
+
+
  342:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
  343:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define xPSR_C_Pos                         29U                                            /*!< xPSR
  344:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define xPSR_C_Msk                         (1UL << xPSR_C_Pos)                            /*!< xPSR
@@ -1018,9 +891,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  389:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
  390:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define CONTROL_nPRIV_Pos                   0U                                            /*!< CONT
  391:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define CONTROL_nPRIV_Msk                  (1UL /*<< CONTROL_nPRIV_Pos*/)                 /*!< CONT
-ARM GAS  /tmp/cccIoUbx.s 			page 18
-
-
  392:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
  393:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /*@} end of group CMSIS_CORE */
  394:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
@@ -1028,6 +898,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  396:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /**
  397:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   \ingroup    CMSIS_core_register
  398:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   \defgroup   CMSIS_NVIC  Nested Vectored Interrupt Controller (NVIC)
+ARM GAS  /tmp/ccTUgzhU.s 			page 16
+
+
  399:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   \brief      Type definitions for the NVIC Registers
  400:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   @{
  401:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****  */
@@ -1078,9 +951,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  446:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IOM uint32_t SCR;                    /*!< Offset: 0x010 (R/W)  System Control Register */
  447:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IOM uint32_t CCR;                    /*!< Offset: 0x014 (R/W)  Configuration Control Register *
  448:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IOM uint8_t  SHP[12U];               /*!< Offset: 0x018 (R/W)  System Handlers Priority Registe
-ARM GAS  /tmp/cccIoUbx.s 			page 19
-
-
  449:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IOM uint32_t SHCSR;                  /*!< Offset: 0x024 (R/W)  System Handler Control and State
  450:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IOM uint32_t CFSR;                   /*!< Offset: 0x028 (R/W)  Configurable Fault Status Regist
  451:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IOM uint32_t HFSR;                   /*!< Offset: 0x02C (R/W)  HardFault Status Register */
@@ -1088,6 +958,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  453:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IOM uint32_t MMFAR;                  /*!< Offset: 0x034 (R/W)  MemManage Fault Address Register
  454:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IOM uint32_t BFAR;                   /*!< Offset: 0x038 (R/W)  BusFault Address Register */
  455:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IOM uint32_t AFSR;                   /*!< Offset: 0x03C (R/W)  Auxiliary Fault Status Register 
+ARM GAS  /tmp/ccTUgzhU.s 			page 17
+
+
  456:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IM  uint32_t PFR[2U];                /*!< Offset: 0x040 (R/ )  Processor Feature Register */
  457:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IM  uint32_t DFR;                    /*!< Offset: 0x048 (R/ )  Debug Feature Register */
  458:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IM  uint32_t ADR;                    /*!< Offset: 0x04C (R/ )  Auxiliary Feature Register */
@@ -1138,9 +1011,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  503:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_ICSR_VECTPENDING_Pos           12U                                            /*!< SCB 
  504:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_ICSR_VECTPENDING_Msk           (0x1FFUL << SCB_ICSR_VECTPENDING_Pos)          /*!< SCB 
  505:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
-ARM GAS  /tmp/cccIoUbx.s 			page 20
-
-
  506:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_ICSR_RETTOBASE_Pos             11U                                            /*!< SCB 
  507:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_ICSR_RETTOBASE_Msk             (1UL << SCB_ICSR_RETTOBASE_Pos)                /*!< SCB 
  508:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
@@ -1148,6 +1018,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  510:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_ICSR_VECTACTIVE_Msk            (0x1FFUL /*<< SCB_ICSR_VECTACTIVE_Pos*/)       /*!< SCB 
  511:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
  512:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /* SCB Vector Table Offset Register Definitions */
+ARM GAS  /tmp/ccTUgzhU.s 			page 18
+
+
  513:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_VTOR_TBLOFF_Pos                 7U                                            /*!< SCB 
  514:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_VTOR_TBLOFF_Msk                (0x1FFFFFFUL << SCB_VTOR_TBLOFF_Pos)           /*!< SCB 
  515:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
@@ -1198,9 +1071,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  560:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
  561:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_CCR_USERSETMPEND_Pos            1U                                            /*!< SCB 
  562:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_CCR_USERSETMPEND_Msk           (1UL << SCB_CCR_USERSETMPEND_Pos)              /*!< SCB 
-ARM GAS  /tmp/cccIoUbx.s 			page 21
-
-
  563:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
  564:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_CCR_NONBASETHRDENA_Pos          0U                                            /*!< SCB 
  565:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_CCR_NONBASETHRDENA_Msk         (1UL /*<< SCB_CCR_NONBASETHRDENA_Pos*/)        /*!< SCB 
@@ -1208,6 +1078,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  567:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /* SCB System Handler Control and State Register Definitions */
  568:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_SHCSR_USGFAULTENA_Pos          18U                                            /*!< SCB 
  569:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_SHCSR_USGFAULTENA_Msk          (1UL << SCB_SHCSR_USGFAULTENA_Pos)             /*!< SCB 
+ARM GAS  /tmp/ccTUgzhU.s 			page 19
+
+
  570:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
  571:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_SHCSR_BUSFAULTENA_Pos          17U                                            /*!< SCB 
  572:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_SHCSR_BUSFAULTENA_Msk          (1UL << SCB_SHCSR_BUSFAULTENA_Pos)             /*!< SCB 
@@ -1258,9 +1131,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  617:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_CFSR_MEMFAULTSR_Pos             0U                                            /*!< SCB 
  618:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_CFSR_MEMFAULTSR_Msk            (0xFFUL /*<< SCB_CFSR_MEMFAULTSR_Pos*/)        /*!< SCB 
  619:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
-ARM GAS  /tmp/cccIoUbx.s 			page 22
-
-
  620:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /* MemManage Fault Status Register (part of SCB Configurable Fault Status Register) */
  621:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_CFSR_MMARVALID_Pos             (SCB_SHCSR_MEMFAULTACT_Pos + 7U)               /*!< SCB 
  622:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_CFSR_MMARVALID_Msk             (1UL << SCB_CFSR_MMARVALID_Pos)                /*!< SCB 
@@ -1268,6 +1138,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  624:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_CFSR_MLSPERR_Pos               (SCB_SHCSR_MEMFAULTACT_Pos + 5U)               /*!< SCB 
  625:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_CFSR_MLSPERR_Msk               (1UL << SCB_CFSR_MLSPERR_Pos)                  /*!< SCB 
  626:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
+ARM GAS  /tmp/ccTUgzhU.s 			page 20
+
+
  627:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_CFSR_MSTKERR_Pos               (SCB_SHCSR_MEMFAULTACT_Pos + 4U)               /*!< SCB 
  628:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_CFSR_MSTKERR_Msk               (1UL << SCB_CFSR_MSTKERR_Pos)                  /*!< SCB 
  629:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
@@ -1318,9 +1191,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  674:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_CFSR_INVSTATE_Pos             (SCB_CFSR_USGFAULTSR_Pos + 1U)                  /*!< SCB 
  675:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_CFSR_INVSTATE_Msk             (1UL << SCB_CFSR_INVSTATE_Pos)                  /*!< SCB 
  676:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
-ARM GAS  /tmp/cccIoUbx.s 			page 23
-
-
  677:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_CFSR_UNDEFINSTR_Pos           (SCB_CFSR_USGFAULTSR_Pos + 0U)                  /*!< SCB 
  678:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_CFSR_UNDEFINSTR_Msk           (1UL << SCB_CFSR_UNDEFINSTR_Pos)                /*!< SCB 
  679:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
@@ -1328,6 +1198,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  681:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_HFSR_DEBUGEVT_Pos              31U                                            /*!< SCB 
  682:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_HFSR_DEBUGEVT_Msk              (1UL << SCB_HFSR_DEBUGEVT_Pos)                 /*!< SCB 
  683:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
+ARM GAS  /tmp/ccTUgzhU.s 			page 21
+
+
  684:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_HFSR_FORCED_Pos                30U                                            /*!< SCB 
  685:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCB_HFSR_FORCED_Msk                (1UL << SCB_HFSR_FORCED_Pos)                   /*!< SCB 
  686:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
@@ -1378,9 +1251,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  731:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCnSCB_ACTLR_DISOOFP_Pos            9U                                         /*!< ACTLR: 
  732:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCnSCB_ACTLR_DISOOFP_Msk           (1UL << SCnSCB_ACTLR_DISOOFP_Pos)           /*!< ACTLR: 
  733:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
-ARM GAS  /tmp/cccIoUbx.s 			page 24
-
-
  734:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCnSCB_ACTLR_DISFPCA_Pos            8U                                         /*!< ACTLR: 
  735:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCnSCB_ACTLR_DISFPCA_Msk           (1UL << SCnSCB_ACTLR_DISFPCA_Pos)           /*!< ACTLR: 
  736:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
@@ -1388,6 +1258,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  738:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCnSCB_ACTLR_DISFOLD_Msk           (1UL << SCnSCB_ACTLR_DISFOLD_Pos)           /*!< ACTLR: 
  739:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
  740:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCnSCB_ACTLR_DISDEFWBUF_Pos         1U                                         /*!< ACTLR: 
+ARM GAS  /tmp/ccTUgzhU.s 			page 22
+
+
  741:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCnSCB_ACTLR_DISDEFWBUF_Msk        (1UL << SCnSCB_ACTLR_DISDEFWBUF_Pos)        /*!< ACTLR: 
  742:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
  743:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SCnSCB_ACTLR_DISMCYCINT_Pos         0U                                         /*!< ACTLR: 
@@ -1438,9 +1311,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  788:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /* SysTick Calibration Register Definitions */
  789:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SysTick_CALIB_NOREF_Pos            31U                                            /*!< SysT
  790:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SysTick_CALIB_NOREF_Msk            (1UL << SysTick_CALIB_NOREF_Pos)               /*!< SysT
-ARM GAS  /tmp/cccIoUbx.s 			page 25
-
-
  791:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
  792:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SysTick_CALIB_SKEW_Pos             30U                                            /*!< SysT
  793:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SysTick_CALIB_SKEW_Msk             (1UL << SysTick_CALIB_SKEW_Pos)                /*!< SysT
@@ -1448,6 +1318,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  795:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SysTick_CALIB_TENMS_Pos             0U                                            /*!< SysT
  796:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define SysTick_CALIB_TENMS_Msk            (0xFFFFFFUL /*<< SysTick_CALIB_TENMS_Pos*/)    /*!< SysT
  797:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
+ARM GAS  /tmp/ccTUgzhU.s 			page 23
+
+
  798:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /*@} end of group CMSIS_SysTick */
  799:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
  800:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
@@ -1498,9 +1371,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  845:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define ITM_TPR_PRIVMASK_Pos                0U                                            /*!< ITM 
  846:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define ITM_TPR_PRIVMASK_Msk               (0xFFFFFFFFUL /*<< ITM_TPR_PRIVMASK_Pos*/)     /*!< ITM 
  847:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
-ARM GAS  /tmp/cccIoUbx.s 			page 26
-
-
  848:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /* ITM Trace Control Register Definitions */
  849:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define ITM_TCR_BUSY_Pos                   23U                                            /*!< ITM 
  850:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define ITM_TCR_BUSY_Msk                   (1UL << ITM_TCR_BUSY_Pos)                      /*!< ITM 
@@ -1508,6 +1378,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  852:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define ITM_TCR_TraceBusID_Pos             16U                                            /*!< ITM 
  853:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define ITM_TCR_TraceBusID_Msk             (0x7FUL << ITM_TCR_TraceBusID_Pos)             /*!< ITM 
  854:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
+ARM GAS  /tmp/ccTUgzhU.s 			page 24
+
+
  855:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define ITM_TCR_GTSFREQ_Pos                10U                                            /*!< ITM 
  856:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define ITM_TCR_GTSFREQ_Msk                (3UL << ITM_TCR_GTSFREQ_Pos)                   /*!< ITM 
  857:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
@@ -1558,9 +1431,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  902:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IOM uint32_t CYCCNT;                 /*!< Offset: 0x004 (R/W)  Cycle Count Register */
  903:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IOM uint32_t CPICNT;                 /*!< Offset: 0x008 (R/W)  CPI Count Register */
  904:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IOM uint32_t EXCCNT;                 /*!< Offset: 0x00C (R/W)  Exception Overhead Count Registe
-ARM GAS  /tmp/cccIoUbx.s 			page 27
-
-
  905:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IOM uint32_t SLEEPCNT;               /*!< Offset: 0x010 (R/W)  Sleep Count Register */
  906:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IOM uint32_t LSUCNT;                 /*!< Offset: 0x014 (R/W)  LSU Count Register */
  907:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IOM uint32_t FOLDCNT;                /*!< Offset: 0x018 (R/W)  Folded-instruction Count Registe
@@ -1568,6 +1438,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  909:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IOM uint32_t COMP0;                  /*!< Offset: 0x020 (R/W)  Comparator Register 0 */
  910:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IOM uint32_t MASK0;                  /*!< Offset: 0x024 (R/W)  Mask Register 0 */
  911:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IOM uint32_t FUNCTION0;              /*!< Offset: 0x028 (R/W)  Function Register 0 */
+ARM GAS  /tmp/ccTUgzhU.s 			page 25
+
+
  912:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****         uint32_t RESERVED0[1U];
  913:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IOM uint32_t COMP1;                  /*!< Offset: 0x030 (R/W)  Comparator Register 1 */
  914:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IOM uint32_t MASK1;                  /*!< Offset: 0x034 (R/W)  Mask Register 1 */
@@ -1618,9 +1491,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  959:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
  960:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define DWT_CTRL_EXCTRCENA_Pos             16U                                         /*!< DWT CTR
  961:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define DWT_CTRL_EXCTRCENA_Msk             (0x1UL << DWT_CTRL_EXCTRCENA_Pos)           /*!< DWT CTR
-ARM GAS  /tmp/cccIoUbx.s 			page 28
-
-
  962:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
  963:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define DWT_CTRL_PCSAMPLENA_Pos            12U                                         /*!< DWT CTR
  964:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define DWT_CTRL_PCSAMPLENA_Msk            (0x1UL << DWT_CTRL_PCSAMPLENA_Pos)          /*!< DWT CTR
@@ -1628,6 +1498,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  966:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define DWT_CTRL_SYNCTAP_Pos               10U                                         /*!< DWT CTR
  967:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define DWT_CTRL_SYNCTAP_Msk               (0x3UL << DWT_CTRL_SYNCTAP_Pos)             /*!< DWT CTR
  968:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
+ARM GAS  /tmp/ccTUgzhU.s 			page 26
+
+
  969:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define DWT_CTRL_CYCTAP_Pos                 9U                                         /*!< DWT CTR
  970:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define DWT_CTRL_CYCTAP_Msk                (0x1UL << DWT_CTRL_CYCTAP_Pos)              /*!< DWT CTR
  971:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
@@ -1678,9 +1551,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1016:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define DWT_FUNCTION_DATAVSIZE_Msk         (0x3UL << DWT_FUNCTION_DATAVSIZE_Pos)       /*!< DWT FUN
 1017:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1018:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define DWT_FUNCTION_LNK1ENA_Pos            9U                                         /*!< DWT FUN
-ARM GAS  /tmp/cccIoUbx.s 			page 29
-
-
 1019:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define DWT_FUNCTION_LNK1ENA_Msk           (0x1UL << DWT_FUNCTION_LNK1ENA_Pos)         /*!< DWT FUN
 1020:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1021:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define DWT_FUNCTION_DATAVMATCH_Pos         8U                                         /*!< DWT FUN
@@ -1688,6 +1558,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1023:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1024:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define DWT_FUNCTION_CYCMATCH_Pos           7U                                         /*!< DWT FUN
 1025:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define DWT_FUNCTION_CYCMATCH_Msk          (0x1UL << DWT_FUNCTION_CYCMATCH_Pos)        /*!< DWT FUN
+ARM GAS  /tmp/ccTUgzhU.s 			page 27
+
+
 1026:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1027:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define DWT_FUNCTION_EMITRANGE_Pos          5U                                         /*!< DWT FUN
 1028:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define DWT_FUNCTION_EMITRANGE_Msk         (0x1UL << DWT_FUNCTION_EMITRANGE_Pos)       /*!< DWT FUN
@@ -1738,9 +1611,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1073:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1074:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /* TPI Asynchronous Clock Prescaler Register Definitions */
 1075:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define TPI_ACPR_PRESCALER_Pos              0U                                         /*!< TPI ACP
-ARM GAS  /tmp/cccIoUbx.s 			page 30
-
-
 1076:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define TPI_ACPR_PRESCALER_Msk             (0x1FFFUL /*<< TPI_ACPR_PRESCALER_Pos*/)    /*!< TPI ACP
 1077:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1078:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /* TPI Selected Pin Protocol Register Definitions */
@@ -1748,6 +1618,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1080:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define TPI_SPPR_TXMODE_Msk                (0x3UL /*<< TPI_SPPR_TXMODE_Pos*/)          /*!< TPI SPP
 1081:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1082:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /* TPI Formatter and Flush Status Register Definitions */
+ARM GAS  /tmp/ccTUgzhU.s 			page 28
+
+
 1083:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define TPI_FFSR_FtNonStop_Pos              3U                                         /*!< TPI FFS
 1084:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define TPI_FFSR_FtNonStop_Msk             (0x1UL << TPI_FFSR_FtNonStop_Pos)           /*!< TPI FFS
 1085:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
@@ -1798,9 +1671,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1130:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define TPI_ITATBCTR2_ATREADY2_Msk         (0x1UL /*<< TPI_ITATBCTR2_ATREADY2_Pos*/)   /*!< TPI ITA
 1131:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1132:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define TPI_ITATBCTR2_ATREADY1_Pos          0U                                         /*!< TPI ITA
-ARM GAS  /tmp/cccIoUbx.s 			page 31
-
-
 1133:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define TPI_ITATBCTR2_ATREADY1_Msk         (0x1UL /*<< TPI_ITATBCTR2_ATREADY1_Pos*/)   /*!< TPI ITA
 1134:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1135:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /* TPI Integration ITM Data Register Definitions (FIFO1) */
@@ -1808,6 +1678,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1137:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define TPI_FIFO1_ITM_ATVALID_Msk          (0x1UL << TPI_FIFO1_ITM_ATVALID_Pos)        /*!< TPI FIF
 1138:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1139:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define TPI_FIFO1_ITM_bytecount_Pos        27U                                         /*!< TPI FIF
+ARM GAS  /tmp/ccTUgzhU.s 			page 29
+
+
 1140:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define TPI_FIFO1_ITM_bytecount_Msk        (0x3UL << TPI_FIFO1_ITM_bytecount_Pos)      /*!< TPI FIF
 1141:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1142:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define TPI_FIFO1_ETM_ATVALID_Pos          26U                                         /*!< TPI FIF
@@ -1858,9 +1731,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1187:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /* TPI DEVTYPE Register Definitions */
 1188:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define TPI_DEVTYPE_SubType_Pos             4U                                         /*!< TPI DEV
 1189:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define TPI_DEVTYPE_SubType_Msk            (0xFUL /*<< TPI_DEVTYPE_SubType_Pos*/)      /*!< TPI DEV
-ARM GAS  /tmp/cccIoUbx.s 			page 32
-
-
 1190:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1191:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define TPI_DEVTYPE_MajorType_Pos           0U                                         /*!< TPI DEV
 1192:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define TPI_DEVTYPE_MajorType_Msk          (0xFUL << TPI_DEVTYPE_MajorType_Pos)        /*!< TPI DEV
@@ -1868,6 +1738,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1194:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /*@}*/ /* end of group CMSIS_TPI */
 1195:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1196:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
+ARM GAS  /tmp/ccTUgzhU.s 			page 30
+
+
 1197:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #if defined (__MPU_PRESENT) && (__MPU_PRESENT == 1U)
 1198:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /**
 1199:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   \ingroup  CMSIS_core_register
@@ -1918,9 +1791,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1244:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1245:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /* MPU Region Number Register Definitions */
 1246:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define MPU_RNR_REGION_Pos                  0U                                            /*!< MPU 
-ARM GAS  /tmp/cccIoUbx.s 			page 33
-
-
 1247:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define MPU_RNR_REGION_Msk                 (0xFFUL /*<< MPU_RNR_REGION_Pos*/)             /*!< MPU 
 1248:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1249:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /* MPU Region Base Address Register Definitions */
@@ -1928,6 +1798,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1251:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define MPU_RBAR_ADDR_Msk                  (0x7FFFFFFUL << MPU_RBAR_ADDR_Pos)             /*!< MPU 
 1252:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1253:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define MPU_RBAR_VALID_Pos                  4U                                            /*!< MPU 
+ARM GAS  /tmp/ccTUgzhU.s 			page 31
+
+
 1254:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define MPU_RBAR_VALID_Msk                 (1UL << MPU_RBAR_VALID_Pos)                    /*!< MPU 
 1255:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1256:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define MPU_RBAR_REGION_Pos                 0U                                            /*!< MPU 
@@ -1978,9 +1851,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1301:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /**
 1302:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   \brief  Structure type to access the Floating Point Unit (FPU).
 1303:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****  */
-ARM GAS  /tmp/cccIoUbx.s 			page 34
-
-
 1304:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** typedef struct
 1305:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** {
 1306:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****         uint32_t RESERVED0[1U];
@@ -1988,6 +1858,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1308:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IOM uint32_t FPCAR;                  /*!< Offset: 0x008 (R/W)  Floating-Point Context Address R
 1309:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IOM uint32_t FPDSCR;                 /*!< Offset: 0x00C (R/W)  Floating-Point Default Status Co
 1310:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IM  uint32_t MVFR0;                  /*!< Offset: 0x010 (R/ )  Media and FP Feature Register 0 
+ARM GAS  /tmp/ccTUgzhU.s 			page 32
+
+
 1311:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IM  uint32_t MVFR1;                  /*!< Offset: 0x014 (R/ )  Media and FP Feature Register 1 
 1312:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IM  uint32_t MVFR2;                  /*!< Offset: 0x018 (R/ )  Media and FP Feature Register 2 
 1313:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** } FPU_Type;
@@ -2038,9 +1911,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1358:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define FPU_FPDSCR_RMode_Msk               (3UL << FPU_FPDSCR_RMode_Pos)                  /*!< FPDS
 1359:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1360:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /* Media and FP Feature Register 0 Definitions */
-ARM GAS  /tmp/cccIoUbx.s 			page 35
-
-
 1361:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define FPU_MVFR0_FP_rounding_modes_Pos    28U                                            /*!< MVFR
 1362:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define FPU_MVFR0_FP_rounding_modes_Msk    (0xFUL << FPU_MVFR0_FP_rounding_modes_Pos)     /*!< MVFR
 1363:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
@@ -2048,6 +1918,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1365:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define FPU_MVFR0_Short_vectors_Msk        (0xFUL << FPU_MVFR0_Short_vectors_Pos)         /*!< MVFR
 1366:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1367:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define FPU_MVFR0_Square_root_Pos          20U                                            /*!< MVFR
+ARM GAS  /tmp/ccTUgzhU.s 			page 33
+
+
 1368:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define FPU_MVFR0_Square_root_Msk          (0xFUL << FPU_MVFR0_Square_root_Pos)           /*!< MVFR
 1369:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1370:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define FPU_MVFR0_Divide_Pos               16U                                            /*!< MVFR
@@ -2098,9 +1971,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1415:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****  */
 1416:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** typedef struct
 1417:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** {
-ARM GAS  /tmp/cccIoUbx.s 			page 36
-
-
 1418:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IOM uint32_t DHCSR;                  /*!< Offset: 0x000 (R/W)  Debug Halting Control and Status
 1419:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __OM  uint32_t DCRSR;                  /*!< Offset: 0x004 ( /W)  Debug Core Register Selector Reg
 1420:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   __IOM uint32_t DCRDR;                  /*!< Offset: 0x008 (R/W)  Debug Core Register Data Registe
@@ -2108,6 +1978,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1422:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** } CoreDebug_Type;
 1423:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1424:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /* Debug Halting Control and Status Register Definitions */
+ARM GAS  /tmp/ccTUgzhU.s 			page 34
+
+
 1425:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define CoreDebug_DHCSR_DBGKEY_Pos         16U                                            /*!< Core
 1426:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define CoreDebug_DHCSR_DBGKEY_Msk         (0xFFFFUL << CoreDebug_DHCSR_DBGKEY_Pos)       /*!< Core
 1427:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
@@ -2158,9 +2031,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1472:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define CoreDebug_DEMCR_MON_REQ_Pos        19U                                            /*!< Core
 1473:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define CoreDebug_DEMCR_MON_REQ_Msk        (1UL << CoreDebug_DEMCR_MON_REQ_Pos)           /*!< Core
 1474:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
-ARM GAS  /tmp/cccIoUbx.s 			page 37
-
-
 1475:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define CoreDebug_DEMCR_MON_STEP_Pos       18U                                            /*!< Core
 1476:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define CoreDebug_DEMCR_MON_STEP_Msk       (1UL << CoreDebug_DEMCR_MON_STEP_Pos)          /*!< Core
 1477:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
@@ -2168,6 +2038,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1479:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define CoreDebug_DEMCR_MON_PEND_Msk       (1UL << CoreDebug_DEMCR_MON_PEND_Pos)          /*!< Core
 1480:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1481:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define CoreDebug_DEMCR_MON_EN_Pos         16U                                            /*!< Core
+ARM GAS  /tmp/ccTUgzhU.s 			page 35
+
+
 1482:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define CoreDebug_DEMCR_MON_EN_Msk         (1UL << CoreDebug_DEMCR_MON_EN_Pos)            /*!< Core
 1483:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1484:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define CoreDebug_DEMCR_VC_HARDERR_Pos     10U                                            /*!< Core
@@ -2218,9 +2091,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1529:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   \param[in] value  Value of register. This parameter is interpreted as an uint32_t type.
 1530:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   \return           Masked and shifted bit field value.
 1531:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** */
-ARM GAS  /tmp/cccIoUbx.s 			page 38
-
-
 1532:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #define _FLD2VAL(field, value)    (((uint32_t)(value) & field ## _Msk) >> field ## _Pos)
 1533:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1534:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /*@} end of group CMSIS_core_bitfield */
@@ -2228,6 +2098,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1536:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1537:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /**
 1538:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   \ingroup    CMSIS_core_register
+ARM GAS  /tmp/ccTUgzhU.s 			page 36
+
+
 1539:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   \defgroup   CMSIS_core_base     Core Definitions
 1540:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   \brief      Definitions for base addresses, unions, and structures.
 1541:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   @{
@@ -2278,9 +2151,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1586:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1587:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1588:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
-ARM GAS  /tmp/cccIoUbx.s 			page 39
-
-
 1589:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /* ##########################   NVIC functions  #################################### */
 1590:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /**
 1591:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   \ingroup  CMSIS_Core_FunctionInterface
@@ -2288,6 +2158,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1593:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   \brief    Functions that manage interrupts and exceptions via the NVIC.
 1594:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   @{
 1595:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****  */
+ARM GAS  /tmp/ccTUgzhU.s 			page 37
+
+
 1596:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1597:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** #ifdef CMSIS_NVIC_VIRTUAL
 1598:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   #ifndef CMSIS_NVIC_VIRTUAL_HEADER_FILE
@@ -2338,9 +2211,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1643:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****            Only values from 0..7 are used.
 1644:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****            In case of a conflict between priority grouping and available
 1645:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****            priority bits (__NVIC_PRIO_BITS), the smallest possible priority group is set.
-ARM GAS  /tmp/cccIoUbx.s 			page 40
-
-
 1646:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   \param [in]      PriorityGroup  Priority grouping field.
 1647:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****  */
 1648:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** __STATIC_INLINE void __NVIC_SetPriorityGrouping(uint32_t PriorityGroup)
@@ -2348,6 +2218,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1650:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   uint32_t reg_value;
 1651:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   uint32_t PriorityGroupTmp = (PriorityGroup & (uint32_t)0x07UL);             /* only values 0..7 a
 1652:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
+ARM GAS  /tmp/ccTUgzhU.s 			page 38
+
+
 1653:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   reg_value  =  SCB->AIRCR;                                                   /* read old register 
 1654:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   reg_value &= ~((uint32_t)(SCB_AIRCR_VECTKEY_Msk | SCB_AIRCR_PRIGROUP_Msk)); /* clear bits to chan
 1655:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   reg_value  =  (reg_value                                   |
@@ -2398,9 +2271,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1700:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   if ((int32_t)(IRQn) >= 0)
 1701:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   {
 1702:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****     return((uint32_t)(((NVIC->ISER[(((uint32_t)IRQn) >> 5UL)] & (1UL << (((uint32_t)IRQn) & 0x1FUL)
-ARM GAS  /tmp/cccIoUbx.s 			page 41
-
-
 1703:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   }
 1704:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   else
 1705:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   {
@@ -2408,6 +2278,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1707:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   }
 1708:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** }
 1709:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
+ARM GAS  /tmp/ccTUgzhU.s 			page 39
+
+
 1710:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
 1711:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /**
 1712:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   \brief   Disable Interrupt
@@ -2458,9 +2331,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1757:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   if ((int32_t)(IRQn) >= 0)
 1758:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   {
 1759:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****     NVIC->ISPR[(((uint32_t)IRQn) >> 5UL)] = (uint32_t)(1UL << (((uint32_t)IRQn) & 0x1FUL));
-ARM GAS  /tmp/cccIoUbx.s 			page 42
-
-
 1760:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   }
 1761:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** }
 1762:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** 
@@ -2468,6 +2338,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
 1764:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** /**
 1765:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   \brief   Clear Pending Interrupt
 1766:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   \details Clears the pending bit of a device specific interrupt in the NVIC pending register.
+ARM GAS  /tmp/ccTUgzhU.s 			page 40
+
+
 1767:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   \param [in]      IRQn  Device specific interrupt number.
 1768:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   \note    IRQn must not be negative.
 1769:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****  */
@@ -2518,9 +2391,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  305              		.loc 2 1811 3 view .LVU68
 1812:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****   {
 1813:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h ****     NVIC->IP[((uint32_t)IRQn)]               = (uint8_t)((priority << (8U - __NVIC_PRIO_BITS)) & (u
-ARM GAS  /tmp/cccIoUbx.s 			page 43
-
-
  306              		.loc 2 1813 5 view .LVU69
  307              		.loc 2 1813 46 is_stmt 0 view .LVU70
  308 0012 064B     		ldr	r3, .L23+12
@@ -2528,10 +2398,13 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  310 0016 83F82623 		strb	r2, [r3, #806]
  311              	.LVL19:
  312              		.loc 2 1813 46 view .LVU71
+ARM GAS  /tmp/ccTUgzhU.s 			page 41
+
+
  313              	.LBE7:
  314              	.LBE6:
- 274:common/ThirdParty/Segger/Rec/segger_uart.c ****   NVIC_EnableIRQ(USART2_IRQn);
- 315              		.loc 1 274 3 is_stmt 1 view .LVU72
+ 153:common/ThirdParty/Segger/Rec/segger_uart.c ****   NVIC_EnableIRQ(USART2_IRQn);
+ 315              		.loc 1 153 3 is_stmt 1 view .LVU72
  316              	.LBB8:
  317              	.LBI8:
 1679:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4.h **** {
@@ -2554,8 +2427,8 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  328              		.loc 2 1685 5 is_stmt 0 view .LVU79
  329              	.LBE9:
  330              	.LBE8:
- 275:common/ThirdParty/Segger/Rec/segger_uart.c **** }
- 331              		.loc 1 275 1 view .LVU80
+ 154:common/ThirdParty/Segger/Rec/segger_uart.c **** }
+ 331              		.loc 1 154 1 view .LVU80
  332 001e 7047     		bx	lr
  333              	.L24:
  334              		.align	2
@@ -2575,29 +2448,29 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  350              	SEGGER_UART_init:
  351              	.LVL21:
  352              	.LFB231:
- 187:common/ThirdParty/Segger/Rec/segger_uart.c **** 	HIF_UART_Init(baud, _cbOnUARTTx, _cbOnUARTRx);
- 353              		.loc 1 187 1 is_stmt 1 view -0
+ 121:common/ThirdParty/Segger/Rec/segger_uart.c **** 	HIF_UART_Init(baud, _cbOnUARTTx, _cbOnUARTRx);
+ 353              		.loc 1 121 1 is_stmt 1 view -0
  354              		.cfi_startproc
-ARM GAS  /tmp/cccIoUbx.s 			page 44
-
-
  355              		@ args = 0, pretend = 0, frame = 0
  356              		@ frame_needed = 0, uses_anonymous_args = 0
- 187:common/ThirdParty/Segger/Rec/segger_uart.c **** 	HIF_UART_Init(baud, _cbOnUARTTx, _cbOnUARTRx);
- 357              		.loc 1 187 1 is_stmt 0 view .LVU82
+ 121:common/ThirdParty/Segger/Rec/segger_uart.c **** 	HIF_UART_Init(baud, _cbOnUARTTx, _cbOnUARTRx);
+ 357              		.loc 1 121 1 is_stmt 0 view .LVU82
  358 0000 08B5     		push	{r3, lr}
  359              	.LCFI6:
  360              		.cfi_def_cfa_offset 8
+ARM GAS  /tmp/ccTUgzhU.s 			page 42
+
+
  361              		.cfi_offset 3, -8
  362              		.cfi_offset 14, -4
- 188:common/ThirdParty/Segger/Rec/segger_uart.c **** }
- 363              		.loc 1 188 2 is_stmt 1 view .LVU83
+ 122:common/ThirdParty/Segger/Rec/segger_uart.c **** }
+ 363              		.loc 1 122 2 is_stmt 1 view .LVU83
  364 0002 024A     		ldr	r2, .L27
  365 0004 0249     		ldr	r1, .L27+4
  366 0006 FFF7FEFF 		bl	HIF_UART_Init
  367              	.LVL22:
- 189:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 368              		.loc 1 189 1 is_stmt 0 view .LVU84
+ 123:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+ 368              		.loc 1 123 1 is_stmt 0 view .LVU84
  369 000a 08BD     		pop	{r3, pc}
  370              	.L28:
  371              		.align	2
@@ -2614,14 +2487,14 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  383              		.thumb_func
  385              	USART2_IRQHandler:
  386              	.LFB235:
- 276:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 277:common/ThirdParty/Segger/Rec/segger_uart.c **** /*********************************************************************
- 278:common/ThirdParty/Segger/Rec/segger_uart.c **** *
- 279:common/ThirdParty/Segger/Rec/segger_uart.c **** *       USART2_IRQHandler
- 280:common/ThirdParty/Segger/Rec/segger_uart.c **** */
- 281:common/ThirdParty/Segger/Rec/segger_uart.c **** void USART2_IRQHandler(void);
- 282:common/ThirdParty/Segger/Rec/segger_uart.c **** void USART2_IRQHandler(void) {
- 387              		.loc 1 282 30 is_stmt 1 view -0
+ 155:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+ 156:common/ThirdParty/Segger/Rec/segger_uart.c **** /*********************************************************************
+ 157:common/ThirdParty/Segger/Rec/segger_uart.c **** *
+ 158:common/ThirdParty/Segger/Rec/segger_uart.c **** *       USART2_IRQHandler
+ 159:common/ThirdParty/Segger/Rec/segger_uart.c **** */
+ 160:common/ThirdParty/Segger/Rec/segger_uart.c **** void USART2_IRQHandler(void);
+ 161:common/ThirdParty/Segger/Rec/segger_uart.c **** void USART2_IRQHandler(void) {
+ 387              		.loc 1 161 30 is_stmt 1 view -0
  388              		.cfi_startproc
  389              		@ args = 0, pretend = 0, frame = 8
  390              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -2633,95 +2506,95 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  396 0002 82B0     		sub	sp, sp, #8
  397              	.LCFI8:
  398              		.cfi_def_cfa_offset 16
- 283:common/ThirdParty/Segger/Rec/segger_uart.c ****   int UsartStatus;
- 399              		.loc 1 283 3 view .LVU86
- 284:common/ThirdParty/Segger/Rec/segger_uart.c ****   uint8_t v;
- 400              		.loc 1 284 3 view .LVU87
- 285:common/ThirdParty/Segger/Rec/segger_uart.c ****   int r;
-ARM GAS  /tmp/cccIoUbx.s 			page 45
-
-
- 401              		.loc 1 285 3 view .LVU88
- 286:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 287:common/ThirdParty/Segger/Rec/segger_uart.c ****   UsartStatus = USART_ISR;
- 402              		.loc 1 287 3 view .LVU89
- 403              		.loc 1 287 17 is_stmt 0 view .LVU90
+ 162:common/ThirdParty/Segger/Rec/segger_uart.c ****   int UsartStatus;
+ 399              		.loc 1 162 3 view .LVU86
+ 163:common/ThirdParty/Segger/Rec/segger_uart.c ****   uint8_t v;
+ 400              		.loc 1 163 3 view .LVU87
+ 164:common/ThirdParty/Segger/Rec/segger_uart.c ****   int r;
+ 401              		.loc 1 164 3 view .LVU88
+ 165:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+ 166:common/ThirdParty/Segger/Rec/segger_uart.c ****   UsartStatus = USART_ISR;
+ 402              		.loc 1 166 3 view .LVU89
+ 403              		.loc 1 166 17 is_stmt 0 view .LVU90
  404 0004 4FF04023 		mov	r3, #1073758208
  405 0008 D3F81C44 		ldr	r4, [r3, #1052]
+ARM GAS  /tmp/ccTUgzhU.s 			page 43
+
+
  406              	.LVL23:
- 288:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 289:common/ThirdParty/Segger/Rec/segger_uart.c ****   // RX
- 290:common/ThirdParty/Segger/Rec/segger_uart.c ****   if (UsartStatus & (1 << USART_RXNE)) {
- 407              		.loc 1 290 3 is_stmt 1 view .LVU91
- 408              		.loc 1 290 6 is_stmt 0 view .LVU92
+ 167:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+ 168:common/ThirdParty/Segger/Rec/segger_uart.c ****   // RX
+ 169:common/ThirdParty/Segger/Rec/segger_uart.c ****   if (UsartStatus & (1 << USART_RXNE)) {
+ 407              		.loc 1 169 3 is_stmt 1 view .LVU91
+ 408              		.loc 1 169 6 is_stmt 0 view .LVU92
  409 000c 14F0200F 		tst	r4, #32
  410 0010 08D0     		beq	.L30
- 291:common/ThirdParty/Segger/Rec/segger_uart.c ****     v = (uint8_t)USART_RDR;
- 411              		.loc 1 291 5 is_stmt 1 view .LVU93
- 412              		.loc 1 291 18 is_stmt 0 view .LVU94
+ 170:common/ThirdParty/Segger/Rec/segger_uart.c ****     v = (uint8_t)USART_RDR;
+ 411              		.loc 1 170 5 is_stmt 1 view .LVU93
+ 412              		.loc 1 170 18 is_stmt 0 view .LVU94
  413 0012 D3F82404 		ldr	r0, [r3, #1060]
- 414              		.loc 1 291 9 view .LVU95
+ 414              		.loc 1 170 9 view .LVU95
  415 0016 C0B2     		uxtb	r0, r0
- 416              		.loc 1 291 7 view .LVU96
+ 416              		.loc 1 170 7 view .LVU96
  417 0018 8DF80700 		strb	r0, [sp, #7]
- 292:common/ThirdParty/Segger/Rec/segger_uart.c ****     if (_cbOnRx) {
- 418              		.loc 1 292 5 is_stmt 1 view .LVU97
- 419              		.loc 1 292 9 is_stmt 0 view .LVU98
+ 171:common/ThirdParty/Segger/Rec/segger_uart.c ****     if (_cbOnRx) {
+ 418              		.loc 1 171 5 is_stmt 1 view .LVU97
+ 419              		.loc 1 171 9 is_stmt 0 view .LVU98
  420 001c 0F4B     		ldr	r3, .L36
  421 001e 1B68     		ldr	r3, [r3]
- 422              		.loc 1 292 8 view .LVU99
+ 422              		.loc 1 171 8 view .LVU99
  423 0020 03B1     		cbz	r3, .L30
- 293:common/ThirdParty/Segger/Rec/segger_uart.c ****        _cbOnRx(v);
- 424              		.loc 1 293 8 is_stmt 1 view .LVU100
+ 172:common/ThirdParty/Segger/Rec/segger_uart.c ****        _cbOnRx(v);
+ 424              		.loc 1 172 8 is_stmt 1 view .LVU100
  425 0022 9847     		blx	r3
  426              	.LVL24:
  427              	.L30:
- 294:common/ThirdParty/Segger/Rec/segger_uart.c ****     }
- 295:common/ThirdParty/Segger/Rec/segger_uart.c ****   }
- 296:common/ThirdParty/Segger/Rec/segger_uart.c **** 
- 297:common/ThirdParty/Segger/Rec/segger_uart.c ****   // TX
- 298:common/ThirdParty/Segger/Rec/segger_uart.c ****   if (UsartStatus & (1 << USART_TXE)) {
- 428              		.loc 1 298 3 view .LVU101
- 429              		.loc 1 298 6 is_stmt 0 view .LVU102
+ 173:common/ThirdParty/Segger/Rec/segger_uart.c ****     }
+ 174:common/ThirdParty/Segger/Rec/segger_uart.c ****   }
+ 175:common/ThirdParty/Segger/Rec/segger_uart.c **** 
+ 176:common/ThirdParty/Segger/Rec/segger_uart.c ****   // TX
+ 177:common/ThirdParty/Segger/Rec/segger_uart.c ****   if (UsartStatus & (1 << USART_TXE)) {
+ 428              		.loc 1 177 3 view .LVU101
+ 429              		.loc 1 177 6 is_stmt 0 view .LVU102
  430 0024 14F0800F 		tst	r4, #128
  431 0028 0ED0     		beq	.L29
- 299:common/ThirdParty/Segger/Rec/segger_uart.c ****     if (_cbOnTx == NULL) {
- 432              		.loc 1 299 5 is_stmt 1 view .LVU103
- 433              		.loc 1 299 17 is_stmt 0 view .LVU104
+ 178:common/ThirdParty/Segger/Rec/segger_uart.c ****     if (_cbOnTx == NULL) {
+ 432              		.loc 1 178 5 is_stmt 1 view .LVU103
+ 433              		.loc 1 178 17 is_stmt 0 view .LVU104
  434 002a 0D4B     		ldr	r3, .L36+4
  435 002c 1B68     		ldr	r3, [r3]
- 436              		.loc 1 299 8 view .LVU105
+ 436              		.loc 1 178 8 view .LVU105
  437 002e 5BB1     		cbz	r3, .L29
- 300:common/ThirdParty/Segger/Rec/segger_uart.c ****       return;
- 301:common/ThirdParty/Segger/Rec/segger_uart.c ****     }
- 302:common/ThirdParty/Segger/Rec/segger_uart.c ****     r = _cbOnTx(&v);
- 438              		.loc 1 302 5 is_stmt 1 view .LVU106
- 439              		.loc 1 302 9 is_stmt 0 view .LVU107
+ 179:common/ThirdParty/Segger/Rec/segger_uart.c ****       return;
+ 180:common/ThirdParty/Segger/Rec/segger_uart.c ****     }
+ 181:common/ThirdParty/Segger/Rec/segger_uart.c ****     r = _cbOnTx(&v);
+ 438              		.loc 1 181 5 is_stmt 1 view .LVU106
+ 439              		.loc 1 181 9 is_stmt 0 view .LVU107
  440 0030 0DF10700 		add	r0, sp, #7
-ARM GAS  /tmp/cccIoUbx.s 			page 46
-
-
  441 0034 9847     		blx	r3
  442              	.LVL25:
- 303:common/ThirdParty/Segger/Rec/segger_uart.c ****     if (r == 0) {
- 443              		.loc 1 303 5 is_stmt 1 view .LVU108
- 444              		.loc 1 303 8 is_stmt 0 view .LVU109
+ 182:common/ThirdParty/Segger/Rec/segger_uart.c ****     if (r == 0) {
+ 443              		.loc 1 182 5 is_stmt 1 view .LVU108
+ 444              		.loc 1 182 8 is_stmt 0 view .LVU109
  445 0036 48B9     		cbnz	r0, .L34
- 304:common/ThirdParty/Segger/Rec/segger_uart.c ****       USART_CR1 &= ~(1UL << USART_TXEIE);
- 446              		.loc 1 304 7 is_stmt 1 view .LVU110
- 447              		.loc 1 304 17 is_stmt 0 view .LVU111
+ 183:common/ThirdParty/Segger/Rec/segger_uart.c ****       USART_CR1 &= ~(1UL << USART_TXEIE);
+ARM GAS  /tmp/ccTUgzhU.s 			page 44
+
+
+ 446              		.loc 1 183 7 is_stmt 1 view .LVU110
+ 447              		.loc 1 183 17 is_stmt 0 view .LVU111
  448 0038 4FF04022 		mov	r2, #1073758208
  449 003c D2F80034 		ldr	r3, [r2, #1024]
  450 0040 23F08003 		bic	r3, r3, #128
  451 0044 C2F80034 		str	r3, [r2, #1024]
  452              	.LVL26:
  453              	.L29:
- 305:common/ThirdParty/Segger/Rec/segger_uart.c ****     } else {
- 306:common/ThirdParty/Segger/Rec/segger_uart.c ****       USART_TDR = v;
- 307:common/ThirdParty/Segger/Rec/segger_uart.c ****     }
- 308:common/ThirdParty/Segger/Rec/segger_uart.c ****   }
- 309:common/ThirdParty/Segger/Rec/segger_uart.c **** }
- 454              		.loc 1 309 1 view .LVU112
+ 184:common/ThirdParty/Segger/Rec/segger_uart.c ****     } else {
+ 185:common/ThirdParty/Segger/Rec/segger_uart.c ****       USART_TDR = v;
+ 186:common/ThirdParty/Segger/Rec/segger_uart.c ****     }
+ 187:common/ThirdParty/Segger/Rec/segger_uart.c ****   }
+ 188:common/ThirdParty/Segger/Rec/segger_uart.c **** }
+ 454              		.loc 1 188 1 view .LVU112
  455 0048 02B0     		add	sp, sp, #8
  456              	.LCFI9:
  457              		.cfi_remember_state
@@ -2732,10 +2605,10 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  462              	.L34:
  463              	.LCFI10:
  464              		.cfi_restore_state
- 306:common/ThirdParty/Segger/Rec/segger_uart.c ****     }
- 465              		.loc 1 306 7 is_stmt 1 view .LVU113
- 306:common/ThirdParty/Segger/Rec/segger_uart.c ****     }
- 466              		.loc 1 306 17 is_stmt 0 view .LVU114
+ 185:common/ThirdParty/Segger/Rec/segger_uart.c ****     }
+ 465              		.loc 1 185 7 is_stmt 1 view .LVU113
+ 185:common/ThirdParty/Segger/Rec/segger_uart.c ****     }
+ 466              		.loc 1 185 17 is_stmt 0 view .LVU114
  467 004c 9DF80720 		ldrb	r2, [sp, #7]	@ zero_extendqisi2
  468 0050 4FF04023 		mov	r3, #1073758208
  469 0054 C3F82824 		str	r2, [r3, #1064]
@@ -2758,9 +2631,6 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  489              		.align	2
  492              	_abHelloMsg:
  493 0000 53560303 		.ascii	"SV\003\003"
-ARM GAS  /tmp/cccIoUbx.s 			page 47
-
-
  494              		.section	.bss._cbOnTx,"aw",%nobits
  495              		.align	2
  498              	_cbOnTx:
@@ -2768,6 +2638,9 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  500              		.section	.bss._cbOnRx,"aw",%nobits
  501              		.align	2
  504              	_cbOnRx:
+ARM GAS  /tmp/ccTUgzhU.s 			page 45
+
+
  505 0000 00000000 		.space	4
  506              		.text
  507              	.Letext0:
@@ -2777,40 +2650,40 @@ ARM GAS  /tmp/cccIoUbx.s 			page 1
  511              		.file 6 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/I
  512              		.file 7 "common/ThirdParty/Segger/SEGGER/SEGGER_RTT.h"
  513              		.file 8 "common/ThirdParty/Segger/SEGGER/SEGGER_SYSVIEW.h"
-ARM GAS  /tmp/cccIoUbx.s 			page 48
+ARM GAS  /tmp/ccTUgzhU.s 			page 46
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 segger_uart.c
-     /tmp/cccIoUbx.s:21     .text._StartSysView:00000000 $t
-     /tmp/cccIoUbx.s:26     .text._StartSysView:00000000 _StartSysView
-     /tmp/cccIoUbx.s:60     .text._cbOnUARTRx:00000000 $t
-     /tmp/cccIoUbx.s:65     .text._cbOnUARTRx:00000000 _cbOnUARTRx
-     /tmp/cccIoUbx.s:123    .text._cbOnUARTRx:00000030 $d
-     /tmp/cccIoUbx.s:483    .data._SVInfo:00000000 _SVInfo
-     /tmp/cccIoUbx.s:128    .text._cbOnUARTTx:00000000 $t
-     /tmp/cccIoUbx.s:133    .text._cbOnUARTTx:00000000 _cbOnUARTTx
-     /tmp/cccIoUbx.s:201    .text._cbOnUARTTx:00000030 $d
-     /tmp/cccIoUbx.s:492    .rodata._abHelloMsg:00000000 _abHelloMsg
-     /tmp/cccIoUbx.s:207    .text.HIF_UART_WaitForTxEnd:00000000 $t
-     /tmp/cccIoUbx.s:213    .text.HIF_UART_WaitForTxEnd:00000000 HIF_UART_WaitForTxEnd
-     /tmp/cccIoUbx.s:242    .text.HIF_UART_EnableTXEInterrupt:00000000 $t
-     /tmp/cccIoUbx.s:248    .text.HIF_UART_EnableTXEInterrupt:00000000 HIF_UART_EnableTXEInterrupt
-     /tmp/cccIoUbx.s:267    .text.HIF_UART_Init:00000000 $t
-     /tmp/cccIoUbx.s:273    .text.HIF_UART_Init:00000000 HIF_UART_Init
-     /tmp/cccIoUbx.s:336    .text.HIF_UART_Init:00000020 $d
-     /tmp/cccIoUbx.s:504    .bss._cbOnRx:00000000 _cbOnRx
-     /tmp/cccIoUbx.s:498    .bss._cbOnTx:00000000 _cbOnTx
-     /tmp/cccIoUbx.s:344    .text.SEGGER_UART_init:00000000 $t
-     /tmp/cccIoUbx.s:350    .text.SEGGER_UART_init:00000000 SEGGER_UART_init
-     /tmp/cccIoUbx.s:373    .text.SEGGER_UART_init:0000000c $d
-     /tmp/cccIoUbx.s:379    .text.USART2_IRQHandler:00000000 $t
-     /tmp/cccIoUbx.s:385    .text.USART2_IRQHandler:00000000 USART2_IRQHandler
-     /tmp/cccIoUbx.s:474    .text.USART2_IRQHandler:0000005c $d
-     /tmp/cccIoUbx.s:480    .data._SVInfo:00000000 $d
-     /tmp/cccIoUbx.s:489    .rodata._abHelloMsg:00000000 $d
-     /tmp/cccIoUbx.s:495    .bss._cbOnTx:00000000 $d
-     /tmp/cccIoUbx.s:501    .bss._cbOnRx:00000000 $d
+     /tmp/ccTUgzhU.s:21     .text._StartSysView:00000000 $t
+     /tmp/ccTUgzhU.s:26     .text._StartSysView:00000000 _StartSysView
+     /tmp/ccTUgzhU.s:60     .text._cbOnUARTRx:00000000 $t
+     /tmp/ccTUgzhU.s:65     .text._cbOnUARTRx:00000000 _cbOnUARTRx
+     /tmp/ccTUgzhU.s:123    .text._cbOnUARTRx:00000030 $d
+     /tmp/ccTUgzhU.s:483    .data._SVInfo:00000000 _SVInfo
+     /tmp/ccTUgzhU.s:128    .text._cbOnUARTTx:00000000 $t
+     /tmp/ccTUgzhU.s:133    .text._cbOnUARTTx:00000000 _cbOnUARTTx
+     /tmp/ccTUgzhU.s:201    .text._cbOnUARTTx:00000030 $d
+     /tmp/ccTUgzhU.s:492    .rodata._abHelloMsg:00000000 _abHelloMsg
+     /tmp/ccTUgzhU.s:207    .text.HIF_UART_WaitForTxEnd:00000000 $t
+     /tmp/ccTUgzhU.s:213    .text.HIF_UART_WaitForTxEnd:00000000 HIF_UART_WaitForTxEnd
+     /tmp/ccTUgzhU.s:242    .text.HIF_UART_EnableTXEInterrupt:00000000 $t
+     /tmp/ccTUgzhU.s:248    .text.HIF_UART_EnableTXEInterrupt:00000000 HIF_UART_EnableTXEInterrupt
+     /tmp/ccTUgzhU.s:267    .text.HIF_UART_Init:00000000 $t
+     /tmp/ccTUgzhU.s:273    .text.HIF_UART_Init:00000000 HIF_UART_Init
+     /tmp/ccTUgzhU.s:336    .text.HIF_UART_Init:00000020 $d
+     /tmp/ccTUgzhU.s:504    .bss._cbOnRx:00000000 _cbOnRx
+     /tmp/ccTUgzhU.s:498    .bss._cbOnTx:00000000 _cbOnTx
+     /tmp/ccTUgzhU.s:344    .text.SEGGER_UART_init:00000000 $t
+     /tmp/ccTUgzhU.s:350    .text.SEGGER_UART_init:00000000 SEGGER_UART_init
+     /tmp/ccTUgzhU.s:373    .text.SEGGER_UART_init:0000000c $d
+     /tmp/ccTUgzhU.s:379    .text.USART2_IRQHandler:00000000 $t
+     /tmp/ccTUgzhU.s:385    .text.USART2_IRQHandler:00000000 USART2_IRQHandler
+     /tmp/ccTUgzhU.s:474    .text.USART2_IRQHandler:0000005c $d
+     /tmp/ccTUgzhU.s:480    .data._SVInfo:00000000 $d
+     /tmp/ccTUgzhU.s:489    .rodata._abHelloMsg:00000000 $d
+     /tmp/ccTUgzhU.s:495    .bss._cbOnTx:00000000 $d
+     /tmp/ccTUgzhU.s:501    .bss._cbOnRx:00000000 $d
 
 UNDEFINED SYMBOLS
 SEGGER_SYSVIEW_IsStarted

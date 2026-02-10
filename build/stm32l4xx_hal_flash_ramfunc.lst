@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccqwyXhF.s 			page 1
+ARM GAS  /tmp/ccLE0QC0.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccqwyXhF.s 			page 1
   28:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ramfunc.c **** 
   29:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ramfunc.c ****     *** GNU Compiler ***
   30:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ramfunc.c ****     --------------------
-ARM GAS  /tmp/ccqwyXhF.s 			page 2
+ARM GAS  /tmp/ccLE0QC0.s 			page 2
 
 
   31:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ramfunc.c ****     [..] RAM functions are defined using a specific toolchain attribute
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccqwyXhF.s 			page 1
   85:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ramfunc.c **** 
   86:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ramfunc.c **** /**
   87:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ramfunc.c ****   * @brief   Enable the Power down in Run Mode
-ARM GAS  /tmp/ccqwyXhF.s 			page 3
+ARM GAS  /tmp/ccLE0QC0.s 			page 3
 
 
   88:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ramfunc.c ****   * @note    This function should be called and executed from SRAM memory
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccqwyXhF.s 			page 1
  105:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ramfunc.c **** __RAM_FUNC HAL_StatusTypeDef HAL_FLASHEx_DisableRunPowerDown(void)
  106:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ramfunc.c **** {
   68              		.loc 1 106 1 is_stmt 1 view -0
-ARM GAS  /tmp/ccqwyXhF.s 			page 4
+ARM GAS  /tmp/ccLE0QC0.s 			page 4
 
 
   69              		.cfi_startproc
@@ -222,16 +222,16 @@ ARM GAS  /tmp/ccqwyXhF.s 			page 1
  103              		.file 4 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Device/ST/STM32L
  104              		.file 5 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/I
  105              		.file 6 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/I
-ARM GAS  /tmp/ccqwyXhF.s 			page 5
+ARM GAS  /tmp/ccLE0QC0.s 			page 5
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 stm32l4xx_hal_flash_ramfunc.c
-     /tmp/ccqwyXhF.s:21     .RamFunc:00000000 $t
-     /tmp/ccqwyXhF.s:27     .RamFunc:00000000 HAL_FLASHEx_EnableRunPowerDown
-     /tmp/ccqwyXhF.s:54     .RamFunc:00000018 $d
-     /tmp/ccqwyXhF.s:60     .RamFunc:00000024 $t
-     /tmp/ccqwyXhF.s:66     .RamFunc:00000024 HAL_FLASHEx_DisableRunPowerDown
-     /tmp/ccqwyXhF.s:93     .RamFunc:0000003c $d
+     /tmp/ccLE0QC0.s:21     .RamFunc:00000000 $t
+     /tmp/ccLE0QC0.s:27     .RamFunc:00000000 HAL_FLASHEx_EnableRunPowerDown
+     /tmp/ccLE0QC0.s:54     .RamFunc:00000018 $d
+     /tmp/ccLE0QC0.s:60     .RamFunc:00000024 $t
+     /tmp/ccLE0QC0.s:66     .RamFunc:00000024 HAL_FLASHEx_DisableRunPowerDown
+     /tmp/ccLE0QC0.s:93     .RamFunc:0000003c $d
 
 NO UNDEFINED SYMBOLS

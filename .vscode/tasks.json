@@ -17,12 +17,11 @@
             "args": [
                 "-f", "interface/stlink.cfg",
                 "-f", "target/stm32l4x.cfg",
-                // KLUCZOWE: Wymuszenie resetu sprzętowego przy połączeniu
                 "-c", "reset_config srst_only srst_nogate connect_assert_srst",
                 "-c", "program build/RTOS-LED.elf verify reset exit"
             ],
             "group": "build",
-            "dependsOn": "Build", // Automatycznie kompiluje przed wgraniem
+            "dependsOn": "Build", 
             "problemMatcher": [],
             "detail": "Wgrywa program z wymuszonym resetem (naprawia init failed)"
         },
@@ -34,9 +33,8 @@
             "args": [
                 "-f", "interface/stlink.cfg",
                 "-f", "target/stm32l4x.cfg",
-                // Też używamy wymuszonego resetu, żeby na pewno się połączyć
                 "-c", "reset_config srst_only srst_nogate connect_assert_srst",
-                "-c", "init; reset run" // Resetuje i puszcza program wolno
+                "-c", "init; reset run" 
             ],
             "problemMatcher": {
                 "pattern": { "regexp": "Listening on port 3333" },
@@ -51,7 +49,7 @@
         {
             "label": "Kill OpenOCD",
             "type": "shell",
-            "command": "killall openocd || true", // || true zapobiega błędowi jeśli proces nie istnieje
+            "command": "killall openocd || true", 
             "problemMatcher": [],
             "detail": "Zamyka wszystkie procesy OpenOCD"
         }
