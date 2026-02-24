@@ -27,6 +27,7 @@
 #include "task.h"
 #include "SEGGER_SYSVIEW.h"
 #include "SEGGER_RTT.h"
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -47,7 +48,11 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-
+TaskHandle_t task1_handle = NULL;
+TaskHandle_t task2_handle = NULL;
+TaskHandle_t task3_handle = NULL;
+TaskHandle_t btn_handle = NULL;
+TaskHandle_t next_task_handle = NULL;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -61,13 +66,6 @@ static void button_handler(void* parameters);
 extern void SEGGER_UART_init(uint32_t);
 
 /* USER CODE END PFP */
-  TaskHandle_t task1_handle;
-  TaskHandle_t task2_handle;
-  TaskHandle_t task3_handle;
-  TaskHandle_t btn_handle;
-
-  TaskHandle_t volatile next_task_handle = NULL;
-  
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
@@ -106,13 +104,18 @@ int main(void)
   MX_GPIO_Init();
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
-  SEGGER_UART_init(250000);
+  SEGGER_UART_init(250000); 
 
-  // Włączenie licznika cykli dla dokładnych pomiarów czasu
-  DWT->CTRL |= (1 << 0);
+  CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk; 
+  volatile uint32_t *DWT_LAR = (volatile uint32_t *) 0xE0001FB0;
+  *DWT_LAR = 0xC5ACCE55; 
+  DWT->CYCCNT = 0; 
+  DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk; 
 
-  // Start nagrywania SystemView
   SEGGER_SYSVIEW_Conf();
+  SEGGER_SYSVIEW_DisableEvents(SYSVIEW_EVTMASK_TIMER_ENTER); 
+  SEGGER_SYSVIEW_DisableEvents(SYSVIEW_EVTMASK_TIMER_EXIT);
+  HAL_Delay(3000); 
   SEGGER_SYSVIEW_Start(); 
 
   // Tworzenie zadań
@@ -127,8 +130,8 @@ int main(void)
   status = xTaskCreate(led_red_handler, "LED_red_task", 512, NULL, 2, &task3_handle);
   configASSERT(status == pdPASS);
   
-  status = xTaskCreate(button_handler, "Button_task", 512, NULL, 4, &btn_handle);
-  configASSERT(status == pdPASS);
+  // status = xTaskCreate(button_handler, "Button_task", 512, NULL, 4, &btn_handle);
+  // configASSERT(status == pdPASS);
 
   vTaskStartScheduler();
   /* USER CODE END 2 */
@@ -195,6 +198,20 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
+void button_interrupt_handler(void)
+{
+  BaseType_t pxHigherPriorityTaskWoken;
+  pxHigherPriorityTaskWoken = pdFALSE;
+
+  traceISR_ENTER();
+  if (next_task_handle != NULL) {          
+      xTaskNotifyFromISR(next_task_handle, 0, eNoAction, &pxHigherPriorityTaskWoken);
+  }
+  portYIELD_FROM_ISR(pxHigherPriorityTaskWoken);
+  // traceISR_EXIT();
+}
+
+
 void vApplicationStackOverflowHook(TaskHandle_t xTask, char *pcTaskName) {
     __disable_irq();
     while(1) {
@@ -212,10 +229,10 @@ static void led_green_handler(void* parameters)
     HAL_GPIO_TogglePin(GPIOA, LED_GREEN_PIN);
     status = xTaskNotifyWait(0,0, NULL, pdMS_TO_TICKS(1000));
     if(status == pdTRUE){
-      vTaskSuspendAll(); //zawieszenie harmonogramu
+      portENTER_CRITICAL(); // wyłacza wszystkie przerwania na czas dodstępu do wspólnych zasobów
       next_task_handle = task2_handle;
-      xTaskResumeAll(); // wznowienie harmonogramu
       HAL_GPIO_WritePin(GPIOA, LED_GREEN_PIN, GPIO_PIN_SET);
+      portEXIT_CRITICAL(); //ponowne włączenie przerwań
       SEGGER_SYSVIEW_PrintfTarget("Delete greenLED Task");
       vTaskDelete(NULL);
     }
@@ -232,10 +249,10 @@ static void led_orange_handler(void* parameters)
     HAL_GPIO_TogglePin(GPIOA, LED_ORANGE_PIN);
     status = xTaskNotifyWait(0,0, NULL, pdMS_TO_TICKS(800));
     if(status == pdTRUE){
-      vTaskSuspendAll(); //zawieszenie harmonogramu
+      portENTER_CRITICAL();
       next_task_handle = task3_handle;
-      xTaskResumeAll(); // wznowienie harmonogramu
       HAL_GPIO_WritePin(GPIOA, LED_ORANGE_PIN, GPIO_PIN_SET);
+      portEXIT_CRITICAL();
       SEGGER_SYSVIEW_PrintfTarget("Delete orange LED Task");
       vTaskDelete(NULL);
     }
@@ -252,12 +269,12 @@ static void led_red_handler(void* parameters)
     HAL_GPIO_TogglePin(GPIOA, LED_RED_PIN);
     status = xTaskNotifyWait(0,0, NULL, pdMS_TO_TICKS(400));
     if(status == pdTRUE){
-      vTaskSuspendAll(); //zawieszenie harmonogramu
+      portENTER_CRITICAL();   
       next_task_handle = NULL;
-      xTaskResumeAll(); // wznowienie harmonogramu
       HAL_GPIO_WritePin(GPIOA, LED_RED_PIN, GPIO_PIN_SET);
+      portEXIT_CRITICAL();
       SEGGER_SYSVIEW_PrintfTarget("Delete red LED Task");
-      vTaskDelete(btn_handle);
+      // vTaskDelete(btn_handle);
       vTaskDelete(NULL);
     }
   }
