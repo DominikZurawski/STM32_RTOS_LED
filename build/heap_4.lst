@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccgg3RUN.s 			page 1
+ARM GAS  /tmp/ccwc7oeI.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
   29:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c **** /*
   30:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****  * A sample implementation of pvPortMalloc() and vPortFree() that combines
   31:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****  * (coalescences) adjacent memory blocks as they are freed, and in so doing
-ARM GAS  /tmp/ccgg3RUN.s 			page 2
+ARM GAS  /tmp/ccwc7oeI.s 			page 2
 
 
   32:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****  * limits memory fragmentation.
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
   86:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c **** /*-----------------------------------------------------------*/
   87:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c **** 
   88:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c **** /* Allocate the memory for the heap. */
-ARM GAS  /tmp/ccgg3RUN.s 			page 3
+ARM GAS  /tmp/ccwc7oeI.s 			page 3
 
 
   89:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c **** #if ( configAPPLICATION_ALLOCATED_HEAP == 1 )
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  143:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****  * the block in front it and/or the block behind it if the memory blocks are
  144:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****  * adjacent to each other.
  145:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****  */
-ARM GAS  /tmp/ccgg3RUN.s 			page 4
+ARM GAS  /tmp/ccwc7oeI.s 			page 4
 
 
  146:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c **** static void prvInsertBlockIntoFreeList( BlockLink_t * pxBlockToInsert ) PRIVILEGED_FUNCTION;
@@ -238,7 +238,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  200:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****                 else
  201:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****                 {
  202:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****                     xWantedSize = 0;
-ARM GAS  /tmp/ccgg3RUN.s 			page 5
+ARM GAS  /tmp/ccwc7oeI.s 			page 5
 
 
  203:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****                 }
@@ -298,7 +298,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  257:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****                 {
  258:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****                     /* Return the memory space pointed to - jumping over the
  259:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****                      * BlockLink_t structure at its start. */
-ARM GAS  /tmp/ccgg3RUN.s 			page 6
+ARM GAS  /tmp/ccwc7oeI.s 			page 6
 
 
  260:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****                     pvReturn = ( void * ) ( ( ( uint8_t * ) heapPROTECT_BLOCK_POINTER( pxPreviousBl
@@ -358,7 +358,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  314:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****                 }
  315:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****             }
  316:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****             else
-ARM GAS  /tmp/ccgg3RUN.s 			page 7
+ARM GAS  /tmp/ccwc7oeI.s 			page 7
 
 
  317:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****             {
@@ -418,7 +418,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  371:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****                  * allocated. */
  372:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****                 heapFREE_BLOCK( pxLink );
  373:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****                 #if ( configHEAP_CLEAR_MEMORY_ON_FREE == 1 )
-ARM GAS  /tmp/ccgg3RUN.s 			page 8
+ARM GAS  /tmp/ccwc7oeI.s 			page 8
 
 
  374:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****                 {
@@ -478,7 +478,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  428:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****     void * pv = NULL;
  429:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c **** 
  430:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****     if( heapMULTIPLY_WILL_OVERFLOW( xNum, xSize ) == 0 )
-ARM GAS  /tmp/ccgg3RUN.s 			page 9
+ARM GAS  /tmp/ccwc7oeI.s 			page 9
 
 
  431:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****     {
@@ -538,7 +538,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
   55 000e C1F59633 		rsb	r3, r1, #76800
   56 0012 1344     		add	r3, r3, r2
   57              	.LVL4:
-ARM GAS  /tmp/ccgg3RUN.s 			page 10
+ARM GAS  /tmp/ccwc7oeI.s 			page 10
 
 
  456:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****         uxStartAddress &= ~( ( portPOINTER_SIZE_TYPE ) portBYTE_ALIGNMENT_MASK );
@@ -598,7 +598,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
   90              		.loc 1 478 28 is_stmt 0 view .LVU30
   91 002c 1960     		str	r1, [r3]
  479:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c **** 
-ARM GAS  /tmp/ccgg3RUN.s 			page 11
+ARM GAS  /tmp/ccwc7oeI.s 			page 11
 
 
  480:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****     /* To start with there is a single free block that is sized to take up the
@@ -658,7 +658,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  137              	.LVL12:
  138              	.LFB12:
  490:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c **** /*-----------------------------------------------------------*/
-ARM GAS  /tmp/ccgg3RUN.s 			page 12
+ARM GAS  /tmp/ccwc7oeI.s 			page 12
 
 
  491:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c **** 
@@ -718,7 +718,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
    1:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** /*
    2:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****  * FreeRTOS Kernel V11.1.0
    3:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****  * Copyright (C) 2021 Amazon.com, Inc. or its affiliates. All Rights Reserved.
-ARM GAS  /tmp/ccgg3RUN.s 			page 13
+ARM GAS  /tmp/ccwc7oeI.s 			page 13
 
 
    4:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****  *
@@ -778,7 +778,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
   58:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** typedef portSTACK_TYPE   StackType_t;
   59:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** typedef long             BaseType_t;
   60:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** typedef unsigned long    UBaseType_t;
-ARM GAS  /tmp/ccgg3RUN.s 			page 14
+ARM GAS  /tmp/ccwc7oeI.s 			page 14
 
 
   61:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** 
@@ -838,7 +838,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  115:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** /*-----------------------------------------------------------*/
  116:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** 
  117:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** /* Critical section management. */
-ARM GAS  /tmp/ccgg3RUN.s 			page 15
+ARM GAS  /tmp/ccwc7oeI.s 			page 15
 
 
  118:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** extern void vPortEnterCritical( void );
@@ -898,7 +898,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  172:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** 
  173:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** #endif /* configUSE_PORT_OPTIMISED_TASK_SELECTION */
  174:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** 
-ARM GAS  /tmp/ccgg3RUN.s 			page 16
+ARM GAS  /tmp/ccwc7oeI.s 			page 16
 
 
  175:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** /*-----------------------------------------------------------*/
@@ -958,7 +958,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  188              	@ 0 "" 2
  189              		.thumb
  190              		.syntax unified
-ARM GAS  /tmp/ccgg3RUN.s 			page 17
+ARM GAS  /tmp/ccwc7oeI.s 			page 17
 
 
  191              	.L10:
@@ -1018,7 +1018,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  532:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****             pxBlockToInsert->xBlockSize += heapPROTECT_BLOCK_POINTER( pxIterator->pxNextFreeBlock )
  533:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****             pxBlockToInsert->pxNextFreeBlock = heapPROTECT_BLOCK_POINTER( pxIterator->pxNextFreeBlo
  534:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****         }
-ARM GAS  /tmp/ccgg3RUN.s 			page 18
+ARM GAS  /tmp/ccwc7oeI.s 			page 18
 
 
  535:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****         else
@@ -1078,7 +1078,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  246              		.loc 1 516 25 is_stmt 0 view .LVU85
  247 0052 0846     		mov	r0, r1
  248 0054 F0E7     		b	.L11
-ARM GAS  /tmp/ccgg3RUN.s 			page 19
+ARM GAS  /tmp/ccwc7oeI.s 			page 19
 
 
  249              	.LVL20:
@@ -1138,7 +1138,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  292              		.thumb_func
  294              	pvPortMalloc:
  295              	.LVL21:
-ARM GAS  /tmp/ccgg3RUN.s 			page 20
+ARM GAS  /tmp/ccwc7oeI.s 			page 20
 
 
  296              	.LFB5:
@@ -1198,7 +1198,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  333 0014 C3F10802 		rsb	r2, r3, #8
  334              	.LVL24:
  196:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****                 {
-ARM GAS  /tmp/ccgg3RUN.s 			page 21
+ARM GAS  /tmp/ccwc7oeI.s 			page 21
 
 
  335              		.loc 1 196 17 is_stmt 1 view .LVU115
@@ -1258,7 +1258,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  239:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****             {
  373              		.loc 1 239 54 discriminator 1 view .LVU132
  374 003a 514B     		ldr	r3, .L57+4
-ARM GAS  /tmp/ccgg3RUN.s 			page 22
+ARM GAS  /tmp/ccwc7oeI.s 			page 22
 
 
  375 003c 1868     		ldr	r0, [r3]
@@ -1318,7 +1318,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  419              	.LVL32:
  420              	.L44:
  202:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****                 }
-ARM GAS  /tmp/ccgg3RUN.s 			page 23
+ARM GAS  /tmp/ccwc7oeI.s 			page 23
 
 
  421              		.loc 1 202 33 is_stmt 0 view .LVU145
@@ -1378,7 +1378,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  460 0082 4149     		ldr	r1, .L57+12
  461 0084 8A42     		cmp	r2, r1
  462 0086 F3D3     		bcc	.L49
-ARM GAS  /tmp/ccgg3RUN.s 			page 24
+ARM GAS  /tmp/ccwc7oeI.s 			page 24
 
 
  251:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****                 }
@@ -1438,7 +1438,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  507              		.loc 1 256 29 is_stmt 0 view .LVU172
  508 00ae 334A     		ldr	r2, .L57
  509 00b0 1268     		ldr	r2, [r2]
-ARM GAS  /tmp/ccgg3RUN.s 			page 25
+ARM GAS  /tmp/ccwc7oeI.s 			page 25
 
 
  256:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****                 {
@@ -1498,7 +1498,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  261:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c **** 
  554              		.loc 1 261 59 view .LVU185
  265:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c **** 
-ARM GAS  /tmp/ccgg3RUN.s 			page 26
+ARM GAS  /tmp/ccwc7oeI.s 			page 26
 
 
  555              		.loc 1 265 21 view .LVU186
@@ -1558,7 +1558,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  596              	.L39:
  597              		.loc 2 217 5 is_stmt 0 view .LVU201
  598              	.LBE31:
-ARM GAS  /tmp/ccgg3RUN.s 			page 27
+ARM GAS  /tmp/ccwc7oeI.s 			page 27
 
 
  599              	.LBE30:
@@ -1618,7 +1618,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  640              		.loc 1 286 57 view .LVU216
  641 0120 1A51     		str	r2, [r3, r4]
  287:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****                     }
-ARM GAS  /tmp/ccgg3RUN.s 			page 28
+ARM GAS  /tmp/ccwc7oeI.s 			page 28
 
 
  642              		.loc 1 287 25 is_stmt 1 view .LVU217
@@ -1678,7 +1678,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  309:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****                 }
  680              		.loc 1 309 51 view .LVU234
  681 0148 0133     		adds	r3, r3, #1
-ARM GAS  /tmp/ccgg3RUN.s 			page 29
+ARM GAS  /tmp/ccwc7oeI.s 			page 29
 
 
  682 014a 1360     		str	r3, [r2]
@@ -1738,7 +1738,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  178:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****     size_t xAdditionalRequiredSize;
  726              		.loc 1 178 12 is_stmt 0 view .LVU246
  727 0170 0025     		movs	r5, #0
-ARM GAS  /tmp/ccgg3RUN.s 			page 30
+ARM GAS  /tmp/ccwc7oeI.s 			page 30
 
 
  728 0172 EFE7     		b	.L23
@@ -1798,7 +1798,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  775 0004 38B5     		push	{r3, r4, r5, lr}
  776              	.LCFI1:
  777              		.cfi_def_cfa_offset 16
-ARM GAS  /tmp/ccgg3RUN.s 			page 31
+ARM GAS  /tmp/ccwc7oeI.s 			page 31
 
 
  778              		.cfi_offset 3, -16
@@ -1858,7 +1858,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  821              		.loc 1 363 9 view .LVU267
  822 0030 FEE7     		b	.L65
  823              	.L61:
-ARM GAS  /tmp/ccgg3RUN.s 			page 32
+ARM GAS  /tmp/ccwc7oeI.s 			page 32
 
 
  362:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****         configASSERT( heapBLOCK_IS_ALLOCATED( pxLink ) != 0 );
@@ -1918,7 +1918,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  869              	.LBE41:
  870              	.LBE40:
  364:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c **** 
-ARM GAS  /tmp/ccgg3RUN.s 			page 33
+ARM GAS  /tmp/ccwc7oeI.s 			page 33
 
 
  871              		.loc 1 364 9 view .LVU279
@@ -1978,7 +1978,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  909              	.LVL64:
  910              	.L70:
  911              	.LCFI2:
-ARM GAS  /tmp/ccgg3RUN.s 			page 34
+ARM GAS  /tmp/ccwc7oeI.s 			page 34
 
 
  912              		.cfi_def_cfa_offset 0
@@ -2038,7 +2038,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  965              		.cfi_startproc
  966              		@ args = 0, pretend = 0, frame = 0
  967              		@ frame_needed = 0, uses_anonymous_args = 0
-ARM GAS  /tmp/ccgg3RUN.s 			page 35
+ARM GAS  /tmp/ccwc7oeI.s 			page 35
 
 
  968              		@ link register save eliminated.
@@ -2098,7 +2098,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  1020              		.cfi_offset 5, -8
  1021              		.cfi_offset 14, -4
  428:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c **** 
-ARM GAS  /tmp/ccgg3RUN.s 			page 36
+ARM GAS  /tmp/ccwc7oeI.s 			page 36
 
 
  1022              		.loc 1 428 5 is_stmt 1 view .LVU307
@@ -2158,7 +2158,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  1063 002c 0122     		movs	r2, #1
  1064 002e EEE7     		b	.L85
  1065              	.L88:
-ARM GAS  /tmp/ccgg3RUN.s 			page 37
+ARM GAS  /tmp/ccwc7oeI.s 			page 37
 
 
  428:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c **** 
@@ -2218,7 +2218,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  1108              		.loc 1 567 9 view .LVU330
  1109              		.loc 1 567 17 is_stmt 0 view .LVU331
  1110 0008 174B     		ldr	r3, .L102
-ARM GAS  /tmp/ccgg3RUN.s 			page 38
+ARM GAS  /tmp/ccwc7oeI.s 			page 38
 
 
  1111 000a 1B68     		ldr	r3, [r3]
@@ -2278,7 +2278,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  595:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****     ( void ) xTaskResumeAll();
  1132              		.loc 1 595 5 is_stmt 1 view .LVU340
  1133              		.loc 1 595 14 is_stmt 0 view .LVU341
-ARM GAS  /tmp/ccgg3RUN.s 			page 39
+ARM GAS  /tmp/ccwc7oeI.s 			page 39
 
 
  1134 0020 FFF7FEFF 		bl	xTaskResumeAll
@@ -2338,7 +2338,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  1174              	.L95:
  591:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****             }
  1175              		.loc 1 591 17 is_stmt 1 view .LVU359
-ARM GAS  /tmp/ccgg3RUN.s 			page 40
+ARM GAS  /tmp/ccwc7oeI.s 			page 40
 
 
  591:common/ThirdParty/FreeRTOS/portable/MemMang/heap_4.c ****             }
@@ -2398,7 +2398,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  1218              	.LFE13:
  1220              		.section	.text.vPortHeapResetState,"ax",%progbits
  1221              		.align	1
-ARM GAS  /tmp/ccgg3RUN.s 			page 41
+ARM GAS  /tmp/ccwc7oeI.s 			page 41
 
 
  1222              		.global	vPortHeapResetState
@@ -2458,7 +2458,7 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  1261 001c 00000000 		.word	xFreeBytesRemaining
  1262 0020 00000000 		.word	xMinimumEverFreeBytesRemaining
  1263 0024 00000000 		.word	xNumberOfSuccessfulAllocations
-ARM GAS  /tmp/ccgg3RUN.s 			page 42
+ARM GAS  /tmp/ccwc7oeI.s 			page 42
 
 
  1264 0028 00000000 		.word	xNumberOfSuccessfulFrees
@@ -2506,53 +2506,53 @@ ARM GAS  /tmp/ccgg3RUN.s 			page 1
  1316              		.file 7 "common/ThirdParty/FreeRTOS/include/task.h"
  1317              		.file 8 "/usr/arm-none-eabi/include/string.h"
  1318              		.file 9 "<built-in>"
-ARM GAS  /tmp/ccgg3RUN.s 			page 43
+ARM GAS  /tmp/ccwc7oeI.s 			page 43
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 heap_4.c
-     /tmp/ccgg3RUN.s:21     .text.prvHeapInit:00000000 $t
-     /tmp/ccgg3RUN.s:26     .text.prvHeapInit:00000000 prvHeapInit
-     /tmp/ccgg3RUN.s:122    .text.prvHeapInit:00000044 $d
-     /tmp/ccgg3RUN.s:1308   .bss.ucHeap:00000000 ucHeap
-     /tmp/ccgg3RUN.s:1302   .bss.xStart:00000000 xStart
-     /tmp/ccgg3RUN.s:1296   .bss.pxEnd:00000000 pxEnd
-     /tmp/ccgg3RUN.s:1284   .bss.xMinimumEverFreeBytesRemaining:00000000 xMinimumEverFreeBytesRemaining
-     /tmp/ccgg3RUN.s:1290   .bss.xFreeBytesRemaining:00000000 xFreeBytesRemaining
-     /tmp/ccgg3RUN.s:131    .text.prvInsertBlockIntoFreeList:00000000 $t
-     /tmp/ccgg3RUN.s:136    .text.prvInsertBlockIntoFreeList:00000000 prvInsertBlockIntoFreeList
-     /tmp/ccgg3RUN.s:280    .text.prvInsertBlockIntoFreeList:00000078 $d
-     /tmp/ccgg3RUN.s:288    .text.pvPortMalloc:00000000 $t
-     /tmp/ccgg3RUN.s:294    .text.pvPortMalloc:00000000 pvPortMalloc
-     /tmp/ccgg3RUN.s:744    .text.pvPortMalloc:0000017c $d
-     /tmp/ccgg3RUN.s:1278   .bss.xNumberOfSuccessfulAllocations:00000000 xNumberOfSuccessfulAllocations
-     /tmp/ccgg3RUN.s:755    .text.vPortFree:00000000 $t
-     /tmp/ccgg3RUN.s:761    .text.vPortFree:00000000 vPortFree
-     /tmp/ccgg3RUN.s:922    .text.vPortFree:0000008c $d
-     /tmp/ccgg3RUN.s:1272   .bss.xNumberOfSuccessfulFrees:00000000 xNumberOfSuccessfulFrees
-     /tmp/ccgg3RUN.s:930    .text.xPortGetFreeHeapSize:00000000 $t
-     /tmp/ccgg3RUN.s:936    .text.xPortGetFreeHeapSize:00000000 xPortGetFreeHeapSize
-     /tmp/ccgg3RUN.s:951    .text.xPortGetFreeHeapSize:00000008 $d
-     /tmp/ccgg3RUN.s:956    .text.xPortGetMinimumEverFreeHeapSize:00000000 $t
-     /tmp/ccgg3RUN.s:962    .text.xPortGetMinimumEverFreeHeapSize:00000000 xPortGetMinimumEverFreeHeapSize
-     /tmp/ccgg3RUN.s:977    .text.xPortGetMinimumEverFreeHeapSize:00000008 $d
-     /tmp/ccgg3RUN.s:982    .text.vPortInitialiseBlocks:00000000 $t
-     /tmp/ccgg3RUN.s:988    .text.vPortInitialiseBlocks:00000000 vPortInitialiseBlocks
-     /tmp/ccgg3RUN.s:1001   .text.pvPortCalloc:00000000 $t
-     /tmp/ccgg3RUN.s:1007   .text.pvPortCalloc:00000000 pvPortCalloc
-     /tmp/ccgg3RUN.s:1078   .text.vPortGetHeapStats:00000000 $t
-     /tmp/ccgg3RUN.s:1084   .text.vPortGetHeapStats:00000000 vPortGetHeapStats
-     /tmp/ccgg3RUN.s:1211   .text.vPortGetHeapStats:00000068 $d
-     /tmp/ccgg3RUN.s:1221   .text.vPortHeapResetState:00000000 $t
-     /tmp/ccgg3RUN.s:1227   .text.vPortHeapResetState:00000000 vPortHeapResetState
-     /tmp/ccgg3RUN.s:1260   .text.vPortHeapResetState:00000018 $d
-     /tmp/ccgg3RUN.s:1269   .bss.xNumberOfSuccessfulFrees:00000000 $d
-     /tmp/ccgg3RUN.s:1275   .bss.xNumberOfSuccessfulAllocations:00000000 $d
-     /tmp/ccgg3RUN.s:1281   .bss.xMinimumEverFreeBytesRemaining:00000000 $d
-     /tmp/ccgg3RUN.s:1287   .bss.xFreeBytesRemaining:00000000 $d
-     /tmp/ccgg3RUN.s:1293   .bss.pxEnd:00000000 $d
-     /tmp/ccgg3RUN.s:1299   .bss.xStart:00000000 $d
-     /tmp/ccgg3RUN.s:1305   .bss.ucHeap:00000000 $d
+     /tmp/ccwc7oeI.s:21     .text.prvHeapInit:00000000 $t
+     /tmp/ccwc7oeI.s:26     .text.prvHeapInit:00000000 prvHeapInit
+     /tmp/ccwc7oeI.s:122    .text.prvHeapInit:00000044 $d
+     /tmp/ccwc7oeI.s:1308   .bss.ucHeap:00000000 ucHeap
+     /tmp/ccwc7oeI.s:1302   .bss.xStart:00000000 xStart
+     /tmp/ccwc7oeI.s:1296   .bss.pxEnd:00000000 pxEnd
+     /tmp/ccwc7oeI.s:1284   .bss.xMinimumEverFreeBytesRemaining:00000000 xMinimumEverFreeBytesRemaining
+     /tmp/ccwc7oeI.s:1290   .bss.xFreeBytesRemaining:00000000 xFreeBytesRemaining
+     /tmp/ccwc7oeI.s:131    .text.prvInsertBlockIntoFreeList:00000000 $t
+     /tmp/ccwc7oeI.s:136    .text.prvInsertBlockIntoFreeList:00000000 prvInsertBlockIntoFreeList
+     /tmp/ccwc7oeI.s:280    .text.prvInsertBlockIntoFreeList:00000078 $d
+     /tmp/ccwc7oeI.s:288    .text.pvPortMalloc:00000000 $t
+     /tmp/ccwc7oeI.s:294    .text.pvPortMalloc:00000000 pvPortMalloc
+     /tmp/ccwc7oeI.s:744    .text.pvPortMalloc:0000017c $d
+     /tmp/ccwc7oeI.s:1278   .bss.xNumberOfSuccessfulAllocations:00000000 xNumberOfSuccessfulAllocations
+     /tmp/ccwc7oeI.s:755    .text.vPortFree:00000000 $t
+     /tmp/ccwc7oeI.s:761    .text.vPortFree:00000000 vPortFree
+     /tmp/ccwc7oeI.s:922    .text.vPortFree:0000008c $d
+     /tmp/ccwc7oeI.s:1272   .bss.xNumberOfSuccessfulFrees:00000000 xNumberOfSuccessfulFrees
+     /tmp/ccwc7oeI.s:930    .text.xPortGetFreeHeapSize:00000000 $t
+     /tmp/ccwc7oeI.s:936    .text.xPortGetFreeHeapSize:00000000 xPortGetFreeHeapSize
+     /tmp/ccwc7oeI.s:951    .text.xPortGetFreeHeapSize:00000008 $d
+     /tmp/ccwc7oeI.s:956    .text.xPortGetMinimumEverFreeHeapSize:00000000 $t
+     /tmp/ccwc7oeI.s:962    .text.xPortGetMinimumEverFreeHeapSize:00000000 xPortGetMinimumEverFreeHeapSize
+     /tmp/ccwc7oeI.s:977    .text.xPortGetMinimumEverFreeHeapSize:00000008 $d
+     /tmp/ccwc7oeI.s:982    .text.vPortInitialiseBlocks:00000000 $t
+     /tmp/ccwc7oeI.s:988    .text.vPortInitialiseBlocks:00000000 vPortInitialiseBlocks
+     /tmp/ccwc7oeI.s:1001   .text.pvPortCalloc:00000000 $t
+     /tmp/ccwc7oeI.s:1007   .text.pvPortCalloc:00000000 pvPortCalloc
+     /tmp/ccwc7oeI.s:1078   .text.vPortGetHeapStats:00000000 $t
+     /tmp/ccwc7oeI.s:1084   .text.vPortGetHeapStats:00000000 vPortGetHeapStats
+     /tmp/ccwc7oeI.s:1211   .text.vPortGetHeapStats:00000068 $d
+     /tmp/ccwc7oeI.s:1221   .text.vPortHeapResetState:00000000 $t
+     /tmp/ccwc7oeI.s:1227   .text.vPortHeapResetState:00000000 vPortHeapResetState
+     /tmp/ccwc7oeI.s:1260   .text.vPortHeapResetState:00000018 $d
+     /tmp/ccwc7oeI.s:1269   .bss.xNumberOfSuccessfulFrees:00000000 $d
+     /tmp/ccwc7oeI.s:1275   .bss.xNumberOfSuccessfulAllocations:00000000 $d
+     /tmp/ccwc7oeI.s:1281   .bss.xMinimumEverFreeBytesRemaining:00000000 $d
+     /tmp/ccwc7oeI.s:1287   .bss.xFreeBytesRemaining:00000000 $d
+     /tmp/ccwc7oeI.s:1293   .bss.pxEnd:00000000 $d
+     /tmp/ccwc7oeI.s:1299   .bss.xStart:00000000 $d
+     /tmp/ccwc7oeI.s:1305   .bss.ucHeap:00000000 $d
 
 UNDEFINED SYMBOLS
 vTaskSuspendAll
