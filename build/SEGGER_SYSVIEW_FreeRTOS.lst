@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccMac8aD.s 			page 1
+ARM GAS  /tmp/cce1UYbK.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccMac8aD.s 			page 1
   29:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND             *
   30:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** * CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,        *
   31:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** * INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF           *
-ARM GAS  /tmp/ccMac8aD.s 			page 2
+ARM GAS  /tmp/cce1UYbK.s 			page 2
 
 
   32:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** * MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE           *
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccMac8aD.s 			page 1
   86:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** #endif
   87:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     SYSVIEW_SendTaskInfo((U32)_aTasks[n].xHandle, _aTasks[n].pcTaskName, (unsigned)_aTasks[n].uxCur
   88:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   }
-ARM GAS  /tmp/ccMac8aD.s 			page 3
+ARM GAS  /tmp/cce1UYbK.s 			page 3
 
 
   89:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** }
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccMac8aD.s 			page 1
  114:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** }
   57              		.loc 1 114 1 is_stmt 0 view .LVU8
   58 0020 C800     		lsls	r0, r1, #3
-ARM GAS  /tmp/ccMac8aD.s 			page 4
+ARM GAS  /tmp/cce1UYbK.s 			page 4
 
 
   59 0022 43EA5171 		orr	r1, r3, r1, lsr #29
@@ -238,7 +238,7 @@ ARM GAS  /tmp/ccMac8aD.s 			page 1
  154:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *       SYSVIEW_UpdateTask()
  155:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *
  156:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *  Function description
-ARM GAS  /tmp/ccMac8aD.s 			page 5
+ARM GAS  /tmp/cce1UYbK.s 			page 5
 
 
  157:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** *    Update a task in the internal list and record its information.
@@ -298,7 +298,7 @@ ARM GAS  /tmp/ccMac8aD.s 			page 1
   90              		.loc 1 196 10 view .LVU16
   91 0008 0023     		movs	r3, #0
   92              	.L5:
-ARM GAS  /tmp/ccMac8aD.s 			page 6
+ARM GAS  /tmp/cce1UYbK.s 			page 6
 
 
   93              	.LVL5:
@@ -358,7 +358,7 @@ ARM GAS  /tmp/ccMac8aD.s 			page 1
  131 002e 03EB8303 		add	r3, r3, r3, lsl #2
  132              	.LVL11:
  206:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     _NumTasks--;
-ARM GAS  /tmp/ccMac8aD.s 			page 7
+ARM GAS  /tmp/cce1UYbK.s 			page 7
 
 
  133              		.loc 1 206 12 view .LVU31
@@ -418,7 +418,7 @@ ARM GAS  /tmp/ccMac8aD.s 			page 1
  175 0074 8C60     		str	r4, [r1, #8]
  217:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****     _aTasks[n].pxStack             = _aTasks[_NumTasks - 1].pxStack;
  176              		.loc 1 217 5 is_stmt 1 view .LVU43
-ARM GAS  /tmp/ccMac8aD.s 			page 8
+ARM GAS  /tmp/cce1UYbK.s 			page 8
 
 
  177              		.loc 1 217 36 is_stmt 0 view .LVU44
@@ -478,7 +478,7 @@ ARM GAS  /tmp/ccMac8aD.s 			page 1
  231:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** void SYSVIEW_SendTaskInfo(U32 TaskID, const char* sName, unsigned Prio, U32 StackBase, unsigned Sta
  220              		.loc 1 231 108 is_stmt 1 view -0
  221              		.cfi_startproc
-ARM GAS  /tmp/ccMac8aD.s 			page 9
+ARM GAS  /tmp/cce1UYbK.s 			page 9
 
 
  222              		@ args = 4, pretend = 0, frame = 24
@@ -538,7 +538,7 @@ ARM GAS  /tmp/ccMac8aD.s 			page 1
  241:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** }
  267              		.loc 1 241 1 is_stmt 0 view .LVU70
  268 002c 07B0     		add	sp, sp, #28
-ARM GAS  /tmp/ccMac8aD.s 			page 10
+ARM GAS  /tmp/cce1UYbK.s 			page 10
 
 
  269              	.LCFI4:
@@ -598,7 +598,7 @@ ARM GAS  /tmp/ccMac8aD.s 			page 1
  129:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****   
  314              		.loc 1 129 131 view .LVU74
  315 0008 0D46     		mov	r5, r1
-ARM GAS  /tmp/ccMac8aD.s 			page 11
+ARM GAS  /tmp/cce1UYbK.s 			page 11
 
 
  316 000a 1646     		mov	r6, r2
@@ -658,7 +658,7 @@ ARM GAS  /tmp/ccMac8aD.s 			page 1
  353              		.loc 1 144 3 is_stmt 1 view .LVU91
  144:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c **** 
  354              		.loc 1 144 42 is_stmt 0 view .LVU92
-ARM GAS  /tmp/ccMac8aD.s 			page 12
+ARM GAS  /tmp/cce1UYbK.s 			page 12
 
 
  355 0036 089B     		ldr	r3, [sp, #32]
@@ -718,7 +718,7 @@ ARM GAS  /tmp/ccMac8aD.s 			page 1
  404              		.thumb_func
  406              	SYSVIEW_UpdateTask:
  407              	.LVL26:
-ARM GAS  /tmp/ccMac8aD.s 			page 13
+ARM GAS  /tmp/cce1UYbK.s 			page 13
 
 
  408              	.LFB8:
@@ -778,7 +778,7 @@ ARM GAS  /tmp/ccMac8aD.s 			page 1
  451 001e 1B68     		ldr	r3, [r3]
  452 0020 6345     		cmp	r3, ip
  453 0022 09D9     		bls	.L29
-ARM GAS  /tmp/ccMac8aD.s 			page 14
+ARM GAS  /tmp/cce1UYbK.s 			page 14
 
 
  167:common/ThirdParty/Segger/OS/SEGGER_SYSVIEW_FreeRTOS.c ****       break;
@@ -838,7 +838,7 @@ ARM GAS  /tmp/ccMac8aD.s 			page 1
  492 0054 0093     		str	r3, [sp]
  493 0056 3B46     		mov	r3, r7
  494 0058 3246     		mov	r2, r6
-ARM GAS  /tmp/ccMac8aD.s 			page 15
+ARM GAS  /tmp/cce1UYbK.s 			page 15
 
 
  495 005a 2046     		mov	r0, r4
@@ -898,7 +898,7 @@ ARM GAS  /tmp/ccMac8aD.s 			page 1
  547              		.cfi_offset 14, -4
  548 0002 83B0     		sub	sp, sp, #12
  549              	.LCFI14:
-ARM GAS  /tmp/ccMac8aD.s 			page 16
+ARM GAS  /tmp/cce1UYbK.s 			page 16
 
 
  550              		.cfi_def_cfa_offset 24
@@ -958,7 +958,7 @@ ARM GAS  /tmp/ccMac8aD.s 			page 1
  595              	.LFE5:
  597              		.global	SYSVIEW_X_OS_TraceAPI
  598              		.section	.rodata.SYSVIEW_X_OS_TraceAPI,"a"
-ARM GAS  /tmp/ccMac8aD.s 			page 17
+ARM GAS  /tmp/cce1UYbK.s 			page 17
 
 
  599              		.align	2
@@ -985,34 +985,34 @@ ARM GAS  /tmp/ccMac8aD.s 			page 1
  622              		.file 5 "common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h"
  623              		.file 6 "/usr/arm-none-eabi/include/string.h"
  624              		.file 7 "common/ThirdParty/FreeRTOS/include/task.h"
-ARM GAS  /tmp/ccMac8aD.s 			page 18
+ARM GAS  /tmp/cce1UYbK.s 			page 18
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 SEGGER_SYSVIEW_FreeRTOS.c
-     /tmp/ccMac8aD.s:21     .text._cbGetTime:00000000 $t
-     /tmp/ccMac8aD.s:26     .text._cbGetTime:00000000 _cbGetTime
-     /tmp/ccMac8aD.s:67     .text.SYSVIEW_DeleteTask:00000000 $t
-     /tmp/ccMac8aD.s:73     .text.SYSVIEW_DeleteTask:00000000 SYSVIEW_DeleteTask
-     /tmp/ccMac8aD.s:205    .text.SYSVIEW_DeleteTask:0000009c $d
-     /tmp/ccMac8aD.s:609    .bss._NumTasks:00000000 _NumTasks
-     /tmp/ccMac8aD.s:615    .bss._aTasks:00000000 _aTasks
-     /tmp/ccMac8aD.s:211    .text.SYSVIEW_SendTaskInfo:00000000 $t
-     /tmp/ccMac8aD.s:217    .text.SYSVIEW_SendTaskInfo:00000000 SYSVIEW_SendTaskInfo
-     /tmp/ccMac8aD.s:278    .rodata.SYSVIEW_AddTask.str1.4:00000000 $d
-     /tmp/ccMac8aD.s:286    .text.SYSVIEW_AddTask:00000000 $t
-     /tmp/ccMac8aD.s:292    .text.SYSVIEW_AddTask:00000000 SYSVIEW_AddTask
-     /tmp/ccMac8aD.s:392    .text.SYSVIEW_AddTask:0000005c $d
-     /tmp/ccMac8aD.s:400    .text.SYSVIEW_UpdateTask:00000000 $t
-     /tmp/ccMac8aD.s:406    .text.SYSVIEW_UpdateTask:00000000 SYSVIEW_UpdateTask
-     /tmp/ccMac8aD.s:524    .text.SYSVIEW_UpdateTask:00000078 $d
-     /tmp/ccMac8aD.s:531    .text._cbSendTaskList:00000000 $t
-     /tmp/ccMac8aD.s:536    .text._cbSendTaskList:00000000 _cbSendTaskList
-     /tmp/ccMac8aD.s:592    .text._cbSendTaskList:0000003c $d
-     /tmp/ccMac8aD.s:602    .rodata.SYSVIEW_X_OS_TraceAPI:00000000 SYSVIEW_X_OS_TraceAPI
-     /tmp/ccMac8aD.s:599    .rodata.SYSVIEW_X_OS_TraceAPI:00000000 $d
-     /tmp/ccMac8aD.s:606    .bss._NumTasks:00000000 $d
-     /tmp/ccMac8aD.s:612    .bss._aTasks:00000000 $d
+     /tmp/cce1UYbK.s:21     .text._cbGetTime:00000000 $t
+     /tmp/cce1UYbK.s:26     .text._cbGetTime:00000000 _cbGetTime
+     /tmp/cce1UYbK.s:67     .text.SYSVIEW_DeleteTask:00000000 $t
+     /tmp/cce1UYbK.s:73     .text.SYSVIEW_DeleteTask:00000000 SYSVIEW_DeleteTask
+     /tmp/cce1UYbK.s:205    .text.SYSVIEW_DeleteTask:0000009c $d
+     /tmp/cce1UYbK.s:609    .bss._NumTasks:00000000 _NumTasks
+     /tmp/cce1UYbK.s:615    .bss._aTasks:00000000 _aTasks
+     /tmp/cce1UYbK.s:211    .text.SYSVIEW_SendTaskInfo:00000000 $t
+     /tmp/cce1UYbK.s:217    .text.SYSVIEW_SendTaskInfo:00000000 SYSVIEW_SendTaskInfo
+     /tmp/cce1UYbK.s:278    .rodata.SYSVIEW_AddTask.str1.4:00000000 $d
+     /tmp/cce1UYbK.s:286    .text.SYSVIEW_AddTask:00000000 $t
+     /tmp/cce1UYbK.s:292    .text.SYSVIEW_AddTask:00000000 SYSVIEW_AddTask
+     /tmp/cce1UYbK.s:392    .text.SYSVIEW_AddTask:0000005c $d
+     /tmp/cce1UYbK.s:400    .text.SYSVIEW_UpdateTask:00000000 $t
+     /tmp/cce1UYbK.s:406    .text.SYSVIEW_UpdateTask:00000000 SYSVIEW_UpdateTask
+     /tmp/cce1UYbK.s:524    .text.SYSVIEW_UpdateTask:00000078 $d
+     /tmp/cce1UYbK.s:531    .text._cbSendTaskList:00000000 $t
+     /tmp/cce1UYbK.s:536    .text._cbSendTaskList:00000000 _cbSendTaskList
+     /tmp/cce1UYbK.s:592    .text._cbSendTaskList:0000003c $d
+     /tmp/cce1UYbK.s:602    .rodata.SYSVIEW_X_OS_TraceAPI:00000000 SYSVIEW_X_OS_TraceAPI
+     /tmp/cce1UYbK.s:599    .rodata.SYSVIEW_X_OS_TraceAPI:00000000 $d
+     /tmp/cce1UYbK.s:606    .bss._NumTasks:00000000 $d
+     /tmp/cce1UYbK.s:612    .bss._aTasks:00000000 $d
 
 UNDEFINED SYMBOLS
 xTaskGetTickCountFromISR

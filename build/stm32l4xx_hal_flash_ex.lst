@@ -1,4 +1,4 @@
-ARM GAS  /tmp/cc2YalpH.s 			page 1
+ARM GAS  /tmp/ccWTCuod.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
   28:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****            (++) Lock and Unlock the FLASH interface using HAL_FLASH_Unlock() and
   29:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****                 HAL_FLASH_Lock() functions
   30:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****            (++) Erase function: Erase page, erase all sectors
-ARM GAS  /tmp/cc2YalpH.s 			page 2
+ARM GAS  /tmp/ccWTCuod.s 			page 2
 
 
   31:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****            (++) There are two modes of erase :
@@ -118,7 +118,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
   85:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** static HAL_StatusTypeDef FLASH_OB_UserConfig(uint32_t UserType, uint32_t UserConfig);
   86:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** static HAL_StatusTypeDef FLASH_OB_PCROPConfig(uint32_t PCROPConfig, uint32_t PCROPStartAddr, uint32
   87:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** static void              FLASH_OB_GetWRP(uint32_t WRPArea, uint32_t * WRPStartOffset, uint32_t * WR
-ARM GAS  /tmp/cc2YalpH.s 			page 3
+ARM GAS  /tmp/ccWTCuod.s 			page 3
 
 
   88:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** static uint32_t          FLASH_OB_GetRDP(void);
@@ -178,7 +178,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  142:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** 
  143:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****     /* Deactivate the cache if they are activated to avoid data misbehavior */
  144:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****     if(READ_BIT(FLASH->ACR, FLASH_ACR_ICEN) != 0U)
-ARM GAS  /tmp/cc2YalpH.s 			page 4
+ARM GAS  /tmp/ccWTCuod.s 			page 4
 
 
  145:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****     {
@@ -238,7 +238,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  199:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****         /* If the erase operation is completed, disable the PER Bit */
  200:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****         CLEAR_BIT(FLASH->CR, (FLASH_CR_PER | FLASH_CR_PNB));
  201:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** 
-ARM GAS  /tmp/cc2YalpH.s 			page 5
+ARM GAS  /tmp/ccWTCuod.s 			page 5
 
 
  202:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****         if (status != HAL_OK)
@@ -298,7 +298,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  256:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****     /* Disable data cache  */
  257:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****     __HAL_FLASH_DATA_CACHE_DISABLE();
  258:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****     pFlash.CacheToReactivate = FLASH_CACHE_DCACHE_ENABLED;
-ARM GAS  /tmp/cc2YalpH.s 			page 6
+ARM GAS  /tmp/ccWTCuod.s 			page 6
 
 
  259:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   }
@@ -358,7 +358,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  313:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****     if(FLASH_OB_WRPConfig(pOBInit->WRPArea, pOBInit->WRPStartOffset, pOBInit->WRPEndOffset) != HAL_
  314:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****     {
  315:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****       status = HAL_ERROR;
-ARM GAS  /tmp/cc2YalpH.s 			page 7
+ARM GAS  /tmp/ccWTCuod.s 			page 7
 
 
  316:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****     }
@@ -418,7 +418,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  370:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   pOBInit->OptionType = (OPTIONBYTE_RDP | OPTIONBYTE_USER);
  371:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** 
  372:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** #if defined (STM32L471xx) || defined (STM32L475xx) || defined (STM32L476xx) || defined (STM32L485xx
-ARM GAS  /tmp/cc2YalpH.s 			page 8
+ARM GAS  /tmp/ccWTCuod.s 			page 8
 
 
  373:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****     defined (STM32L496xx) || defined (STM32L4A6xx) || \
@@ -478,7 +478,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  427:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** 
  428:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** /**
  429:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   * @brief  Configuration of the LVE pin of the Flash (managed by power controller
-ARM GAS  /tmp/cc2YalpH.s 			page 9
+ARM GAS  /tmp/ccWTCuod.s 			page 9
 
 
  430:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   *         or forced to low in order to use an external SMPS)
@@ -538,7 +538,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  484:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** #endif /* FLASH_CFGR_LVEN */
  485:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** 
  486:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** /**
-ARM GAS  /tmp/cc2YalpH.s 			page 10
+ARM GAS  /tmp/ccWTCuod.s 			page 10
 
 
  487:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   * @}
@@ -598,7 +598,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
   45              		.loc 1 524 5 view .LVU5
   46              		.loc 1 524 7 is_stmt 0 view .LVU6
   47 0010 10F0020F 		tst	r0, #2
-ARM GAS  /tmp/cc2YalpH.s 			page 11
+ARM GAS  /tmp/ccWTCuod.s 			page 11
 
 
   48 0014 04D0     		beq	.L3
@@ -658,7 +658,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  551:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** void FLASH_PageErase(uint32_t Page, uint32_t Banks)
  552:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** {
  553:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   /* Check the parameters */
-ARM GAS  /tmp/cc2YalpH.s 			page 12
+ARM GAS  /tmp/ccWTCuod.s 			page 12
 
 
  554:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   assert_param(IS_FLASH_PAGE(Page));
@@ -718,7 +718,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  608:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   }
  609:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** 
  610:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   /* Flush data cache */
-ARM GAS  /tmp/cc2YalpH.s 			page 13
+ARM GAS  /tmp/ccWTCuod.s 			page 13
 
 
  611:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   if((cache == FLASH_CACHE_DCACHE_ENABLED) ||
@@ -778,7 +778,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  665:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****     /* Configure the write protected area */
  666:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****     if(WRPArea == OB_WRPAREA_BANK1_AREAA)
  667:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****     {
-ARM GAS  /tmp/cc2YalpH.s 			page 14
+ARM GAS  /tmp/ccWTCuod.s 			page 14
 
 
  668:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****       MODIFY_REG(FLASH->WRP1AR, (FLASH_WRP1AR_WRP1A_STRT | FLASH_WRP1AR_WRP1A_END),
@@ -838,7 +838,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  722:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   *            @arg OB_RDP_LEVEL_1: Read protection of the memory
  723:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   *            @arg OB_RDP_LEVEL_2: Full chip protection
  724:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   *
-ARM GAS  /tmp/cc2YalpH.s 			page 15
+ARM GAS  /tmp/ccWTCuod.s 			page 15
 
 
  725:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   * @retval HAL status
@@ -898,7 +898,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  779:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** 
  780:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   /* Wait for last operation to be completed */
  781:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   status = FLASH_WaitForLastOperation((uint32_t)FLASH_TIMEOUT_VALUE);
-ARM GAS  /tmp/cc2YalpH.s 			page 16
+ARM GAS  /tmp/ccWTCuod.s 			page 16
 
 
  782:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** 
@@ -958,7 +958,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  836:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****     {
  837:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****       /* IWDG_STOP option byte should be modified */
  838:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****       assert_param(IS_OB_USER_IWDG_STOP(UserConfig & FLASH_OPTR_IWDG_STOP));
-ARM GAS  /tmp/cc2YalpH.s 			page 17
+ARM GAS  /tmp/ccWTCuod.s 			page 17
 
 
  839:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** 
@@ -1018,7 +1018,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  893:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****       optr_reg_val |= (UserConfig & FLASH_OPTR_DUALBANK);
  894:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****       optr_reg_mask |= FLASH_OPTR_DUALBANK;
  895:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** #endif
-ARM GAS  /tmp/cc2YalpH.s 			page 18
+ARM GAS  /tmp/ccWTCuod.s 			page 18
 
 
  896:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****     }
@@ -1078,7 +1078,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  950:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****       optr_reg_val |= (UserConfig & FLASH_OPTR_nBOOT0);
  951:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****       optr_reg_mask |= FLASH_OPTR_nBOOT0;
  952:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****     }
-ARM GAS  /tmp/cc2YalpH.s 			page 19
+ARM GAS  /tmp/ccWTCuod.s 			page 19
 
 
  953:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** #endif
@@ -1138,7 +1138,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
 1007:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   assert_param(IS_FLASH_MAIN_MEM_ADDRESS(PCROPEndAddr));
 1008:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** 
 1009:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   /* Wait for last operation to be completed */
-ARM GAS  /tmp/cc2YalpH.s 			page 20
+ARM GAS  /tmp/ccWTCuod.s 			page 20
 
 
 1010:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   status = FLASH_WaitForLastOperation((uint32_t)FLASH_TIMEOUT_VALUE);
@@ -1198,7 +1198,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
 1064:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****         reg_value = ((PCROPStartAddr - bank1_addr) >> 3);
 1065:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****         MODIFY_REG(FLASH->PCROP1SR, FLASH_PCROP1SR_PCROP1_STRT, reg_value);
 1066:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** 
-ARM GAS  /tmp/cc2YalpH.s 			page 21
+ARM GAS  /tmp/ccWTCuod.s 			page 21
 
 
 1067:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****         reg_value = ((PCROPEndAddr - bank1_addr) >> 3);
@@ -1258,7 +1258,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
 1121:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   */
 1122:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** static void FLASH_OB_GetWRP(uint32_t WRPArea, uint32_t * WRPStartOffset, uint32_t * WRDPEndOffset)
 1123:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** {
-ARM GAS  /tmp/cc2YalpH.s 			page 22
+ARM GAS  /tmp/ccWTCuod.s 			page 22
 
 
   78              		.loc 1 1123 1 is_stmt 1 view -0
@@ -1318,7 +1318,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
 1143:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   }
 1144:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   else if(WRPArea == OB_WRPAREA_BANK2_AREAB)
  113              		.loc 1 1144 8 is_stmt 1 view .LVU25
-ARM GAS  /tmp/cc2YalpH.s 			page 23
+ARM GAS  /tmp/ccWTCuod.s 			page 23
 
 
  114              		.loc 1 1144 10 is_stmt 0 view .LVU26
@@ -1378,7 +1378,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  147 0036 C36C     		ldr	r3, [r0, #76]
  148 0038 DBB2     		uxtb	r3, r3
 1141:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****     *WRDPEndOffset = (READ_BIT(FLASH->WRP2AR, FLASH_WRP2AR_WRP2A_END) >> 16);
-ARM GAS  /tmp/cc2YalpH.s 			page 24
+ARM GAS  /tmp/ccWTCuod.s 			page 24
 
 
  149              		.loc 1 1141 21 view .LVU39
@@ -1438,7 +1438,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  191              		.thumb_func
  193              	FLASH_OB_GetRDP:
  194              	.LFB240:
-ARM GAS  /tmp/cc2YalpH.s 			page 25
+ARM GAS  /tmp/ccWTCuod.s 			page 25
 
 
 1155:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** 
@@ -1498,7 +1498,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  224 0014 186A     		ldr	r0, [r3, #32]
  225 0016 C0B2     		uxtb	r0, r0
  226 0018 7047     		bx	lr
-ARM GAS  /tmp/cc2YalpH.s 			page 26
+ARM GAS  /tmp/ccWTCuod.s 			page 26
 
 
  227              	.L21:
@@ -1558,7 +1558,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  263              		.cfi_endproc
  264              	.LFE241:
  266              		.section	.text.FLASH_OB_GetPCROP,"ax",%progbits
-ARM GAS  /tmp/cc2YalpH.s 			page 27
+ARM GAS  /tmp/ccWTCuod.s 			page 27
 
 
  267              		.align	1
@@ -1618,7 +1618,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  289              		.loc 1 1229 7 is_stmt 0 view .LVU79
  290 0002 2F4B     		ldr	r3, .L35
  291 0004 1B68     		ldr	r3, [r3]
-ARM GAS  /tmp/cc2YalpH.s 			page 28
+ARM GAS  /tmp/ccWTCuod.s 			page 28
 
 
  292              		.loc 1 1229 6 view .LVU80
@@ -1678,7 +1678,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
 1259:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****       reg_value     = (READ_REG(FLASH->PCROP2ER) & FLASH_PCROP2ER_PCROP2_END);
 1260:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****       *PCROPEndAddr = (reg_value << 4) + FLASH_BASE + 0xFU;;
 1261:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****     }
-ARM GAS  /tmp/cc2YalpH.s 			page 29
+ARM GAS  /tmp/ccWTCuod.s 			page 29
 
 
 1262:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****     else
@@ -1738,7 +1738,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  334 003c 9A6A     		ldr	r2, [r3, #40]
  335              	.LVL20:
  336              		.loc 1 1297 46 view .LVU97
-ARM GAS  /tmp/cc2YalpH.s 			page 30
+ARM GAS  /tmp/ccWTCuod.s 			page 30
 
 
  337 003e 02F00042 		and	r2, r2, #-2147483648
@@ -1798,7 +1798,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  380              	.L33:
 1272:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****       *PCROPStartAddr = (reg_value << 3) + bank1_addr;
  381              		.loc 1 1272 7 is_stmt 1 view .LVU111
-ARM GAS  /tmp/cc2YalpH.s 			page 31
+ARM GAS  /tmp/ccWTCuod.s 			page 31
 
 
 1272:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****       *PCROPStartAddr = (reg_value << 3) + bank1_addr;
@@ -1858,7 +1858,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  420              	.LVL31:
 1285:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** 
  421              		.loc 1 1285 42 view .LVU128
-ARM GAS  /tmp/cc2YalpH.s 			page 32
+ARM GAS  /tmp/ccWTCuod.s 			page 32
 
 
  422 00ac F444     		add	ip, ip, lr
@@ -1918,7 +1918,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  468              		.cfi_offset 4, -16
  469              		.cfi_offset 5, -12
  470              		.cfi_offset 6, -8
-ARM GAS  /tmp/cc2YalpH.s 			page 33
+ARM GAS  /tmp/ccWTCuod.s 			page 33
 
 
  471              		.cfi_offset 14, -4
@@ -1978,7 +1978,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  700:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** 
  509              		.loc 1 700 14 is_stmt 0 view .LVU155
  510 002e 4CF25030 		movw	r0, #50000
-ARM GAS  /tmp/cc2YalpH.s 			page 34
+ARM GAS  /tmp/ccWTCuod.s 			page 34
 
 
  511 0032 FFF7FEFF 		bl	FLASH_WaitForLastOperation
@@ -2038,7 +2038,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  682:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****                  (WRPStartOffset | (WRDPEndOffset << 16)));
  554              		.loc 1 682 7 view .LVU167
  555 0070 0449     		ldr	r1, .L46
-ARM GAS  /tmp/cc2YalpH.s 			page 35
+ARM GAS  /tmp/ccWTCuod.s 			page 35
 
 
  556 0072 CB6C     		ldr	r3, [r1, #76]
@@ -2098,7 +2098,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  603              	.LVL43:
  604              	.L49:
  752:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** }
-ARM GAS  /tmp/cc2YalpH.s 			page 36
+ARM GAS  /tmp/ccWTCuod.s 			page 36
 
 
  605              		.loc 1 752 3 is_stmt 1 view .LVU177
@@ -2158,7 +2158,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  653              		.cfi_def_cfa_offset 16
  654              		.cfi_offset 3, -16
  655              		.cfi_offset 4, -12
-ARM GAS  /tmp/cc2YalpH.s 			page 37
+ARM GAS  /tmp/ccWTCuod.s 			page 37
 
 
  656              		.cfi_offset 5, -8
@@ -2218,7 +2218,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  692 0020 14F0020F 		tst	r4, #2
  693 0024 04D0     		beq	.L57
  798:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** 
-ARM GAS  /tmp/cc2YalpH.s 			page 38
+ARM GAS  /tmp/ccWTCuod.s 			page 38
 
 
  694              		.loc 1 798 7 is_stmt 1 view .LVU204
@@ -2278,7 +2278,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  821:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****       optr_reg_mask |= FLASH_OPTR_nRST_SHDW;
  730              		.loc 1 821 20 view .LVU223
  731 004a 0B43     		orrs	r3, r3, r1
-ARM GAS  /tmp/cc2YalpH.s 			page 39
+ARM GAS  /tmp/ccWTCuod.s 			page 39
 
 
  732              	.LVL56:
@@ -2338,7 +2338,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  768              	.LVL61:
  769              	.L61:
  845:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****     {
-ARM GAS  /tmp/cc2YalpH.s 			page 40
+ARM GAS  /tmp/ccWTCuod.s 			page 40
 
 
  770              		.loc 1 845 5 is_stmt 1 view .LVU242
@@ -2398,7 +2398,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  806              		.loc 1 872 7 is_stmt 1 view .LVU260
  875:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****       optr_reg_mask |= FLASH_OPTR_BFB2;
  807              		.loc 1 875 7 view .LVU261
-ARM GAS  /tmp/cc2YalpH.s 			page 41
+ARM GAS  /tmp/ccWTCuod.s 			page 41
 
 
  875:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****       optr_reg_mask |= FLASH_OPTR_BFB2;
@@ -2458,7 +2458,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  844              	.LVL70:
  906:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****     }
  845              		.loc 1 906 7 is_stmt 1 view .LVU280
-ARM GAS  /tmp/cc2YalpH.s 			page 42
+ARM GAS  /tmp/ccWTCuod.s 			page 42
 
 
  906:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****     }
@@ -2518,7 +2518,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  956:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** 
  883              		.loc 1 956 5 is_stmt 1 view .LVU298
  884 00e0 0A4C     		ldr	r4, .L71
-ARM GAS  /tmp/cc2YalpH.s 			page 43
+ARM GAS  /tmp/ccWTCuod.s 			page 43
 
 
  885              	.LVL77:
@@ -2578,7 +2578,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  931              	FLASH_OB_PCROPConfig:
  932              	.LVL83:
  933              	.LFB238:
-ARM GAS  /tmp/cc2YalpH.s 			page 44
+ARM GAS  /tmp/ccWTCuod.s 			page 44
 
 
  992:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   HAL_StatusTypeDef status;
@@ -2638,7 +2638,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
 1019:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****     {
  971              		.loc 1 1019 8 view .LVU326
  972 0016 13F4807F 		tst	r3, #256
-ARM GAS  /tmp/cc2YalpH.s 			page 45
+ARM GAS  /tmp/ccWTCuod.s 			page 45
 
 
  973 001a 29D1     		bne	.L75
@@ -2698,7 +2698,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  1012 0048 A36A     		ldr	r3, [r4, #40]
  1013 004a 23F00043 		bic	r3, r3, #-2147483648
  1014 004e 05F00042 		and	r2, r5, #-2147483648
-ARM GAS  /tmp/cc2YalpH.s 			page 46
+ARM GAS  /tmp/ccWTCuod.s 			page 46
 
 
  1015 0052 1343     		orrs	r3, r3, r2
@@ -2758,7 +2758,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
 1022:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****     }
  1057              		.loc 1 1022 18 discriminator 2 view .LVU354
  1058 0090 174A     		ldr	r2, .L84+16
-ARM GAS  /tmp/cc2YalpH.s 			page 47
+ARM GAS  /tmp/ccWTCuod.s 			page 47
 
 
 1021:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****       bank2_addr = FLASH_BASE + FLASH_BANK_SIZE;
@@ -2818,7 +2818,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  1100              	.LVL103:
 1077:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** 
  1101              		.loc 1 1077 9 is_stmt 1 view .LVU368
-ARM GAS  /tmp/cc2YalpH.s 			page 48
+ARM GAS  /tmp/ccWTCuod.s 			page 48
 
 
  1102 00c2 0A48     		ldr	r0, .L84+12
@@ -2878,7 +2878,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  299:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** 
  1152              		.loc 1 299 3 is_stmt 1 view .LVU375
  1153              	.LVL107:
-ARM GAS  /tmp/cc2YalpH.s 			page 49
+ARM GAS  /tmp/ccWTCuod.s 			page 49
 
 
  302:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** 
@@ -2938,7 +2938,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  1192 002a 2368     		ldr	r3, [r4]
  331:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   {
  1193              		.loc 1 331 5 view .LVU392
-ARM GAS  /tmp/cc2YalpH.s 			page 50
+ARM GAS  /tmp/ccWTCuod.s 			page 50
 
 
  1194 002c 13F0040F 		tst	r3, #4
@@ -2998,7 +2998,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  313:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****     {
  1234              		.loc 1 313 8 view .LVU407
  1235 0052 FFF7FEFF 		bl	FLASH_OB_WRPConfig
-ARM GAS  /tmp/cc2YalpH.s 			page 51
+ARM GAS  /tmp/ccWTCuod.s 			page 51
 
 
  1236              	.LVL115:
@@ -3058,7 +3058,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  1278              	.LVL122:
  1279              	.L102:
  346:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****       {
-ARM GAS  /tmp/cc2YalpH.s 			page 52
+ARM GAS  /tmp/ccWTCuod.s 			page 52
 
 
  1280              		.loc 1 346 7 is_stmt 1 view .LVU420
@@ -3118,7 +3118,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  1328              		.loc 1 370 3 is_stmt 1 view .LVU428
  370:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** 
  1329              		.loc 1 370 23 is_stmt 0 view .LVU429
-ARM GAS  /tmp/cc2YalpH.s 			page 53
+ARM GAS  /tmp/ccWTCuod.s 			page 53
 
 
  1330 0004 0623     		movs	r3, #6
@@ -3178,7 +3178,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  1368              		.loc 1 397 45 view .LVU445
  1369 0030 013B     		subs	r3, r3, #1
  397:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** #else
-ARM GAS  /tmp/cc2YalpH.s 			page 54
+ARM GAS  /tmp/ccWTCuod.s 			page 54
 
 
  1370              		.loc 1 397 5 view .LVU446
@@ -3238,7 +3238,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  1415 0004 16D0     		beq	.L112
  572:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****     }
  1416              		.loc 1 572 7 is_stmt 1 view .LVU458
-ARM GAS  /tmp/cc2YalpH.s 			page 55
+ARM GAS  /tmp/ccWTCuod.s 			page 55
 
 
  1417 0006 0E4A     		ldr	r2, .L114
@@ -3298,7 +3298,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  229:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   HAL_StatusTypeDef status = HAL_OK;
  1467              		.loc 1 229 1 view -0
  1468              		.cfi_startproc
-ARM GAS  /tmp/cc2YalpH.s 			page 56
+ARM GAS  /tmp/ccWTCuod.s 			page 56
 
 
  1469              		@ args = 0, pretend = 0, frame = 0
@@ -3358,7 +3358,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  1508 0026 1FD0     		beq	.L119
  246:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****       pFlash.CacheToReactivate = FLASH_CACHE_ICACHE_DCACHE_ENABLED;
  1509              		.loc 1 246 7 is_stmt 1 view .LVU481
-ARM GAS  /tmp/cc2YalpH.s 			page 57
+ARM GAS  /tmp/ccWTCuod.s 			page 57
 
 
  1510 0028 204A     		ldr	r2, .L126+4
@@ -3418,7 +3418,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  1547              		.loc 1 280 39 is_stmt 0 view .LVU498
  1548 0054 C268     		ldr	r2, [r0, #12]
  280:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****     pFlash.Page = pEraseInit->Page;
-ARM GAS  /tmp/cc2YalpH.s 			page 58
+ARM GAS  /tmp/ccWTCuod.s 			page 58
 
 
  1549              		.loc 1 280 27 view .LVU499
@@ -3478,7 +3478,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  1589              		.loc 1 258 5 view .LVU513
  258:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   }
  1590              		.loc 1 258 30 is_stmt 0 view .LVU514
-ARM GAS  /tmp/cc2YalpH.s 			page 59
+ARM GAS  /tmp/ccWTCuod.s 			page 59
 
 
  1591 0084 084B     		ldr	r3, .L126
@@ -3538,7 +3538,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  1637              		.thumb_func
  1639              	FLASH_FlushCaches:
  1640              	.LFB234:
-ARM GAS  /tmp/cc2YalpH.s 			page 60
+ARM GAS  /tmp/ccWTCuod.s 			page 60
 
 
  595:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   FLASH_CacheTypeDef cache = pFlash.CacheToReactivate;
@@ -3598,7 +3598,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  1681              		.loc 1 611 44 is_stmt 0 view .LVU537
  1682 0030 023B     		subs	r3, r3, #2
  1683              	.LVL146:
-ARM GAS  /tmp/cc2YalpH.s 			page 61
+ARM GAS  /tmp/ccWTCuod.s 			page 61
 
 
  611:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****      (cache == FLASH_CACHE_ICACHE_DCACHE_ENABLED))
@@ -3658,7 +3658,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  1730              	HAL_FLASHEx_Erase:
  1731              	.LVL148:
  1732              	.LFB228:
-ARM GAS  /tmp/cc2YalpH.s 			page 62
+ARM GAS  /tmp/ccWTCuod.s 			page 62
 
 
  126:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****   HAL_StatusTypeDef status;
@@ -3718,7 +3718,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  1773 001e 0028     		cmp	r0, #0
  1774 0020 5BD1     		bne	.L137
  141:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** 
-ARM GAS  /tmp/cc2YalpH.s 			page 63
+ARM GAS  /tmp/ccWTCuod.s 			page 63
 
 
  1775              		.loc 1 141 5 is_stmt 1 view .LVU562
@@ -3778,7 +3778,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  192:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****       {
  1814              		.loc 1 192 7 is_stmt 1 view .LVU578
  192:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****       {
-ARM GAS  /tmp/cc2YalpH.s 			page 64
+ARM GAS  /tmp/ccWTCuod.s 			page 64
 
 
  1815              		.loc 1 192 22 is_stmt 0 view .LVU579
@@ -3838,7 +3838,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  154:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****       }
  1856              		.loc 1 154 9 is_stmt 1 view .LVU593
  154:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c ****       }
-ARM GAS  /tmp/cc2YalpH.s 			page 65
+ARM GAS  /tmp/ccWTCuod.s 			page 65
 
 
  1857              		.loc 1 154 34 is_stmt 0 view .LVU594
@@ -3898,7 +3898,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  1899              	.LVL158:
  1900 00c2 0646     		mov	r6, r0
  1901              	.LVL159:
-ARM GAS  /tmp/cc2YalpH.s 			page 66
+ARM GAS  /tmp/ccWTCuod.s 			page 66
 
 
  181:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/Src/stm32l4xx_hal_flash_ex.c **** #else
@@ -3958,7 +3958,7 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  1945              	.LFE228:
  1947              		.text
  1948              	.Letext0:
-ARM GAS  /tmp/cc2YalpH.s 			page 67
+ARM GAS  /tmp/ccWTCuod.s 			page 67
 
 
  1949              		.file 2 "/usr/arm-none-eabi/include/machine/_default_types.h"
@@ -3967,55 +3967,55 @@ ARM GAS  /tmp/cc2YalpH.s 			page 1
  1952              		.file 5 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/I
  1953              		.file 6 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/I
  1954              		.file 7 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/I
-ARM GAS  /tmp/cc2YalpH.s 			page 68
+ARM GAS  /tmp/ccWTCuod.s 			page 68
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 stm32l4xx_hal_flash_ex.c
-     /tmp/cc2YalpH.s:21     .text.FLASH_MassErase:00000000 $t
-     /tmp/cc2YalpH.s:26     .text.FLASH_MassErase:00000000 FLASH_MassErase
-     /tmp/cc2YalpH.s:65     .text.FLASH_MassErase:0000002c $d
-     /tmp/cc2YalpH.s:70     .text.FLASH_OB_GetWRP:00000000 $t
-     /tmp/cc2YalpH.s:75     .text.FLASH_OB_GetWRP:00000000 FLASH_OB_GetWRP
-     /tmp/cc2YalpH.s:183    .text.FLASH_OB_GetWRP:00000058 $d
-     /tmp/cc2YalpH.s:188    .text.FLASH_OB_GetRDP:00000000 $t
-     /tmp/cc2YalpH.s:193    .text.FLASH_OB_GetRDP:00000000 FLASH_OB_GetRDP
-     /tmp/cc2YalpH.s:230    .text.FLASH_OB_GetRDP:0000001c $d
-     /tmp/cc2YalpH.s:235    .text.FLASH_OB_GetUser:00000000 $t
-     /tmp/cc2YalpH.s:240    .text.FLASH_OB_GetUser:00000000 FLASH_OB_GetUser
-     /tmp/cc2YalpH.s:262    .text.FLASH_OB_GetUser:0000000c $d
-     /tmp/cc2YalpH.s:267    .text.FLASH_OB_GetPCROP:00000000 $t
-     /tmp/cc2YalpH.s:272    .text.FLASH_OB_GetPCROP:00000000 FLASH_OB_GetPCROP
-     /tmp/cc2YalpH.s:442    .text.FLASH_OB_GetPCROP:000000c0 $d
-     /tmp/cc2YalpH.s:452    .text.FLASH_OB_WRPConfig:00000000 $t
-     /tmp/cc2YalpH.s:457    .text.FLASH_OB_WRPConfig:00000000 FLASH_OB_WRPConfig
-     /tmp/cc2YalpH.s:565    .text.FLASH_OB_WRPConfig:00000084 $d
-     /tmp/cc2YalpH.s:570    .text.FLASH_OB_RDPConfig:00000000 $t
-     /tmp/cc2YalpH.s:575    .text.FLASH_OB_RDPConfig:00000000 FLASH_OB_RDPConfig
-     /tmp/cc2YalpH.s:633    .text.FLASH_OB_RDPConfig:00000038 $d
-     /tmp/cc2YalpH.s:638    .text.FLASH_OB_UserConfig:00000000 $t
-     /tmp/cc2YalpH.s:643    .text.FLASH_OB_UserConfig:00000000 FLASH_OB_UserConfig
-     /tmp/cc2YalpH.s:921    .text.FLASH_OB_UserConfig:0000010c $d
-     /tmp/cc2YalpH.s:926    .text.FLASH_OB_PCROPConfig:00000000 $t
-     /tmp/cc2YalpH.s:931    .text.FLASH_OB_PCROPConfig:00000000 FLASH_OB_PCROPConfig
-     /tmp/cc2YalpH.s:1122   .text.FLASH_OB_PCROPConfig:000000e0 $d
-     /tmp/cc2YalpH.s:1131   .text.HAL_FLASHEx_OBProgram:00000000 $t
-     /tmp/cc2YalpH.s:1137   .text.HAL_FLASHEx_OBProgram:00000000 HAL_FLASHEx_OBProgram
-     /tmp/cc2YalpH.s:1303   .text.HAL_FLASHEx_OBProgram:0000009c $d
-     /tmp/cc2YalpH.s:1308   .text.HAL_FLASHEx_OBGetConfig:00000000 $t
-     /tmp/cc2YalpH.s:1314   .text.HAL_FLASHEx_OBGetConfig:00000000 HAL_FLASHEx_OBGetConfig
-     /tmp/cc2YalpH.s:1396   .text.FLASH_PageErase:00000000 $t
-     /tmp/cc2YalpH.s:1402   .text.FLASH_PageErase:00000000 FLASH_PageErase
-     /tmp/cc2YalpH.s:1453   .text.FLASH_PageErase:00000040 $d
-     /tmp/cc2YalpH.s:1458   .text.HAL_FLASHEx_Erase_IT:00000000 $t
-     /tmp/cc2YalpH.s:1464   .text.HAL_FLASHEx_Erase_IT:00000000 HAL_FLASHEx_Erase_IT
-     /tmp/cc2YalpH.s:1627   .text.HAL_FLASHEx_Erase_IT:000000a8 $d
-     /tmp/cc2YalpH.s:1633   .text.FLASH_FlushCaches:00000000 $t
-     /tmp/cc2YalpH.s:1639   .text.FLASH_FlushCaches:00000000 FLASH_FlushCaches
-     /tmp/cc2YalpH.s:1718   .text.FLASH_FlushCaches:0000005c $d
-     /tmp/cc2YalpH.s:1724   .text.HAL_FLASHEx_Erase:00000000 $t
-     /tmp/cc2YalpH.s:1730   .text.HAL_FLASHEx_Erase:00000000 HAL_FLASHEx_Erase
-     /tmp/cc2YalpH.s:1942   .text.HAL_FLASHEx_Erase:000000ec $d
+     /tmp/ccWTCuod.s:21     .text.FLASH_MassErase:00000000 $t
+     /tmp/ccWTCuod.s:26     .text.FLASH_MassErase:00000000 FLASH_MassErase
+     /tmp/ccWTCuod.s:65     .text.FLASH_MassErase:0000002c $d
+     /tmp/ccWTCuod.s:70     .text.FLASH_OB_GetWRP:00000000 $t
+     /tmp/ccWTCuod.s:75     .text.FLASH_OB_GetWRP:00000000 FLASH_OB_GetWRP
+     /tmp/ccWTCuod.s:183    .text.FLASH_OB_GetWRP:00000058 $d
+     /tmp/ccWTCuod.s:188    .text.FLASH_OB_GetRDP:00000000 $t
+     /tmp/ccWTCuod.s:193    .text.FLASH_OB_GetRDP:00000000 FLASH_OB_GetRDP
+     /tmp/ccWTCuod.s:230    .text.FLASH_OB_GetRDP:0000001c $d
+     /tmp/ccWTCuod.s:235    .text.FLASH_OB_GetUser:00000000 $t
+     /tmp/ccWTCuod.s:240    .text.FLASH_OB_GetUser:00000000 FLASH_OB_GetUser
+     /tmp/ccWTCuod.s:262    .text.FLASH_OB_GetUser:0000000c $d
+     /tmp/ccWTCuod.s:267    .text.FLASH_OB_GetPCROP:00000000 $t
+     /tmp/ccWTCuod.s:272    .text.FLASH_OB_GetPCROP:00000000 FLASH_OB_GetPCROP
+     /tmp/ccWTCuod.s:442    .text.FLASH_OB_GetPCROP:000000c0 $d
+     /tmp/ccWTCuod.s:452    .text.FLASH_OB_WRPConfig:00000000 $t
+     /tmp/ccWTCuod.s:457    .text.FLASH_OB_WRPConfig:00000000 FLASH_OB_WRPConfig
+     /tmp/ccWTCuod.s:565    .text.FLASH_OB_WRPConfig:00000084 $d
+     /tmp/ccWTCuod.s:570    .text.FLASH_OB_RDPConfig:00000000 $t
+     /tmp/ccWTCuod.s:575    .text.FLASH_OB_RDPConfig:00000000 FLASH_OB_RDPConfig
+     /tmp/ccWTCuod.s:633    .text.FLASH_OB_RDPConfig:00000038 $d
+     /tmp/ccWTCuod.s:638    .text.FLASH_OB_UserConfig:00000000 $t
+     /tmp/ccWTCuod.s:643    .text.FLASH_OB_UserConfig:00000000 FLASH_OB_UserConfig
+     /tmp/ccWTCuod.s:921    .text.FLASH_OB_UserConfig:0000010c $d
+     /tmp/ccWTCuod.s:926    .text.FLASH_OB_PCROPConfig:00000000 $t
+     /tmp/ccWTCuod.s:931    .text.FLASH_OB_PCROPConfig:00000000 FLASH_OB_PCROPConfig
+     /tmp/ccWTCuod.s:1122   .text.FLASH_OB_PCROPConfig:000000e0 $d
+     /tmp/ccWTCuod.s:1131   .text.HAL_FLASHEx_OBProgram:00000000 $t
+     /tmp/ccWTCuod.s:1137   .text.HAL_FLASHEx_OBProgram:00000000 HAL_FLASHEx_OBProgram
+     /tmp/ccWTCuod.s:1303   .text.HAL_FLASHEx_OBProgram:0000009c $d
+     /tmp/ccWTCuod.s:1308   .text.HAL_FLASHEx_OBGetConfig:00000000 $t
+     /tmp/ccWTCuod.s:1314   .text.HAL_FLASHEx_OBGetConfig:00000000 HAL_FLASHEx_OBGetConfig
+     /tmp/ccWTCuod.s:1396   .text.FLASH_PageErase:00000000 $t
+     /tmp/ccWTCuod.s:1402   .text.FLASH_PageErase:00000000 FLASH_PageErase
+     /tmp/ccWTCuod.s:1453   .text.FLASH_PageErase:00000040 $d
+     /tmp/ccWTCuod.s:1458   .text.HAL_FLASHEx_Erase_IT:00000000 $t
+     /tmp/ccWTCuod.s:1464   .text.HAL_FLASHEx_Erase_IT:00000000 HAL_FLASHEx_Erase_IT
+     /tmp/ccWTCuod.s:1627   .text.HAL_FLASHEx_Erase_IT:000000a8 $d
+     /tmp/ccWTCuod.s:1633   .text.FLASH_FlushCaches:00000000 $t
+     /tmp/ccWTCuod.s:1639   .text.FLASH_FlushCaches:00000000 FLASH_FlushCaches
+     /tmp/ccWTCuod.s:1718   .text.FLASH_FlushCaches:0000005c $d
+     /tmp/ccWTCuod.s:1724   .text.HAL_FLASHEx_Erase:00000000 $t
+     /tmp/ccWTCuod.s:1730   .text.HAL_FLASHEx_Erase:00000000 HAL_FLASHEx_Erase
+     /tmp/ccWTCuod.s:1942   .text.HAL_FLASHEx_Erase:000000ec $d
 
 UNDEFINED SYMBOLS
 FLASH_WaitForLastOperation

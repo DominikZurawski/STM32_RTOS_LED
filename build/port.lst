@@ -1,4 +1,4 @@
-ARM GAS  /tmp/cchXztHy.s 			page 1
+ARM GAS  /tmp/cclENUNb.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
   29:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c **** /*-----------------------------------------------------------
   30:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c **** * Implementation of functions defined in portable.h for the ARM CM4F port.
   31:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c **** *----------------------------------------------------------*/
-ARM GAS  /tmp/cchXztHy.s 			page 2
+ARM GAS  /tmp/cclENUNb.s 			page 2
 
 
   32:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c **** 
@@ -118,7 +118,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
   86:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c **** 
   87:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c **** /* Constants required to manipulate the VFP. */
   88:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c **** #define portFPCCR                             ( ( volatile uint32_t * ) 0xe000ef34 ) /* Floating po
-ARM GAS  /tmp/cchXztHy.s 			page 3
+ARM GAS  /tmp/cclENUNb.s 			page 3
 
 
   89:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c **** #define portASPEN_AND_LSPEN_BITS              ( 0x3UL << 30UL )
@@ -178,7 +178,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  143:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****  * Start first task is a separate function so it can be tested in isolation.
  144:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****  */
  145:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c **** static void prvPortStartFirstTask( void ) __attribute__( ( naked ) );
-ARM GAS  /tmp/cchXztHy.s 			page 4
+ARM GAS  /tmp/cclENUNb.s 			page 4
 
 
  146:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c **** 
@@ -238,7 +238,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  200:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****  * See header file for description.
  201:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****  */
  202:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c **** StackType_t * pxPortInitialiseStack( StackType_t * pxTopOfStack,
-ARM GAS  /tmp/cchXztHy.s 			page 5
+ARM GAS  /tmp/cclENUNb.s 			page 5
 
 
  203:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****                                      TaskFunction_t pxCode,
@@ -298,7 +298,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
   40              		.loc 1 244 5 is_stmt 1 view .LVU3
   41 0006 0D4B     		ldr	r3, .L6
   42 0008 1B68     		ldr	r3, [r3]
-ARM GAS  /tmp/cchXztHy.s 			page 6
+ARM GAS  /tmp/cclENUNb.s 			page 6
 
 
   43 000a B3F1FF3F 		cmp	r3, #-1
@@ -358,7 +358,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
   49:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** /* Type definitions. */
   50:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** #define portCHAR          char
   51:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** #define portFLOAT         float
-ARM GAS  /tmp/cchXztHy.s 			page 7
+ARM GAS  /tmp/cclENUNb.s 			page 7
 
 
   52:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** #define portDOUBLE        double
@@ -418,7 +418,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  106:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****             traceISR_EXIT_TO_SCHEDULER();        \
  107:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****             portYIELD();                         \
  108:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****         }                                        \
-ARM GAS  /tmp/cchXztHy.s 			page 8
+ARM GAS  /tmp/cclENUNb.s 			page 8
 
 
  109:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****         else                                     \
@@ -478,7 +478,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  163:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****     #endif
  164:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** 
  165:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** /* Store/clear the ready priorities in a bit map. */
-ARM GAS  /tmp/cchXztHy.s 			page 9
+ARM GAS  /tmp/cclENUNb.s 			page 9
 
 
  166:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****     #define portRECORD_READY_PRIORITY( uxPriority, uxReadyPriorities )    ( uxReadyPriorities ) |= 
@@ -538,7 +538,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  217:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****     __asm volatile
   52              		.loc 2 217 5 view .LVU7
   53              		.syntax unified
-ARM GAS  /tmp/cchXztHy.s 			page 10
+ARM GAS  /tmp/cclENUNb.s 			page 10
 
 
   54              	@ 217 "common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h" 1
@@ -598,7 +598,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
   93 0032 019B     		ldr	r3, [sp, #4]
   94 0034 002B     		cmp	r3, #0
   95 0036 FCD0     		beq	.L4
-ARM GAS  /tmp/cchXztHy.s 			page 11
+ARM GAS  /tmp/cclENUNb.s 			page 11
 
 
  257:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c **** }
@@ -658,7 +658,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  269:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****         "   mov r0, #0                      \n"
  270:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****         "   msr basepri, r0                 \n"
  271:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****         "   bx r14                          \n"
-ARM GAS  /tmp/cchXztHy.s 			page 12
+ARM GAS  /tmp/cclENUNb.s 			page 12
 
 
  272:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****         "                                   \n"
@@ -718,7 +718,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  290:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****         " mov r0, #0            \n" /* Clear the bit that indicates the FPU is in use, see comment 
  291:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****         " msr control, r0       \n"
  292:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****         " cpsie i               \n" /* Globally enable interrupts. */
-ARM GAS  /tmp/cchXztHy.s 			page 13
+ARM GAS  /tmp/cclENUNb.s 			page 13
 
 
  293:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****         " cpsie f               \n"
@@ -778,7 +778,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  334:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****          * timer by overriding the weak function vPortSetupTimerInterrupt().
  335:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****          *
  336:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****          * Assertion failures here indicate incorrect installation of the
-ARM GAS  /tmp/cchXztHy.s 			page 14
+ARM GAS  /tmp/cclENUNb.s 			page 14
 
 
  337:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****          * FreeRTOS handlers. For help installing the FreeRTOS handlers, see
@@ -838,7 +838,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  391:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****             ucMaxPriorityValue <<= ( uint8_t ) 0x01;
  392:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****         }
  393:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c **** 
-ARM GAS  /tmp/cchXztHy.s 			page 15
+ARM GAS  /tmp/cclENUNb.s 			page 15
 
 
  394:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****         if( ulImplementedPrioBits == 8 )
@@ -898,7 +898,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  448:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****     /* Lazy save always. */
  449:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****     *( portFPCCR ) |= portASPEN_AND_LSPEN_BITS;
  450:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c **** 
-ARM GAS  /tmp/cchXztHy.s 			page 16
+ARM GAS  /tmp/cclENUNb.s 			page 16
 
 
  451:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****     /* Start the first task. */
@@ -958,7 +958,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  505:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****              * of bits read back. */
  506:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****             ulMaxPRIGROUPValue = portMAX_PRIGROUP_BITS;
  507:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c **** 
-ARM GAS  /tmp/cchXztHy.s 			page 17
+ARM GAS  /tmp/cclENUNb.s 			page 17
 
 
  508:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****             while( ( ucMaxPriorityValue & portTOP_BIT_OF_BYTE ) == portTOP_BIT_OF_BYTE )
@@ -1018,7 +1018,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  562:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****     if( uxCriticalNesting == 1 )
  563:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****     {
  564:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****         configASSERT( ( portNVIC_INT_CTRL_REG & portVECTACTIVE_MASK ) == 0 );
-ARM GAS  /tmp/cchXztHy.s 			page 18
+ARM GAS  /tmp/cclENUNb.s 			page 18
 
 
  565:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****     }
@@ -1078,7 +1078,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  225              	                                       
  226 0040 B0E8F04F 	   ldmia r0!, {r4-r11, r14}            
  227              	                                       
-ARM GAS  /tmp/cchXztHy.s 			page 19
+ARM GAS  /tmp/cclENUNb.s 			page 19
 
 
  228 0044 1EF0100F 	   tst r14, #0x10                      
@@ -1138,7 +1138,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  625:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****                 "           pop { pc }                  \n"
  626:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****             #endif
  627:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****         #endif
-ARM GAS  /tmp/cchXztHy.s 			page 20
+ARM GAS  /tmp/cclENUNb.s 			page 20
 
 
  628:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****         "                                       \n"
@@ -1198,7 +1198,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  670:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****         TickType_t xModifiableIdleTime;
  671:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c **** 
  672:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****         /* Make sure the SysTick reload value does not overflow the counter. */
-ARM GAS  /tmp/cchXztHy.s 			page 21
+ARM GAS  /tmp/cclENUNb.s 			page 21
 
 
  673:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****         if( xExpectedIdleTime > xMaximumPossibleSuppressedTicks )
@@ -1258,7 +1258,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  727:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****             {
  728:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****                 ulReloadValue -= ulStoppedTimerCompensation;
  729:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****             }
-ARM GAS  /tmp/cchXztHy.s 			page 22
+ARM GAS  /tmp/cclENUNb.s 			page 22
 
 
  730:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c **** 
@@ -1318,7 +1318,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  784:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****             {
  785:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****                 uint32_t ulCalculatedLoadValue;
  786:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c **** 
-ARM GAS  /tmp/cchXztHy.s 			page 23
+ARM GAS  /tmp/cclENUNb.s 			page 23
 
 
  787:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****                 /* The tick interrupt ended the sleep (or is now pending), and
@@ -1378,7 +1378,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  841:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****                 portNVIC_SYSTICK_LOAD_REG = ( ( ulCompleteTickPeriods + 1UL ) * ulTimerCountsForOne
  842:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****             }
  843:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c **** 
-ARM GAS  /tmp/cchXztHy.s 			page 24
+ARM GAS  /tmp/cclENUNb.s 			page 24
 
 
  844:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****             /* Restart SysTick so it runs from portNVIC_SYSTICK_LOAD_REG again,
@@ -1438,7 +1438,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  898:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****     }
  899:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****     #endif /* configUSE_TICKLESS_IDLE */
  900:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c **** 
-ARM GAS  /tmp/cchXztHy.s 			page 25
+ARM GAS  /tmp/cclENUNb.s 			page 25
 
 
  901:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****     /* Stop and clear the SysTick. */
@@ -1498,7 +1498,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  287              	.LVL0:
  288              	.LFB5:
  205:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****     /* Simulate the stack frame as it would be created by a context switch
-ARM GAS  /tmp/cchXztHy.s 			page 26
+ARM GAS  /tmp/cclENUNb.s 			page 26
 
 
  289              		.loc 1 205 1 is_stmt 1 view -0
@@ -1558,7 +1558,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  325              		.loc 1 228 5 is_stmt 1 view .LVU48
  326              	.LVL6:
  230:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c **** }
-ARM GAS  /tmp/cchXztHy.s 			page 27
+ARM GAS  /tmp/cclENUNb.s 			page 27
 
 
  327              		.loc 1 230 5 view .LVU49
@@ -1618,7 +1618,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  373              		.loc 1 478 55 is_stmt 1 view .LVU59
  374              	.LBB49:
  482:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****             volatile uint8_t * const pucFirstUserPriorityRegister = ( volatile uint8_t * const ) ( 
-ARM GAS  /tmp/cchXztHy.s 			page 28
+ARM GAS  /tmp/cclENUNb.s 			page 28
 
 
  375              		.loc 1 482 13 view .LVU60
@@ -1678,7 +1678,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  412              	.L26:
  413              	.LCFI3:
  414              		.cfi_def_cfa_offset 0
-ARM GAS  /tmp/cchXztHy.s 			page 29
+ARM GAS  /tmp/cclENUNb.s 			page 29
 
 
  508:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****             {
@@ -1738,7 +1738,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  460              		.loc 1 478 5 view .LVU88
  461 0068 FEE7     		b	.L19
  462              	.LVL10:
-ARM GAS  /tmp/cchXztHy.s 			page 30
+ARM GAS  /tmp/cclENUNb.s 			page 30
 
 
  463              	.L21:
@@ -1798,7 +1798,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  506              		.thumb
  507              		.syntax unified
  508              	.L23:
-ARM GAS  /tmp/cchXztHy.s 			page 31
+ARM GAS  /tmp/cclENUNb.s 			page 31
 
 
  509              	.LBE51:
@@ -1858,7 +1858,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  556              	.LFB11:
  545:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****     /* Not implemented in ports where there is nothing to return to.
  557              		.loc 1 545 1 is_stmt 1 view -0
-ARM GAS  /tmp/cchXztHy.s 			page 32
+ARM GAS  /tmp/cclENUNb.s 			page 32
 
 
  558              		.cfi_startproc
@@ -1918,7 +1918,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  553:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****     portDISABLE_INTERRUPTS();
  608              		.loc 1 553 1 is_stmt 1 view -0
  609              		.cfi_startproc
-ARM GAS  /tmp/cchXztHy.s 			page 33
+ARM GAS  /tmp/cclENUNb.s 			page 33
 
 
  610              		@ args = 0, pretend = 0, frame = 0
@@ -1978,7 +1978,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  213:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** {
  654              		.loc 2 213 30 view .LVU130
  655              	.LBB62:
-ARM GAS  /tmp/cchXztHy.s 			page 34
+ARM GAS  /tmp/cclENUNb.s 			page 34
 
 
  215:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** 
@@ -2038,7 +2038,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  705              		.syntax unified
  706              	@ 217 "common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h" 1
  707 0006 4FF05003 		   mov r3, #80                                              
-ARM GAS  /tmp/cchXztHy.s 			page 35
+ARM GAS  /tmp/cclENUNb.s 			page 35
 
 
  708 000a 83F31188 	   msr basepri, r3                                         
@@ -2098,7 +2098,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  239:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****         "   dsb                                                     \n" \
  240:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****         : "=r" ( ulOriginalBASEPRI ), "=r" ( ulNewBASEPRI ) : "i" ( configMAX_SYSCALL_INTERRUPT_PRI
  241:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****     );
-ARM GAS  /tmp/cchXztHy.s 			page 36
+ARM GAS  /tmp/cclENUNb.s 			page 36
 
 
  242:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** 
@@ -2158,7 +2158,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  777              	.LBI67:
  213:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** {
  778              		.loc 2 213 30 view .LVU153
-ARM GAS  /tmp/cchXztHy.s 			page 37
+ARM GAS  /tmp/cclENUNb.s 			page 37
 
 
  779              	.LBB68:
@@ -2218,7 +2218,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  822 002e 83F31188 		   msr basepri, r3 
  823              	@ 0 "" 2
  824              	.LVL17:
-ARM GAS  /tmp/cchXztHy.s 			page 38
+ARM GAS  /tmp/cclENUNb.s 			page 38
 
 
  825              		.loc 2 251 5 is_stmt 0 view .LVU166
@@ -2278,7 +2278,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  906:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****     portNVIC_SYSTICK_CTRL_REG = ( portNVIC_SYSTICK_CLK_BIT_CONFIG | portNVIC_SYSTICK_INT_BIT | port
  871              		.loc 1 906 31 view .LVU177
  872 0018 5361     		str	r3, [r2, #20]
-ARM GAS  /tmp/cchXztHy.s 			page 39
+ARM GAS  /tmp/cclENUNb.s 			page 39
 
 
  907:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c **** }
@@ -2338,7 +2338,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  919              	.LVL19:
  343:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****         configASSERT( pxVectorTable[ portVECTOR_INDEX_PENDSV ] == xPortPendSVHandler );
  920              		.loc 1 343 9 is_stmt 1 view .LVU188
-ARM GAS  /tmp/cchXztHy.s 			page 40
+ARM GAS  /tmp/cclENUNb.s 			page 40
 
 
  921 0024 D96A     		ldr	r1, [r3, #44]
@@ -2398,7 +2398,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  964 0046 BFF36F8F 	   isb                                                     
  965 004a BFF34F8F 	   dsb                                                     
  966              	
-ARM GAS  /tmp/cchXztHy.s 			page 41
+ARM GAS  /tmp/cclENUNb.s 			page 41
 
 
  967              	@ 0 "" 2
@@ -2458,7 +2458,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  1011              	.LBI74:
  213:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** {
  1012              		.loc 2 213 30 view .LVU210
-ARM GAS  /tmp/cchXztHy.s 			page 42
+ARM GAS  /tmp/cclENUNb.s 			page 42
 
 
  1013              	.LBB75:
@@ -2518,7 +2518,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  361:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c **** 
  1056              		.loc 1 361 30 is_stmt 0 view .LVU222
  1057 0084 3F4B     		ldr	r3, .L76+16
-ARM GAS  /tmp/cchXztHy.s 			page 43
+ARM GAS  /tmp/cclENUNb.s 			page 43
 
 
  1058 0086 1A78     		ldrb	r2, [r3]	@ zero_extendqisi2
@@ -2578,7 +2578,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  1098              	.L64:
  1099              	.LBE84:
  1100              	.LBE83:
-ARM GAS  /tmp/cchXztHy.s 			page 44
+ARM GAS  /tmp/cclENUNb.s 			page 44
 
 
  379:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c **** 
@@ -2638,7 +2638,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  1142 00e4 0133     		adds	r3, r3, #1
  1143 00e6 0193     		str	r3, [sp, #4]
  391:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****         }
-ARM GAS  /tmp/cchXztHy.s 			page 45
+ARM GAS  /tmp/cclENUNb.s 			page 45
 
 
  1144              		.loc 1 391 13 is_stmt 1 view .LVU250
@@ -2698,7 +2698,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  1184 011e 4FF0E022 		mov	r2, #-536813568
  1185 0122 D2F8203D 		ldr	r3, [r2, #3360]
  434:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****     portNVIC_SHPR3_REG |= portNVIC_SYSTICK_PRI;
-ARM GAS  /tmp/cchXztHy.s 			page 46
+ARM GAS  /tmp/cclENUNb.s 			page 46
 
 
  1186              		.loc 1 434 24 is_stmt 0 view .LVU265
@@ -2758,7 +2758,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  1225 0166 2046     		mov	r0, r4
  1226 0168 03B0     		add	sp, sp, #12
  1227              	.LCFI9:
-ARM GAS  /tmp/cchXztHy.s 			page 47
+ARM GAS  /tmp/cclENUNb.s 			page 47
 
 
  1228              		.cfi_remember_state
@@ -2818,7 +2818,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  1273              		.loc 1 931 9 view .LVU286
  932:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c ****         uint8_t ucCurrentPriority;
  1274              		.loc 1 932 9 view .LVU287
-ARM GAS  /tmp/cchXztHy.s 			page 48
+ARM GAS  /tmp/cclENUNb.s 			page 48
 
 
  933:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/port.c **** 
@@ -2878,7 +2878,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  1295              	.LVL32:
  1296              		.loc 1 966 13 is_stmt 0 view .LVU295
  1297 000e 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
-ARM GAS  /tmp/cchXztHy.s 			page 49
+ARM GAS  /tmp/cclENUNb.s 			page 49
 
 
  1298 0010 9A42     		cmp	r2, r3
@@ -2938,7 +2938,7 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  1333              		.loc 1 982 9 discriminator 1 view .LVU303
  1334              	.LBB90:
  1335              	.LBI90:
-ARM GAS  /tmp/cchXztHy.s 			page 50
+ARM GAS  /tmp/cclENUNb.s 			page 50
 
 
  213:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** {
@@ -2994,67 +2994,67 @@ ARM GAS  /tmp/cchXztHy.s 			page 1
  1389              		.file 6 "common/ThirdParty/Segger/SEGGER/SEGGER_SYSVIEW.h"
  1390              		.file 7 "common/ThirdParty/FreeRTOS/include/task.h"
  1391              		.file 8 "common/ThirdParty/FreeRTOS/include/FreeRTOSConfig.h"
-ARM GAS  /tmp/cchXztHy.s 			page 51
+ARM GAS  /tmp/cclENUNb.s 			page 51
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 port.c
-     /tmp/cchXztHy.s:21     .text.prvTaskExitError:00000000 $t
-     /tmp/cchXztHy.s:26     .text.prvTaskExitError:00000000 prvTaskExitError
-     /tmp/cchXztHy.s:105    .text.prvTaskExitError:0000003c $d
-     /tmp/cchXztHy.s:1382   .data.uxCriticalNesting:00000000 uxCriticalNesting
-     /tmp/cchXztHy.s:110    .text.SVC_Handler:00000000 $t
-     /tmp/cchXztHy.s:116    .text.SVC_Handler:00000000 SVC_Handler
-     /tmp/cchXztHy.s:137    .text.SVC_Handler:00000020 pxCurrentTCBConst2
-     /tmp/cchXztHy.s:137    .text.SVC_Handler:00000020 $d
-     /tmp/cchXztHy.s:147    .text.prvPortStartFirstTask:00000000 $t
-     /tmp/cchXztHy.s:152    .text.prvPortStartFirstTask:00000000 prvPortStartFirstTask
-     /tmp/cchXztHy.s:174    .text.prvPortStartFirstTask:00000022 $d
-     /tmp/cchXztHy.s:174    .text.prvPortStartFirstTask:00000024 $d
-     /tmp/cchXztHy.s:184    .text.PendSV_Handler:00000000 $t
-     /tmp/cchXztHy.s:190    .text.PendSV_Handler:00000000 PendSV_Handler
-     /tmp/cchXztHy.s:239    .text.PendSV_Handler:00000060 pxCurrentTCBConst
-     /tmp/cchXztHy.s:239    .text.PendSV_Handler:00000060 $d
-     /tmp/cchXztHy.s:249    .text.vPortEnableVFP:00000000 $t
-     /tmp/cchXztHy.s:254    .text.vPortEnableVFP:00000000 vPortEnableVFP
-     /tmp/cchXztHy.s:270    .text.vPortEnableVFP:0000000e $d
-     /tmp/cchXztHy.s:270    .text.vPortEnableVFP:00000010 $d
-     /tmp/cchXztHy.s:280    .text.pxPortInitialiseStack:00000000 $t
-     /tmp/cchXztHy.s:286    .text.pxPortInitialiseStack:00000000 pxPortInitialiseStack
-     /tmp/cchXztHy.s:336    .text.pxPortInitialiseStack:00000028 $d
-     /tmp/cchXztHy.s:341    .text.vInitPrioGroupValue:00000000 $t
-     /tmp/cchXztHy.s:347    .text.vInitPrioGroupValue:00000000 vInitPrioGroupValue
-     /tmp/cchXztHy.s:540    .text.vInitPrioGroupValue:000000bc $d
-     /tmp/cchXztHy.s:1376   .bss.ucMaxSysCallPriority:00000000 ucMaxSysCallPriority
-     /tmp/cchXztHy.s:1371   .bss.ulMaxPRIGROUPValue:00000000 ulMaxPRIGROUPValue
-     /tmp/cchXztHy.s:549    .text.vPortEndScheduler:00000000 $t
-     /tmp/cchXztHy.s:555    .text.vPortEndScheduler:00000000 vPortEndScheduler
-     /tmp/cchXztHy.s:595    .text.vPortEndScheduler:00000020 $d
-     /tmp/cchXztHy.s:600    .text.vPortEnterCritical:00000000 $t
-     /tmp/cchXztHy.s:606    .text.vPortEnterCritical:00000000 vPortEnterCritical
-     /tmp/cchXztHy.s:676    .text.vPortEnterCritical:00000040 $d
-     /tmp/cchXztHy.s:681    .text.vPortExitCritical:00000000 $t
-     /tmp/cchXztHy.s:687    .text.vPortExitCritical:00000000 vPortExitCritical
-     /tmp/cchXztHy.s:753    .text.vPortExitCritical:00000028 $d
-     /tmp/cchXztHy.s:758    .text.SysTick_Handler:00000000 $t
-     /tmp/cchXztHy.s:764    .text.SysTick_Handler:00000000 SysTick_Handler
-     /tmp/cchXztHy.s:841    .text.vPortSetupTimerInterrupt:00000000 $t
-     /tmp/cchXztHy.s:847    .text.vPortSetupTimerInterrupt:00000000 vPortSetupTimerInterrupt
-     /tmp/cchXztHy.s:882    .text.vPortSetupTimerInterrupt:00000020 $d
-     /tmp/cchXztHy.s:888    .text.xPortStartScheduler:00000000 $t
-     /tmp/cchXztHy.s:894    .text.xPortStartScheduler:00000000 xPortStartScheduler
-     /tmp/cchXztHy.s:1247   .text.xPortStartScheduler:00000174 $d
-     /tmp/cchXztHy.s:1260   .text.vPortValidateInterruptPriority:00000000 $t
-     /tmp/cchXztHy.s:1266   .text.vPortValidateInterruptPriority:00000000 vPortValidateInterruptPriority
-     /tmp/cchXztHy.s:1361   .text.vPortValidateInterruptPriority:00000050 $d
-     /tmp/cchXztHy.s:1368   .bss.ulMaxPRIGROUPValue:00000000 $d
-     /tmp/cchXztHy.s:1377   .bss.ucMaxSysCallPriority:00000000 $d
-     /tmp/cchXztHy.s:1379   .data.uxCriticalNesting:00000000 $d
+     /tmp/cclENUNb.s:21     .text.prvTaskExitError:00000000 $t
+     /tmp/cclENUNb.s:26     .text.prvTaskExitError:00000000 prvTaskExitError
+     /tmp/cclENUNb.s:105    .text.prvTaskExitError:0000003c $d
+     /tmp/cclENUNb.s:1382   .data.uxCriticalNesting:00000000 uxCriticalNesting
+     /tmp/cclENUNb.s:110    .text.SVC_Handler:00000000 $t
+     /tmp/cclENUNb.s:116    .text.SVC_Handler:00000000 SVC_Handler
+     /tmp/cclENUNb.s:137    .text.SVC_Handler:00000020 pxCurrentTCBConst2
+     /tmp/cclENUNb.s:137    .text.SVC_Handler:00000020 $d
+     /tmp/cclENUNb.s:147    .text.prvPortStartFirstTask:00000000 $t
+     /tmp/cclENUNb.s:152    .text.prvPortStartFirstTask:00000000 prvPortStartFirstTask
+     /tmp/cclENUNb.s:174    .text.prvPortStartFirstTask:00000022 $d
+     /tmp/cclENUNb.s:174    .text.prvPortStartFirstTask:00000024 $d
+     /tmp/cclENUNb.s:184    .text.PendSV_Handler:00000000 $t
+     /tmp/cclENUNb.s:190    .text.PendSV_Handler:00000000 PendSV_Handler
+     /tmp/cclENUNb.s:239    .text.PendSV_Handler:00000060 pxCurrentTCBConst
+     /tmp/cclENUNb.s:239    .text.PendSV_Handler:00000060 $d
+     /tmp/cclENUNb.s:249    .text.vPortEnableVFP:00000000 $t
+     /tmp/cclENUNb.s:254    .text.vPortEnableVFP:00000000 vPortEnableVFP
+     /tmp/cclENUNb.s:270    .text.vPortEnableVFP:0000000e $d
+     /tmp/cclENUNb.s:270    .text.vPortEnableVFP:00000010 $d
+     /tmp/cclENUNb.s:280    .text.pxPortInitialiseStack:00000000 $t
+     /tmp/cclENUNb.s:286    .text.pxPortInitialiseStack:00000000 pxPortInitialiseStack
+     /tmp/cclENUNb.s:336    .text.pxPortInitialiseStack:00000028 $d
+     /tmp/cclENUNb.s:341    .text.vInitPrioGroupValue:00000000 $t
+     /tmp/cclENUNb.s:347    .text.vInitPrioGroupValue:00000000 vInitPrioGroupValue
+     /tmp/cclENUNb.s:540    .text.vInitPrioGroupValue:000000bc $d
+     /tmp/cclENUNb.s:1376   .bss.ucMaxSysCallPriority:00000000 ucMaxSysCallPriority
+     /tmp/cclENUNb.s:1371   .bss.ulMaxPRIGROUPValue:00000000 ulMaxPRIGROUPValue
+     /tmp/cclENUNb.s:549    .text.vPortEndScheduler:00000000 $t
+     /tmp/cclENUNb.s:555    .text.vPortEndScheduler:00000000 vPortEndScheduler
+     /tmp/cclENUNb.s:595    .text.vPortEndScheduler:00000020 $d
+     /tmp/cclENUNb.s:600    .text.vPortEnterCritical:00000000 $t
+     /tmp/cclENUNb.s:606    .text.vPortEnterCritical:00000000 vPortEnterCritical
+     /tmp/cclENUNb.s:676    .text.vPortEnterCritical:00000040 $d
+     /tmp/cclENUNb.s:681    .text.vPortExitCritical:00000000 $t
+     /tmp/cclENUNb.s:687    .text.vPortExitCritical:00000000 vPortExitCritical
+     /tmp/cclENUNb.s:753    .text.vPortExitCritical:00000028 $d
+     /tmp/cclENUNb.s:758    .text.SysTick_Handler:00000000 $t
+     /tmp/cclENUNb.s:764    .text.SysTick_Handler:00000000 SysTick_Handler
+     /tmp/cclENUNb.s:841    .text.vPortSetupTimerInterrupt:00000000 $t
+     /tmp/cclENUNb.s:847    .text.vPortSetupTimerInterrupt:00000000 vPortSetupTimerInterrupt
+     /tmp/cclENUNb.s:882    .text.vPortSetupTimerInterrupt:00000020 $d
+     /tmp/cclENUNb.s:888    .text.xPortStartScheduler:00000000 $t
+     /tmp/cclENUNb.s:894    .text.xPortStartScheduler:00000000 xPortStartScheduler
+     /tmp/cclENUNb.s:1247   .text.xPortStartScheduler:00000174 $d
+     /tmp/cclENUNb.s:1260   .text.vPortValidateInterruptPriority:00000000 $t
+     /tmp/cclENUNb.s:1266   .text.vPortValidateInterruptPriority:00000000 vPortValidateInterruptPriority
+     /tmp/cclENUNb.s:1361   .text.vPortValidateInterruptPriority:00000050 $d
+     /tmp/cclENUNb.s:1368   .bss.ulMaxPRIGROUPValue:00000000 $d
+     /tmp/cclENUNb.s:1377   .bss.ucMaxSysCallPriority:00000000 $d
+     /tmp/cclENUNb.s:1379   .data.uxCriticalNesting:00000000 $d
 
 UNDEFINED SYMBOLS
 pxCurrentTCB
 vTaskSwitchContext
-ARM GAS  /tmp/cchXztHy.s 			page 52
+ARM GAS  /tmp/cclENUNb.s 			page 52
 
 
 SEGGER_SYSVIEW_RecordEnterISR

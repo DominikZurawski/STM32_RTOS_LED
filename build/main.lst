@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccCVDiEs.s 			page 1
+ARM GAS  /tmp/cc4Hqu6O.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccCVDiEs.s 			page 1
   21:Core/Src/main.c **** #include "usart.h"
   22:Core/Src/main.c **** #include "gpio.h"
   23:Core/Src/main.c **** 
-ARM GAS  /tmp/ccCVDiEs.s 			page 2
+ARM GAS  /tmp/cc4Hqu6O.s 			page 2
 
 
   24:Core/Src/main.c **** /* Private includes ----------------------------------------------------------*/
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccCVDiEs.s 			page 1
   78:Core/Src/main.c ****   TaskHandle_t task2_handle;
   79:Core/Src/main.c ****   TaskHandle_t task3_handle;
   80:Core/Src/main.c ****   BaseType_t status;
-ARM GAS  /tmp/ccCVDiEs.s 			page 3
+ARM GAS  /tmp/cc4Hqu6O.s 			page 3
 
 
   81:Core/Src/main.c ****   /* USER CODE END 1 */
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccCVDiEs.s 			page 1
  135:Core/Src/main.c **** 
  136:Core/Src/main.c **** /**
  137:Core/Src/main.c ****   * @brief System Clock Configuration
-ARM GAS  /tmp/ccCVDiEs.s 			page 4
+ARM GAS  /tmp/cc4Hqu6O.s 			page 4
 
 
  138:Core/Src/main.c ****   * @retval None
@@ -238,7 +238,7 @@ ARM GAS  /tmp/ccCVDiEs.s 			page 1
  192:Core/Src/main.c **** }
  193:Core/Src/main.c **** 
  194:Core/Src/main.c **** static void led_green_handler(void* parameters)
-ARM GAS  /tmp/ccCVDiEs.s 			page 5
+ARM GAS  /tmp/cc4Hqu6O.s 			page 5
 
 
  195:Core/Src/main.c **** {
@@ -298,7 +298,7 @@ ARM GAS  /tmp/ccCVDiEs.s 			page 1
   69              		.section	.rodata.led_red_handler.str1.4,"aMS",%progbits,1
   70              		.align	2
   71              	.LC1:
-ARM GAS  /tmp/ccCVDiEs.s 			page 6
+ARM GAS  /tmp/cc4Hqu6O.s 			page 6
 
 
   72 0000 546F6767 		.ascii	"Toggling red LED\000"
@@ -346,7 +346,7 @@ ARM GAS  /tmp/ccCVDiEs.s 			page 1
  102 000c 4FF09040 		mov	r0, #1207959552
  103 0010 FFF7FEFF 		bl	HAL_GPIO_TogglePin
  104              	.LVL8:
- 221:Core/Src/main.c ****     vTaskDelay(pdMS_TO_TICKS(400)); 
+ 221:Core/Src/main.c ****     vTaskDelay(pdMS_TO_TICKS(400)); // To jest blokujące zadanie
  105              		.loc 1 221 5 discriminator 2 view .LVU12
  106 0014 4FF4C870 		mov	r0, #400
  107 0018 FFF7FEFF 		bl	vTaskDelay
@@ -358,7 +358,7 @@ ARM GAS  /tmp/ccCVDiEs.s 			page 1
  112 001e 00BF     		.align	2
  113              	.L9:
  114 0020 00000000 		.word	.LC1
-ARM GAS  /tmp/ccCVDiEs.s 			page 7
+ARM GAS  /tmp/cc4Hqu6O.s 			page 7
 
 
  115              		.cfi_endproc
@@ -418,7 +418,7 @@ ARM GAS  /tmp/ccCVDiEs.s 			page 1
  160              	.L15:
  161 001e 00BF     		.align	2
  162              	.L14:
-ARM GAS  /tmp/ccCVDiEs.s 			page 8
+ARM GAS  /tmp/cc4Hqu6O.s 			page 8
 
 
  163 0020 00000000 		.word	.LC2
@@ -478,7 +478,7 @@ ARM GAS  /tmp/ccCVDiEs.s 			page 1
   31:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/cmsis_gcc.h **** #pragma GCC diagnostic ignored "-Wconversion"
   32:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/cmsis_gcc.h **** #pragma GCC diagnostic ignored "-Wunused-parameter"
   33:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/cmsis_gcc.h **** 
-ARM GAS  /tmp/ccCVDiEs.s 			page 9
+ARM GAS  /tmp/cc4Hqu6O.s 			page 9
 
 
   34:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/cmsis_gcc.h **** /* Fallback for __has_builtin */
@@ -538,7 +538,7 @@ ARM GAS  /tmp/ccCVDiEs.s 			page 1
   88:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wpacked"
   89:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wattributes"
   90:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/cmsis_gcc.h ****   __PACKED_STRUCT T_UINT16_READ { uint16_t v; };
-ARM GAS  /tmp/ccCVDiEs.s 			page 10
+ARM GAS  /tmp/cc4Hqu6O.s 			page 10
 
 
   91:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic pop
@@ -598,7 +598,7 @@ ARM GAS  /tmp/ccCVDiEs.s 			page 1
  145:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/cmsis_gcc.h ****   
  146:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/cmsis_gcc.h ****   extern const __copy_table_t __copy_table_start__;
  147:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/cmsis_gcc.h ****   extern const __copy_table_t __copy_table_end__;
-ARM GAS  /tmp/ccCVDiEs.s 			page 11
+ARM GAS  /tmp/cc4Hqu6O.s 			page 11
 
 
  148:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/cmsis_gcc.h ****   extern const __zero_table_t __zero_table_start__;
@@ -658,7 +658,7 @@ ARM GAS  /tmp/ccCVDiEs.s 			page 1
  202:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  203:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Disable IRQ Interrupts
  204:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Disables IRQ interrupts by setting the I-bit in the CPSR.
-ARM GAS  /tmp/ccCVDiEs.s 			page 12
+ARM GAS  /tmp/cc4Hqu6O.s 			page 12
 
 
  205:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/cmsis_gcc.h ****            Can only be executed in Privileged modes.
@@ -693,440 +693,475 @@ ARM GAS  /tmp/ccCVDiEs.s 			page 1
  208 0004 FDE7     		b	.L17
  209              		.cfi_endproc
  210              	.LFE235:
- 212              		.section	.text.HAL_TIM_PeriodElapsedCallback,"ax",%progbits
+ 212              		.section	.text.vApplicationIdleHook,"ax",%progbits
  213              		.align	1
- 214              		.global	HAL_TIM_PeriodElapsedCallback
+ 214              		.global	vApplicationIdleHook
  215              		.syntax unified
  216              		.thumb
  217              		.thumb_func
- 219              	HAL_TIM_PeriodElapsedCallback:
- 220              	.LVL16:
- 221              	.LFB239:
+ 219              	vApplicationIdleHook:
+ 220              	.LFB239:
  222:Core/Src/main.c ****   }
  223:Core/Src/main.c **** }
- 224:Core/Src/main.c **** /* USER CODE END 4 */
- 225:Core/Src/main.c **** 
- 226:Core/Src/main.c **** /**
- 227:Core/Src/main.c ****   * @brief  Period elapsed callback in non blocking mode
- 228:Core/Src/main.c ****   * @note   This function is called  when TIM6 interrupt took place, inside
- 229:Core/Src/main.c ****   * HAL_TIM_IRQHandler(). It makes a direct call to HAL_IncTick() to increment
- 230:Core/Src/main.c ****   * a global variable "uwTick" used as application time base.
- 231:Core/Src/main.c ****   * @param  htim : TIM handle
- 232:Core/Src/main.c ****   * @retval None
- 233:Core/Src/main.c ****   */
- 234:Core/Src/main.c **** void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
- 235:Core/Src/main.c **** {
- 222              		.loc 1 235 1 view -0
- 223              		.cfi_startproc
-ARM GAS  /tmp/ccCVDiEs.s 			page 13
+ 224:Core/Src/main.c **** 
+ 225:Core/Src/main.c **** void vApplicationIdleHook (void) 
+ 226:Core/Src/main.c **** {
+ 221              		.loc 1 226 1 view -0
+ 222              		.cfi_startproc
+ 223              		@ args = 0, pretend = 0, frame = 0
+ 224              		@ frame_needed = 0, uses_anonymous_args = 0
+ 225 0000 08B5     		push	{r3, lr}
+ 226              	.LCFI3:
+ 227              		.cfi_def_cfa_offset 8
+ 228              		.cfi_offset 3, -8
+ 229              		.cfi_offset 14, -4
+ 227:Core/Src/main.c ****   // właczenie Low power mode  w trakcie zadania bezczynności (przy blokującym zadaniu typu vTas
+ 228:Core/Src/main.c ****   HAL_PWR_EnterSLEEPMode(PWR_MAINREGULATOR_ON, PWR_SLEEPENTRY_WFI); 
+ 230              		.loc 1 228 3 view .LVU29
+ARM GAS  /tmp/cc4Hqu6O.s 			page 13
 
 
- 224              		@ args = 0, pretend = 0, frame = 0
- 225              		@ frame_needed = 0, uses_anonymous_args = 0
- 226              		.loc 1 235 1 is_stmt 0 view .LVU29
- 227 0000 08B5     		push	{r3, lr}
- 228              	.LCFI3:
- 229              		.cfi_def_cfa_offset 8
- 230              		.cfi_offset 3, -8
- 231              		.cfi_offset 14, -4
- 236:Core/Src/main.c ****   /* USER CODE BEGIN Callback 0 */
- 237:Core/Src/main.c **** 
- 238:Core/Src/main.c ****   /* USER CODE END Callback 0 */
- 239:Core/Src/main.c ****   if (htim->Instance == TIM6)
- 232              		.loc 1 239 3 is_stmt 1 view .LVU30
- 233              		.loc 1 239 11 is_stmt 0 view .LVU31
- 234 0002 0268     		ldr	r2, [r0]
- 235              		.loc 1 239 6 view .LVU32
- 236 0004 034B     		ldr	r3, .L22
- 237 0006 9A42     		cmp	r2, r3
- 238 0008 00D0     		beq	.L21
- 239              	.LVL17:
- 240              	.L18:
- 240:Core/Src/main.c ****   {
- 241:Core/Src/main.c ****     HAL_IncTick();
- 242:Core/Src/main.c ****   }
- 243:Core/Src/main.c ****   /* USER CODE BEGIN Callback 1 */
- 244:Core/Src/main.c **** 
- 245:Core/Src/main.c ****   /* USER CODE END Callback 1 */
- 246:Core/Src/main.c **** }
- 241              		.loc 1 246 1 view .LVU33
- 242 000a 08BD     		pop	{r3, pc}
- 243              	.LVL18:
- 244              	.L21:
- 241:Core/Src/main.c ****   }
- 245              		.loc 1 241 5 is_stmt 1 view .LVU34
- 246 000c FFF7FEFF 		bl	HAL_IncTick
- 247              	.LVL19:
- 248              		.loc 1 246 1 is_stmt 0 view .LVU35
- 249 0010 FBE7     		b	.L18
- 250              	.L23:
- 251 0012 00BF     		.align	2
- 252              	.L22:
- 253 0014 00100040 		.word	1073745920
- 254              		.cfi_endproc
- 255              	.LFE239:
- 257              		.section	.text.Error_Handler,"ax",%progbits
- 258              		.align	1
- 259              		.global	Error_Handler
- 260              		.syntax unified
- 261              		.thumb
- 262              		.thumb_func
- 264              	Error_Handler:
- 265              	.LFB240:
- 247:Core/Src/main.c **** 
- 248:Core/Src/main.c **** /**
- 249:Core/Src/main.c ****   * @brief  This function is executed in case of error occurrence.
- 250:Core/Src/main.c ****   * @retval None
- 251:Core/Src/main.c ****   */
-ARM GAS  /tmp/ccCVDiEs.s 			page 14
+ 231 0002 0121     		movs	r1, #1
+ 232 0004 0020     		movs	r0, #0
+ 233 0006 FFF7FEFF 		bl	HAL_PWR_EnterSLEEPMode
+ 234              	.LVL16:
+ 229:Core/Src/main.c **** }
+ 235              		.loc 1 229 1 is_stmt 0 view .LVU30
+ 236 000a 08BD     		pop	{r3, pc}
+ 237              		.cfi_endproc
+ 238              	.LFE239:
+ 240              		.section	.text.HAL_TIM_PeriodElapsedCallback,"ax",%progbits
+ 241              		.align	1
+ 242              		.global	HAL_TIM_PeriodElapsedCallback
+ 243              		.syntax unified
+ 244              		.thumb
+ 245              		.thumb_func
+ 247              	HAL_TIM_PeriodElapsedCallback:
+ 248              	.LVL17:
+ 249              	.LFB240:
+ 230:Core/Src/main.c **** /* USER CODE END 4 */
+ 231:Core/Src/main.c **** 
+ 232:Core/Src/main.c **** /**
+ 233:Core/Src/main.c ****   * @brief  Period elapsed callback in non blocking mode
+ 234:Core/Src/main.c ****   * @note   This function is called  when TIM6 interrupt took place, inside
+ 235:Core/Src/main.c ****   * HAL_TIM_IRQHandler(). It makes a direct call to HAL_IncTick() to increment
+ 236:Core/Src/main.c ****   * a global variable "uwTick" used as application time base.
+ 237:Core/Src/main.c ****   * @param  htim : TIM handle
+ 238:Core/Src/main.c ****   * @retval None
+ 239:Core/Src/main.c ****   */
+ 240:Core/Src/main.c **** void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+ 241:Core/Src/main.c **** {
+ 250              		.loc 1 241 1 is_stmt 1 view -0
+ 251              		.cfi_startproc
+ 252              		@ args = 0, pretend = 0, frame = 0
+ 253              		@ frame_needed = 0, uses_anonymous_args = 0
+ 254              		.loc 1 241 1 is_stmt 0 view .LVU32
+ 255 0000 08B5     		push	{r3, lr}
+ 256              	.LCFI4:
+ 257              		.cfi_def_cfa_offset 8
+ 258              		.cfi_offset 3, -8
+ 259              		.cfi_offset 14, -4
+ 242:Core/Src/main.c ****   /* USER CODE BEGIN Callback 0 */
+ 243:Core/Src/main.c **** 
+ 244:Core/Src/main.c ****   /* USER CODE END Callback 0 */
+ 245:Core/Src/main.c ****   if (htim->Instance == TIM6)
+ 260              		.loc 1 245 3 is_stmt 1 view .LVU33
+ 261              		.loc 1 245 11 is_stmt 0 view .LVU34
+ 262 0002 0268     		ldr	r2, [r0]
+ 263              		.loc 1 245 6 view .LVU35
+ 264 0004 034B     		ldr	r3, .L24
+ 265 0006 9A42     		cmp	r2, r3
+ 266 0008 00D0     		beq	.L23
+ 267              	.LVL18:
+ 268              	.L20:
+ 246:Core/Src/main.c ****   {
+ 247:Core/Src/main.c ****     HAL_IncTick();
+ 248:Core/Src/main.c ****   }
+ 249:Core/Src/main.c ****   /* USER CODE BEGIN Callback 1 */
+ARM GAS  /tmp/cc4Hqu6O.s 			page 14
 
 
- 252:Core/Src/main.c **** void Error_Handler(void)
- 253:Core/Src/main.c **** {
- 266              		.loc 1 253 1 is_stmt 1 view -0
- 267              		.cfi_startproc
- 268              		@ Volatile: function does not return.
- 269              		@ args = 0, pretend = 0, frame = 0
- 270              		@ frame_needed = 0, uses_anonymous_args = 0
- 271              		@ link register save eliminated.
- 254:Core/Src/main.c ****   /* USER CODE BEGIN Error_Handler_Debug */
- 255:Core/Src/main.c ****   /* User can add his own implementation to report the HAL error return state */
- 256:Core/Src/main.c ****   __disable_irq();
- 272              		.loc 1 256 3 view .LVU37
- 273              	.LBB14:
- 274              	.LBI14:
+ 250:Core/Src/main.c **** 
+ 251:Core/Src/main.c ****   /* USER CODE END Callback 1 */
+ 252:Core/Src/main.c **** }
+ 269              		.loc 1 252 1 view .LVU36
+ 270 000a 08BD     		pop	{r3, pc}
+ 271              	.LVL19:
+ 272              	.L23:
+ 247:Core/Src/main.c ****   }
+ 273              		.loc 1 247 5 is_stmt 1 view .LVU37
+ 274 000c FFF7FEFF 		bl	HAL_IncTick
+ 275              	.LVL20:
+ 276              		.loc 1 252 1 is_stmt 0 view .LVU38
+ 277 0010 FBE7     		b	.L20
+ 278              	.L25:
+ 279 0012 00BF     		.align	2
+ 280              	.L24:
+ 281 0014 00100040 		.word	1073745920
+ 282              		.cfi_endproc
+ 283              	.LFE240:
+ 285              		.section	.text.Error_Handler,"ax",%progbits
+ 286              		.align	1
+ 287              		.global	Error_Handler
+ 288              		.syntax unified
+ 289              		.thumb
+ 290              		.thumb_func
+ 292              	Error_Handler:
+ 293              	.LFB241:
+ 253:Core/Src/main.c **** 
+ 254:Core/Src/main.c **** /**
+ 255:Core/Src/main.c ****   * @brief  This function is executed in case of error occurrence.
+ 256:Core/Src/main.c ****   * @retval None
+ 257:Core/Src/main.c ****   */
+ 258:Core/Src/main.c **** void Error_Handler(void)
+ 259:Core/Src/main.c **** {
+ 294              		.loc 1 259 1 is_stmt 1 view -0
+ 295              		.cfi_startproc
+ 296              		@ Volatile: function does not return.
+ 297              		@ args = 0, pretend = 0, frame = 0
+ 298              		@ frame_needed = 0, uses_anonymous_args = 0
+ 299              		@ link register save eliminated.
+ 260:Core/Src/main.c ****   /* USER CODE BEGIN Error_Handler_Debug */
+ 261:Core/Src/main.c ****   /* User can add his own implementation to report the HAL error return state */
+ 262:Core/Src/main.c ****   __disable_irq();
+ 300              		.loc 1 262 3 view .LVU40
+ 301              	.LBB14:
+ 302              	.LBI14:
  207:/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/cmsis_gcc.h **** {
- 275              		.loc 2 207 27 view .LVU38
- 276              	.LBB15:
- 277              		.loc 2 209 3 view .LVU39
- 278              		.syntax unified
- 279              	@ 209 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/cmsis_gcc.h
- 280 0000 72B6     		cpsid i
- 281              	@ 0 "" 2
- 282              		.thumb
- 283              		.syntax unified
- 284              	.L25:
- 285              	.LBE15:
- 286              	.LBE14:
- 257:Core/Src/main.c ****   while (1)
- 287              		.loc 1 257 3 view .LVU40
- 258:Core/Src/main.c ****   {
- 259:Core/Src/main.c ****   }
- 288              		.loc 1 259 3 view .LVU41
- 257:Core/Src/main.c ****   while (1)
- 289              		.loc 1 257 9 view .LVU42
- 290 0002 FEE7     		b	.L25
- 291              		.cfi_endproc
- 292              	.LFE240:
- 294              		.section	.text.SystemClock_Config,"ax",%progbits
- 295              		.align	1
- 296              		.global	SystemClock_Config
- 297              		.syntax unified
- 298              		.thumb
- 299              		.thumb_func
- 301              	SystemClock_Config:
- 302              	.LFB234:
+ 303              		.loc 2 207 27 view .LVU41
+ 304              	.LBB15:
+ 305              		.loc 2 209 3 view .LVU42
+ 306              		.syntax unified
+ 307              	@ 209 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/cmsis_gcc.h
+ 308 0000 72B6     		cpsid i
+ 309              	@ 0 "" 2
+ 310              		.thumb
+ 311              		.syntax unified
+ 312              	.L27:
+ARM GAS  /tmp/cc4Hqu6O.s 			page 15
+
+
+ 313              	.LBE15:
+ 314              	.LBE14:
+ 263:Core/Src/main.c ****   while (1)
+ 315              		.loc 1 263 3 view .LVU43
+ 264:Core/Src/main.c ****   {
+ 265:Core/Src/main.c ****   }
+ 316              		.loc 1 265 3 view .LVU44
+ 263:Core/Src/main.c ****   while (1)
+ 317              		.loc 1 263 9 view .LVU45
+ 318 0002 FEE7     		b	.L27
+ 319              		.cfi_endproc
+ 320              	.LFE241:
+ 322              		.section	.text.SystemClock_Config,"ax",%progbits
+ 323              		.align	1
+ 324              		.global	SystemClock_Config
+ 325              		.syntax unified
+ 326              		.thumb
+ 327              		.thumb_func
+ 329              	SystemClock_Config:
+ 330              	.LFB234:
  141:Core/Src/main.c ****   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
- 303              		.loc 1 141 1 view -0
- 304              		.cfi_startproc
- 305              		@ args = 0, pretend = 0, frame = 88
- 306              		@ frame_needed = 0, uses_anonymous_args = 0
- 307 0000 00B5     		push	{lr}
- 308              	.LCFI4:
- 309              		.cfi_def_cfa_offset 4
- 310              		.cfi_offset 14, -4
- 311 0002 97B0     		sub	sp, sp, #92
- 312              	.LCFI5:
- 313              		.cfi_def_cfa_offset 96
-ARM GAS  /tmp/ccCVDiEs.s 			page 15
-
-
+ 331              		.loc 1 141 1 view -0
+ 332              		.cfi_startproc
+ 333              		@ args = 0, pretend = 0, frame = 88
+ 334              		@ frame_needed = 0, uses_anonymous_args = 0
+ 335 0000 00B5     		push	{lr}
+ 336              	.LCFI5:
+ 337              		.cfi_def_cfa_offset 4
+ 338              		.cfi_offset 14, -4
+ 339 0002 97B0     		sub	sp, sp, #92
+ 340              	.LCFI6:
+ 341              		.cfi_def_cfa_offset 96
  142:Core/Src/main.c ****   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
- 314              		.loc 1 142 3 view .LVU44
+ 342              		.loc 1 142 3 view .LVU47
  142:Core/Src/main.c ****   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
- 315              		.loc 1 142 22 is_stmt 0 view .LVU45
- 316 0004 4422     		movs	r2, #68
- 317 0006 0021     		movs	r1, #0
- 318 0008 05A8     		add	r0, sp, #20
- 319 000a FFF7FEFF 		bl	memset
- 320              	.LVL20:
+ 343              		.loc 1 142 22 is_stmt 0 view .LVU48
+ 344 0004 4422     		movs	r2, #68
+ 345 0006 0021     		movs	r1, #0
+ 346 0008 05A8     		add	r0, sp, #20
+ 347 000a FFF7FEFF 		bl	memset
+ 348              	.LVL21:
  143:Core/Src/main.c **** 
- 321              		.loc 1 143 3 is_stmt 1 view .LVU46
+ 349              		.loc 1 143 3 is_stmt 1 view .LVU49
  143:Core/Src/main.c **** 
- 322              		.loc 1 143 22 is_stmt 0 view .LVU47
- 323 000e 0023     		movs	r3, #0
- 324 0010 0093     		str	r3, [sp]
- 325 0012 0193     		str	r3, [sp, #4]
- 326 0014 0293     		str	r3, [sp, #8]
- 327 0016 0393     		str	r3, [sp, #12]
- 328 0018 0493     		str	r3, [sp, #16]
+ 350              		.loc 1 143 22 is_stmt 0 view .LVU50
+ 351 000e 0023     		movs	r3, #0
+ 352 0010 0093     		str	r3, [sp]
+ 353 0012 0193     		str	r3, [sp, #4]
+ 354 0014 0293     		str	r3, [sp, #8]
+ 355 0016 0393     		str	r3, [sp, #12]
+ 356 0018 0493     		str	r3, [sp, #16]
  147:Core/Src/main.c ****   {
- 329              		.loc 1 147 3 is_stmt 1 view .LVU48
+ 357              		.loc 1 147 3 is_stmt 1 view .LVU51
  147:Core/Src/main.c ****   {
- 330              		.loc 1 147 7 is_stmt 0 view .LVU49
- 331 001a 4FF40070 		mov	r0, #512
- 332 001e FFF7FEFF 		bl	HAL_PWREx_ControlVoltageScaling
- 333              	.LVL21:
+ 358              		.loc 1 147 7 is_stmt 0 view .LVU52
+ 359 001a 4FF40070 		mov	r0, #512
+ 360 001e FFF7FEFF 		bl	HAL_PWREx_ControlVoltageScaling
+ARM GAS  /tmp/cc4Hqu6O.s 			page 16
+
+
+ 361              	.LVL22:
  147:Core/Src/main.c ****   {
- 334              		.loc 1 147 6 discriminator 1 view .LVU50
- 335 0022 10BB     		cbnz	r0, .L31
+ 362              		.loc 1 147 6 discriminator 1 view .LVU53
+ 363 0022 10BB     		cbnz	r0, .L33
  155:Core/Src/main.c ****   RCC_OscInitStruct.MSIState = RCC_MSI_ON;
- 336              		.loc 1 155 3 is_stmt 1 view .LVU51
+ 364              		.loc 1 155 3 is_stmt 1 view .LVU54
  155:Core/Src/main.c ****   RCC_OscInitStruct.MSIState = RCC_MSI_ON;
- 337              		.loc 1 155 36 is_stmt 0 view .LVU52
- 338 0024 1021     		movs	r1, #16
- 339 0026 0591     		str	r1, [sp, #20]
+ 365              		.loc 1 155 36 is_stmt 0 view .LVU55
+ 366 0024 1021     		movs	r1, #16
+ 367 0026 0591     		str	r1, [sp, #20]
  156:Core/Src/main.c ****   RCC_OscInitStruct.MSICalibrationValue = 0;
- 340              		.loc 1 156 3 is_stmt 1 view .LVU53
+ 368              		.loc 1 156 3 is_stmt 1 view .LVU56
  156:Core/Src/main.c ****   RCC_OscInitStruct.MSICalibrationValue = 0;
- 341              		.loc 1 156 30 is_stmt 0 view .LVU54
- 342 0028 0122     		movs	r2, #1
- 343 002a 0B92     		str	r2, [sp, #44]
+ 369              		.loc 1 156 30 is_stmt 0 view .LVU57
+ 370 0028 0122     		movs	r2, #1
+ 371 002a 0B92     		str	r2, [sp, #44]
  157:Core/Src/main.c ****   RCC_OscInitStruct.MSIClockRange = RCC_MSIRANGE_6;
- 344              		.loc 1 157 3 is_stmt 1 view .LVU55
+ 372              		.loc 1 157 3 is_stmt 1 view .LVU58
  157:Core/Src/main.c ****   RCC_OscInitStruct.MSIClockRange = RCC_MSIRANGE_6;
- 345              		.loc 1 157 41 is_stmt 0 view .LVU56
- 346 002c 0C90     		str	r0, [sp, #48]
+ 373              		.loc 1 157 41 is_stmt 0 view .LVU59
+ 374 002c 0C90     		str	r0, [sp, #48]
  158:Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
- 347              		.loc 1 158 3 is_stmt 1 view .LVU57
+ 375              		.loc 1 158 3 is_stmt 1 view .LVU60
  158:Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
- 348              		.loc 1 158 35 is_stmt 0 view .LVU58
- 349 002e 6023     		movs	r3, #96
- 350 0030 0D93     		str	r3, [sp, #52]
+ 376              		.loc 1 158 35 is_stmt 0 view .LVU61
+ 377 002e 6023     		movs	r3, #96
+ 378 0030 0D93     		str	r3, [sp, #52]
  159:Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_MSI;
- 351              		.loc 1 159 3 is_stmt 1 view .LVU59
+ 379              		.loc 1 159 3 is_stmt 1 view .LVU62
  159:Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_MSI;
- 352              		.loc 1 159 34 is_stmt 0 view .LVU60
- 353 0032 0223     		movs	r3, #2
-ARM GAS  /tmp/ccCVDiEs.s 			page 16
-
-
- 354 0034 0F93     		str	r3, [sp, #60]
+ 380              		.loc 1 159 34 is_stmt 0 view .LVU63
+ 381 0032 0223     		movs	r3, #2
+ 382 0034 0F93     		str	r3, [sp, #60]
  160:Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLM = 1;
- 355              		.loc 1 160 3 is_stmt 1 view .LVU61
+ 383              		.loc 1 160 3 is_stmt 1 view .LVU64
  160:Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLM = 1;
- 356              		.loc 1 160 35 is_stmt 0 view .LVU62
- 357 0036 1092     		str	r2, [sp, #64]
+ 384              		.loc 1 160 35 is_stmt 0 view .LVU65
+ 385 0036 1092     		str	r2, [sp, #64]
  161:Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLN = 16;
- 358              		.loc 1 161 3 is_stmt 1 view .LVU63
+ 386              		.loc 1 161 3 is_stmt 1 view .LVU66
  161:Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLN = 16;
- 359              		.loc 1 161 30 is_stmt 0 view .LVU64
- 360 0038 1192     		str	r2, [sp, #68]
+ 387              		.loc 1 161 30 is_stmt 0 view .LVU67
+ 388 0038 1192     		str	r2, [sp, #68]
  162:Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV7;
- 361              		.loc 1 162 3 is_stmt 1 view .LVU65
+ 389              		.loc 1 162 3 is_stmt 1 view .LVU68
  162:Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV7;
- 362              		.loc 1 162 30 is_stmt 0 view .LVU66
- 363 003a 1291     		str	r1, [sp, #72]
+ 390              		.loc 1 162 30 is_stmt 0 view .LVU69
+ 391 003a 1291     		str	r1, [sp, #72]
  163:Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLQ = RCC_PLLQ_DIV2;
- 364              		.loc 1 163 3 is_stmt 1 view .LVU67
+ 392              		.loc 1 163 3 is_stmt 1 view .LVU70
  163:Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLQ = RCC_PLLQ_DIV2;
- 365              		.loc 1 163 30 is_stmt 0 view .LVU68
- 366 003c 0722     		movs	r2, #7
- 367 003e 1392     		str	r2, [sp, #76]
+ 393              		.loc 1 163 30 is_stmt 0 view .LVU71
+ 394 003c 0722     		movs	r2, #7
+ 395 003e 1392     		str	r2, [sp, #76]
  164:Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLR = RCC_PLLR_DIV2;
- 368              		.loc 1 164 3 is_stmt 1 view .LVU69
+ 396              		.loc 1 164 3 is_stmt 1 view .LVU72
  164:Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLR = RCC_PLLR_DIV2;
- 369              		.loc 1 164 30 is_stmt 0 view .LVU70
- 370 0040 1493     		str	r3, [sp, #80]
- 165:Core/Src/main.c ****   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
- 371              		.loc 1 165 3 is_stmt 1 view .LVU71
- 165:Core/Src/main.c ****   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
- 372              		.loc 1 165 30 is_stmt 0 view .LVU72
- 373 0042 1593     		str	r3, [sp, #84]
- 166:Core/Src/main.c ****   {
- 374              		.loc 1 166 3 is_stmt 1 view .LVU73
- 166:Core/Src/main.c ****   {
- 375              		.loc 1 166 7 is_stmt 0 view .LVU74
- 376 0044 05A8     		add	r0, sp, #20
- 377 0046 FFF7FEFF 		bl	HAL_RCC_OscConfig
- 378              	.LVL22:
- 166:Core/Src/main.c ****   {
- 379              		.loc 1 166 6 discriminator 1 view .LVU75
- 380 004a 80B9     		cbnz	r0, .L32
- 173:Core/Src/main.c ****                               |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
- 381              		.loc 1 173 3 is_stmt 1 view .LVU76
- 173:Core/Src/main.c ****                               |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
- 382              		.loc 1 173 31 is_stmt 0 view .LVU77
- 383 004c 0F23     		movs	r3, #15
- 384 004e 0093     		str	r3, [sp]
- 175:Core/Src/main.c ****   RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV8;
- 385              		.loc 1 175 3 is_stmt 1 view .LVU78
- 175:Core/Src/main.c ****   RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV8;
- 386              		.loc 1 175 34 is_stmt 0 view .LVU79
- 387 0050 0323     		movs	r3, #3
- 388 0052 0193     		str	r3, [sp, #4]
- 176:Core/Src/main.c ****   RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV1;
- 389              		.loc 1 176 3 is_stmt 1 view .LVU80
- 176:Core/Src/main.c ****   RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV1;
-ARM GAS  /tmp/ccCVDiEs.s 			page 17
+ARM GAS  /tmp/cc4Hqu6O.s 			page 17
 
 
- 390              		.loc 1 176 35 is_stmt 0 view .LVU81
- 391 0054 A023     		movs	r3, #160
- 392 0056 0293     		str	r3, [sp, #8]
+ 397              		.loc 1 164 30 is_stmt 0 view .LVU73
+ 398 0040 1493     		str	r3, [sp, #80]
+ 165:Core/Src/main.c ****   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
+ 399              		.loc 1 165 3 is_stmt 1 view .LVU74
+ 165:Core/Src/main.c ****   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
+ 400              		.loc 1 165 30 is_stmt 0 view .LVU75
+ 401 0042 1593     		str	r3, [sp, #84]
+ 166:Core/Src/main.c ****   {
+ 402              		.loc 1 166 3 is_stmt 1 view .LVU76
+ 166:Core/Src/main.c ****   {
+ 403              		.loc 1 166 7 is_stmt 0 view .LVU77
+ 404 0044 05A8     		add	r0, sp, #20
+ 405 0046 FFF7FEFF 		bl	HAL_RCC_OscConfig
+ 406              	.LVL23:
+ 166:Core/Src/main.c ****   {
+ 407              		.loc 1 166 6 discriminator 1 view .LVU78
+ 408 004a 80B9     		cbnz	r0, .L34
+ 173:Core/Src/main.c ****                               |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
+ 409              		.loc 1 173 3 is_stmt 1 view .LVU79
+ 173:Core/Src/main.c ****                               |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
+ 410              		.loc 1 173 31 is_stmt 0 view .LVU80
+ 411 004c 0F23     		movs	r3, #15
+ 412 004e 0093     		str	r3, [sp]
+ 175:Core/Src/main.c ****   RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV8;
+ 413              		.loc 1 175 3 is_stmt 1 view .LVU81
+ 175:Core/Src/main.c ****   RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV8;
+ 414              		.loc 1 175 34 is_stmt 0 view .LVU82
+ 415 0050 0323     		movs	r3, #3
+ 416 0052 0193     		str	r3, [sp, #4]
+ 176:Core/Src/main.c ****   RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV1;
+ 417              		.loc 1 176 3 is_stmt 1 view .LVU83
+ 176:Core/Src/main.c ****   RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV1;
+ 418              		.loc 1 176 35 is_stmt 0 view .LVU84
+ 419 0054 A023     		movs	r3, #160
+ 420 0056 0293     		str	r3, [sp, #8]
  177:Core/Src/main.c ****   RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
- 393              		.loc 1 177 3 is_stmt 1 view .LVU82
+ 421              		.loc 1 177 3 is_stmt 1 view .LVU85
  177:Core/Src/main.c ****   RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
- 394              		.loc 1 177 36 is_stmt 0 view .LVU83
- 395 0058 0146     		mov	r1, r0
- 396 005a 0390     		str	r0, [sp, #12]
+ 422              		.loc 1 177 36 is_stmt 0 view .LVU86
+ 423 0058 0146     		mov	r1, r0
+ 424 005a 0390     		str	r0, [sp, #12]
  178:Core/Src/main.c **** 
- 397              		.loc 1 178 3 is_stmt 1 view .LVU84
+ 425              		.loc 1 178 3 is_stmt 1 view .LVU87
  178:Core/Src/main.c **** 
- 398              		.loc 1 178 36 is_stmt 0 view .LVU85
- 399 005c 0490     		str	r0, [sp, #16]
+ 426              		.loc 1 178 36 is_stmt 0 view .LVU88
+ 427 005c 0490     		str	r0, [sp, #16]
  180:Core/Src/main.c ****   {
- 400              		.loc 1 180 3 is_stmt 1 view .LVU86
+ 428              		.loc 1 180 3 is_stmt 1 view .LVU89
  180:Core/Src/main.c ****   {
- 401              		.loc 1 180 7 is_stmt 0 view .LVU87
- 402 005e 6846     		mov	r0, sp
- 403 0060 FFF7FEFF 		bl	HAL_RCC_ClockConfig
- 404              	.LVL23:
+ 429              		.loc 1 180 7 is_stmt 0 view .LVU90
+ 430 005e 6846     		mov	r0, sp
+ 431 0060 FFF7FEFF 		bl	HAL_RCC_ClockConfig
+ 432              	.LVL24:
  180:Core/Src/main.c ****   {
- 405              		.loc 1 180 6 discriminator 1 view .LVU88
- 406 0064 28B9     		cbnz	r0, .L33
+ 433              		.loc 1 180 6 discriminator 1 view .LVU91
+ 434 0064 28B9     		cbnz	r0, .L35
  184:Core/Src/main.c **** 
- 407              		.loc 1 184 1 view .LVU89
- 408 0066 17B0     		add	sp, sp, #92
- 409              	.LCFI6:
- 410              		.cfi_remember_state
- 411              		.cfi_def_cfa_offset 4
- 412              		@ sp needed
- 413 0068 00BD     		pop	{pc}
- 414              	.L31:
- 415              	.LCFI7:
- 416              		.cfi_restore_state
+ARM GAS  /tmp/cc4Hqu6O.s 			page 18
+
+
+ 435              		.loc 1 184 1 view .LVU92
+ 436 0066 17B0     		add	sp, sp, #92
+ 437              	.LCFI7:
+ 438              		.cfi_remember_state
+ 439              		.cfi_def_cfa_offset 4
+ 440              		@ sp needed
+ 441 0068 00BD     		pop	{pc}
+ 442              	.L33:
+ 443              	.LCFI8:
+ 444              		.cfi_restore_state
  149:Core/Src/main.c ****   }
- 417              		.loc 1 149 5 is_stmt 1 view .LVU90
- 418 006a FFF7FEFF 		bl	Error_Handler
- 419              	.LVL24:
- 420              	.L32:
+ 445              		.loc 1 149 5 is_stmt 1 view .LVU93
+ 446 006a FFF7FEFF 		bl	Error_Handler
+ 447              	.LVL25:
+ 448              	.L34:
  168:Core/Src/main.c ****   }
- 421              		.loc 1 168 5 view .LVU91
- 422 006e FFF7FEFF 		bl	Error_Handler
- 423              	.LVL25:
- 424              	.L33:
+ 449              		.loc 1 168 5 view .LVU94
+ 450 006e FFF7FEFF 		bl	Error_Handler
+ 451              	.LVL26:
+ 452              	.L35:
  182:Core/Src/main.c ****   }
- 425              		.loc 1 182 5 view .LVU92
- 426 0072 FFF7FEFF 		bl	Error_Handler
- 427              	.LVL26:
- 428              		.cfi_endproc
- 429              	.LFE234:
- 431              		.section	.rodata.main.str1.4,"aMS",%progbits,1
- 432              		.align	2
- 433              	.LC3:
- 434 0000 4C45445F 		.ascii	"LED_green_task\000"
- 434      67726565 
- 434      6E5F7461 
-ARM GAS  /tmp/ccCVDiEs.s 			page 18
-
-
- 434      736B00
- 435 000f 00       		.align	2
- 436              	.LC4:
- 437 0010 4C45445F 		.ascii	"LED_red_task\000"
- 437      7265645F 
- 437      7461736B 
- 437      00
- 438 001d 000000   		.align	2
- 439              	.LC5:
- 440 0020 4C45445F 		.ascii	"LED_orange_task\000"
- 440      6F72616E 
- 440      67655F74 
- 440      61736B00 
- 441              		.section	.text.main,"ax",%progbits
- 442              		.align	1
- 443              		.global	main
- 444              		.syntax unified
- 445              		.thumb
- 446              		.thumb_func
- 448              	main:
- 449              	.LFB233:
+ 453              		.loc 1 182 5 view .LVU95
+ 454 0072 FFF7FEFF 		bl	Error_Handler
+ 455              	.LVL27:
+ 456              		.cfi_endproc
+ 457              	.LFE234:
+ 459              		.section	.rodata.main.str1.4,"aMS",%progbits,1
+ 460              		.align	2
+ 461              	.LC3:
+ 462 0000 4C45445F 		.ascii	"LED_green_task\000"
+ 462      67726565 
+ 462      6E5F7461 
+ 462      736B00
+ 463 000f 00       		.align	2
+ 464              	.LC4:
+ 465 0010 4C45445F 		.ascii	"LED_red_task\000"
+ 465      7265645F 
+ 465      7461736B 
+ 465      00
+ 466 001d 000000   		.align	2
+ 467              	.LC5:
+ 468 0020 4C45445F 		.ascii	"LED_orange_task\000"
+ 468      6F72616E 
+ 468      67655F74 
+ 468      61736B00 
+ 469              		.section	.text.main,"ax",%progbits
+ 470              		.align	1
+ 471              		.global	main
+ 472              		.syntax unified
+ 473              		.thumb
+ 474              		.thumb_func
+ 476              	main:
+ 477              	.LFB233:
   74:Core/Src/main.c **** 
- 450              		.loc 1 74 1 view -0
- 451              		.cfi_startproc
- 452              		@ args = 0, pretend = 0, frame = 16
- 453              		@ frame_needed = 0, uses_anonymous_args = 0
- 454 0000 00B5     		push	{lr}
- 455              	.LCFI8:
- 456              		.cfi_def_cfa_offset 4
- 457              		.cfi_offset 14, -4
- 458 0002 87B0     		sub	sp, sp, #28
- 459              	.LCFI9:
- 460              		.cfi_def_cfa_offset 32
+ 478              		.loc 1 74 1 view -0
+ 479              		.cfi_startproc
+ 480              		@ args = 0, pretend = 0, frame = 16
+ARM GAS  /tmp/cc4Hqu6O.s 			page 19
+
+
+ 481              		@ frame_needed = 0, uses_anonymous_args = 0
+ 482 0000 00B5     		push	{lr}
+ 483              	.LCFI9:
+ 484              		.cfi_def_cfa_offset 4
+ 485              		.cfi_offset 14, -4
+ 486 0002 87B0     		sub	sp, sp, #28
+ 487              	.LCFI10:
+ 488              		.cfi_def_cfa_offset 32
   77:Core/Src/main.c ****   TaskHandle_t task2_handle;
- 461              		.loc 1 77 3 view .LVU94
+ 489              		.loc 1 77 3 view .LVU97
   78:Core/Src/main.c ****   TaskHandle_t task3_handle;
- 462              		.loc 1 78 3 view .LVU95
+ 490              		.loc 1 78 3 view .LVU98
   79:Core/Src/main.c ****   BaseType_t status;
- 463              		.loc 1 79 3 view .LVU96
+ 491              		.loc 1 79 3 view .LVU99
   80:Core/Src/main.c ****   /* USER CODE END 1 */
- 464              		.loc 1 80 3 view .LVU97
+ 492              		.loc 1 80 3 view .LVU100
   86:Core/Src/main.c **** 
- 465              		.loc 1 86 3 view .LVU98
- 466 0004 FFF7FEFF 		bl	HAL_Init
- 467              	.LVL27:
+ 493              		.loc 1 86 3 view .LVU101
+ 494 0004 FFF7FEFF 		bl	HAL_Init
+ 495              	.LVL28:
   93:Core/Src/main.c **** 
- 468              		.loc 1 93 3 view .LVU99
- 469 0008 FFF7FEFF 		bl	SystemClock_Config
- 470              	.LVL28:
+ 496              		.loc 1 93 3 view .LVU102
+ 497 0008 FFF7FEFF 		bl	SystemClock_Config
+ 498              	.LVL29:
  100:Core/Src/main.c ****   MX_USART2_UART_Init();
- 471              		.loc 1 100 3 view .LVU100
- 472 000c FFF7FEFF 		bl	MX_GPIO_Init
- 473              	.LVL29:
+ 499              		.loc 1 100 3 view .LVU103
+ 500 000c FFF7FEFF 		bl	MX_GPIO_Init
+ 501              	.LVL30:
  101:Core/Src/main.c ****   /* USER CODE BEGIN 2 */
- 474              		.loc 1 101 3 view .LVU101
- 475 0010 FFF7FEFF 		bl	MX_USART2_UART_Init
- 476              	.LVL30:
-ARM GAS  /tmp/ccCVDiEs.s 			page 19
-
-
+ 502              		.loc 1 101 3 view .LVU104
+ 503 0010 FFF7FEFF 		bl	MX_USART2_UART_Init
+ 504              	.LVL31:
  103:Core/Src/main.c **** 
- 477              		.loc 1 103 2 view .LVU102
- 478 0014 2848     		ldr	r0, .L43
- 479 0016 FFF7FEFF 		bl	SEGGER_UART_init
- 480              	.LVL31:
+ 505              		.loc 1 103 2 view .LVU105
+ 506 0014 2848     		ldr	r0, .L45
+ 507 0016 FFF7FEFF 		bl	SEGGER_UART_init
+ 508              	.LVL32:
  106:Core/Src/main.c **** 
- 481              		.loc 1 106 3 view .LVU103
+ 509              		.loc 1 106 3 view .LVU106
  106:Core/Src/main.c **** 
- 482              		.loc 1 106 6 is_stmt 0 view .LVU104
- 483 001a 284A     		ldr	r2, .L43+4
- 484 001c 1368     		ldr	r3, [r2]
+ 510              		.loc 1 106 6 is_stmt 0 view .LVU107
+ 511 001a 284A     		ldr	r2, .L45+4
+ 512 001c 1368     		ldr	r3, [r2]
  106:Core/Src/main.c **** 
- 485              		.loc 1 106 13 view .LVU105
- 486 001e 43F00103 		orr	r3, r3, #1
- 487 0022 1360     		str	r3, [r2]
+ 513              		.loc 1 106 13 view .LVU108
+ 514 001e 43F00103 		orr	r3, r3, #1
+ 515 0022 1360     		str	r3, [r2]
  109:Core/Src/main.c ****   SEGGER_SYSVIEW_Start(); 
- 488              		.loc 1 109 3 is_stmt 1 view .LVU106
- 489 0024 FFF7FEFF 		bl	SEGGER_SYSVIEW_Conf
- 490              	.LVL32:
+ 516              		.loc 1 109 3 is_stmt 1 view .LVU109
+ 517 0024 FFF7FEFF 		bl	SEGGER_SYSVIEW_Conf
+ 518              	.LVL33:
  110:Core/Src/main.c **** 
- 491              		.loc 1 110 3 view .LVU107
- 492 0028 FFF7FEFF 		bl	SEGGER_SYSVIEW_Start
- 493              	.LVL33:
+ 519              		.loc 1 110 3 view .LVU110
+ 520 0028 FFF7FEFF 		bl	SEGGER_SYSVIEW_Start
+ 521              	.LVL34:
  113:Core/Src/main.c ****   configASSERT(status == pdPASS);
- 494              		.loc 1 113 3 view .LVU108
+ 522              		.loc 1 113 3 view .LVU111
+ARM GAS  /tmp/cc4Hqu6O.s 			page 20
+
+
  113:Core/Src/main.c ****   configASSERT(status == pdPASS);
- 495              		.loc 1 113 12 is_stmt 0 view .LVU109
- 496 002c 05AB     		add	r3, sp, #20
- 497 002e 0193     		str	r3, [sp, #4]
- 498 0030 0223     		movs	r3, #2
- 499 0032 0093     		str	r3, [sp]
- 500 0034 0023     		movs	r3, #0
- 501 0036 4FF40072 		mov	r2, #512
- 502 003a 2149     		ldr	r1, .L43+8
- 503 003c 2148     		ldr	r0, .L43+12
- 504 003e FFF7FEFF 		bl	xTaskCreate
- 505              	.LVL34:
+ 523              		.loc 1 113 12 is_stmt 0 view .LVU112
+ 524 002c 05AB     		add	r3, sp, #20
+ 525 002e 0193     		str	r3, [sp, #4]
+ 526 0030 0223     		movs	r3, #2
+ 527 0032 0093     		str	r3, [sp]
+ 528 0034 0023     		movs	r3, #0
+ 529 0036 4FF40072 		mov	r2, #512
+ 530 003a 2149     		ldr	r1, .L45+8
+ 531 003c 2148     		ldr	r0, .L45+12
+ 532 003e FFF7FEFF 		bl	xTaskCreate
+ 533              	.LVL35:
  114:Core/Src/main.c **** 
- 506              		.loc 1 114 3 is_stmt 1 view .LVU110
- 507 0042 0128     		cmp	r0, #1
- 508 0044 08D0     		beq	.L35
+ 534              		.loc 1 114 3 is_stmt 1 view .LVU113
+ 535 0042 0128     		cmp	r0, #1
+ 536 0044 08D0     		beq	.L37
  114:Core/Src/main.c **** 
- 509              		.loc 1 114 3 discriminator 1 view .LVU111
- 510              	.LBB16:
- 511              	.LBI16:
- 512              		.file 3 "common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h"
+ 537              		.loc 1 114 3 discriminator 1 view .LVU114
+ 538              	.LBB16:
+ 539              	.LBI16:
+ 540              		.file 3 "common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h"
    1:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** /*
    2:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****  * FreeRTOS Kernel V11.1.0
    3:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****  * Copyright (C) 2021 Amazon.com, Inc. or its affiliates. All Rights Reserved.
@@ -1138,9 +1173,6 @@ ARM GAS  /tmp/ccCVDiEs.s 			page 1
    9:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****  * the Software without restriction, including without limitation the rights to
   10:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****  * use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
   11:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****  * the Software, and to permit persons to whom the Software is furnished to do so,
-ARM GAS  /tmp/ccCVDiEs.s 			page 20
-
-
   12:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****  * subject to the following conditions:
   13:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****  *
   14:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****  * The above copyright notice and this permission notice shall be included in all
@@ -1166,6 +1198,9 @@ ARM GAS  /tmp/ccCVDiEs.s 			page 1
   34:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** #ifdef __cplusplus
   35:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****     extern "C" {
   36:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** #endif
+ARM GAS  /tmp/cc4Hqu6O.s 			page 21
+
+
   37:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** /* *INDENT-ON* */
   38:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** 
   39:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** /*-----------------------------------------------------------
@@ -1198,9 +1233,6 @@ ARM GAS  /tmp/ccCVDiEs.s 			page 1
   66:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****     typedef uint32_t     TickType_t;
   67:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****     #define portMAX_DELAY              ( TickType_t ) 0xffffffffUL
   68:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** 
-ARM GAS  /tmp/ccCVDiEs.s 			page 21
-
-
   69:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** /* 32-bit tick type on a 32-bit architecture, so reads of the tick count do
   70:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****  * not need to be guarded with a critical section. */
   71:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****     #define portTICK_TYPE_IS_ATOMIC    1
@@ -1226,6 +1258,9 @@ ARM GAS  /tmp/ccCVDiEs.s 			page 1
   91:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****         portNVIC_INT_CTRL_REG = portNVIC_PENDSVSET_BIT; \
   92:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****                                                         \
   93:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****         /* Barriers are normally not required but do ensure the code is completely \
+ARM GAS  /tmp/cc4Hqu6O.s 			page 22
+
+
   94:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****          * within the specified behaviour for the architecture. */ \
   95:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****         __asm volatile ( "dsb" ::: "memory" );                     \
   96:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****         __asm volatile ( "isb" );                                  \
@@ -1258,9 +1293,6 @@ ARM GAS  /tmp/ccCVDiEs.s 			page 1
  123:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** #define portENABLE_INTERRUPTS()                   vPortSetBASEPRI( 0 )
  124:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** #define portENTER_CRITICAL()                      vPortEnterCritical()
  125:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** #define portEXIT_CRITICAL()                       vPortExitCritical()
-ARM GAS  /tmp/ccCVDiEs.s 			page 22
-
-
  126:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** 
  127:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** /*-----------------------------------------------------------*/
  128:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** 
@@ -1286,6 +1318,9 @@ ARM GAS  /tmp/ccCVDiEs.s 			page 1
  148:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** #if configUSE_PORT_OPTIMISED_TASK_SELECTION == 1
  149:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** 
  150:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** /* Generic helper function. */
+ARM GAS  /tmp/cc4Hqu6O.s 			page 23
+
+
  151:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****     __attribute__( ( always_inline ) ) static inline uint8_t ucPortCountLeadingZeros( uint32_t ulBi
  152:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****     {
  153:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****         uint8_t ucReturn;
@@ -1318,9 +1353,6 @@ ARM GAS  /tmp/ccCVDiEs.s 			page 1
  180:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** #endif
  181:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** 
  182:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** /* portNOP() is not required by this port. */
-ARM GAS  /tmp/ccCVDiEs.s 			page 23
-
-
  183:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** #define portNOP()
  184:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** 
  185:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** #define portINLINE              __inline
@@ -1346,228 +1378,235 @@ ARM GAS  /tmp/ccCVDiEs.s 			page 1
  205:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****         xReturn = pdTRUE;
  206:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****     }
  207:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** 
+ARM GAS  /tmp/cc4Hqu6O.s 			page 24
+
+
  208:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****     return xReturn;
  209:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** }
  210:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** 
  211:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** /*-----------------------------------------------------------*/
  212:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** 
  213:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** portFORCE_INLINE static void vPortRaiseBASEPRI( void )
- 513              		.loc 3 213 30 view .LVU112
- 514              	.LBB17:
+ 541              		.loc 3 213 30 view .LVU115
+ 542              	.LBB17:
  214:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** {
  215:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****     uint32_t ulNewBASEPRI;
- 515              		.loc 3 215 5 view .LVU113
+ 543              		.loc 3 215 5 view .LVU116
  216:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** 
  217:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h ****     __asm volatile
- 516              		.loc 3 217 5 view .LVU114
- 517              		.syntax unified
- 518              	@ 217 "common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h" 1
- 519 0046 4FF05003 		   mov r3, #80                                              
- 520 004a 83F31188 	   msr basepri, r3                                         
- 521 004e BFF36F8F 	   isb                                                     
- 522 0052 BFF34F8F 	   dsb                                                     
- 523              	
- 524              	@ 0 "" 2
- 525              		.thumb
- 526              		.syntax unified
- 527              	.L36:
- 528              	.LBE17:
- 529              	.LBE16:
+ 544              		.loc 3 217 5 view .LVU117
+ 545              		.syntax unified
+ 546              	@ 217 "common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 547 0046 4FF05003 		   mov r3, #80                                              
+ 548 004a 83F31188 	   msr basepri, r3                                         
+ 549 004e BFF36F8F 	   isb                                                     
+ 550 0052 BFF34F8F 	   dsb                                                     
+ 551              	
+ 552              	@ 0 "" 2
+ 553              		.thumb
+ 554              		.syntax unified
+ 555              	.L38:
+ 556              	.LBE17:
+ 557              	.LBE16:
  114:Core/Src/main.c **** 
- 530              		.loc 1 114 3 view .LVU115
- 531 0056 FEE7     		b	.L36
- 532              	.L35:
+ 558              		.loc 1 114 3 view .LVU118
+ 559 0056 FEE7     		b	.L38
+ 560              	.L37:
  114:Core/Src/main.c **** 
-ARM GAS  /tmp/ccCVDiEs.s 			page 24
+ 561              		.loc 1 114 33 view .LVU119
+ 116:Core/Src/main.c ****   configASSERT(status == pdPASS);
+ 562              		.loc 1 116 3 view .LVU120
+ 116:Core/Src/main.c ****   configASSERT(status == pdPASS);
+ 563              		.loc 1 116 12 is_stmt 0 view .LVU121
+ 564 0058 04AB     		add	r3, sp, #16
+ 565 005a 0193     		str	r3, [sp, #4]
+ 566 005c 0223     		movs	r3, #2
+ 567 005e 0093     		str	r3, [sp]
+ 568 0060 0023     		movs	r3, #0
+ 569 0062 4FF40072 		mov	r2, #512
+ 570 0066 1849     		ldr	r1, .L45+16
+ 571 0068 1848     		ldr	r0, .L45+20
+ 572              	.LVL36:
+ 116:Core/Src/main.c ****   configASSERT(status == pdPASS);
+ 573              		.loc 1 116 12 view .LVU122
+ 574 006a FFF7FEFF 		bl	xTaskCreate
+ 575              	.LVL37:
+ 117:Core/Src/main.c **** 
+ 576              		.loc 1 117 3 is_stmt 1 view .LVU123
+ 577 006e 0128     		cmp	r0, #1
+ 578 0070 08D0     		beq	.L39
+ 117:Core/Src/main.c **** 
+ 579              		.loc 1 117 3 discriminator 1 view .LVU124
+ 580              	.LBB18:
+ARM GAS  /tmp/cc4Hqu6O.s 			page 25
 
 
- 533              		.loc 1 114 33 view .LVU116
- 116:Core/Src/main.c ****   configASSERT(status == pdPASS);
- 534              		.loc 1 116 3 view .LVU117
- 116:Core/Src/main.c ****   configASSERT(status == pdPASS);
- 535              		.loc 1 116 12 is_stmt 0 view .LVU118
- 536 0058 04AB     		add	r3, sp, #16
- 537 005a 0193     		str	r3, [sp, #4]
- 538 005c 0223     		movs	r3, #2
- 539 005e 0093     		str	r3, [sp]
- 540 0060 0023     		movs	r3, #0
- 541 0062 4FF40072 		mov	r2, #512
- 542 0066 1849     		ldr	r1, .L43+16
- 543 0068 1848     		ldr	r0, .L43+20
- 544              	.LVL35:
- 116:Core/Src/main.c ****   configASSERT(status == pdPASS);
- 545              		.loc 1 116 12 view .LVU119
- 546 006a FFF7FEFF 		bl	xTaskCreate
- 547              	.LVL36:
- 117:Core/Src/main.c **** 
- 548              		.loc 1 117 3 is_stmt 1 view .LVU120
- 549 006e 0128     		cmp	r0, #1
- 550 0070 08D0     		beq	.L37
- 117:Core/Src/main.c **** 
- 551              		.loc 1 117 3 discriminator 1 view .LVU121
- 552              	.LBB18:
- 553              	.LBI18:
+ 581              	.LBI18:
  213:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** {
- 554              		.loc 3 213 30 view .LVU122
- 555              	.LBB19:
+ 582              		.loc 3 213 30 view .LVU125
+ 583              	.LBB19:
  215:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** 
- 556              		.loc 3 215 5 view .LVU123
- 557              		.loc 3 217 5 view .LVU124
- 558              		.syntax unified
- 559              	@ 217 "common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h" 1
- 560 0072 4FF05003 		   mov r3, #80                                              
- 561 0076 83F31188 	   msr basepri, r3                                         
- 562 007a BFF36F8F 	   isb                                                     
- 563 007e BFF34F8F 	   dsb                                                     
- 564              	
- 565              	@ 0 "" 2
- 566              		.thumb
- 567              		.syntax unified
- 568              	.L38:
- 569              	.LBE19:
- 570              	.LBE18:
+ 584              		.loc 3 215 5 view .LVU126
+ 585              		.loc 3 217 5 view .LVU127
+ 586              		.syntax unified
+ 587              	@ 217 "common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 588 0072 4FF05003 		   mov r3, #80                                              
+ 589 0076 83F31188 	   msr basepri, r3                                         
+ 590 007a BFF36F8F 	   isb                                                     
+ 591 007e BFF34F8F 	   dsb                                                     
+ 592              	
+ 593              	@ 0 "" 2
+ 594              		.thumb
+ 595              		.syntax unified
+ 596              	.L40:
+ 597              	.LBE19:
+ 598              	.LBE18:
  117:Core/Src/main.c **** 
- 571              		.loc 1 117 3 view .LVU125
- 572 0082 FEE7     		b	.L38
- 573              	.L37:
+ 599              		.loc 1 117 3 view .LVU128
+ 600 0082 FEE7     		b	.L40
+ 601              	.L39:
  117:Core/Src/main.c **** 
- 574              		.loc 1 117 33 view .LVU126
+ 602              		.loc 1 117 33 view .LVU129
  119:Core/Src/main.c ****   configASSERT(status == pdPASS);
- 575              		.loc 1 119 3 view .LVU127
+ 603              		.loc 1 119 3 view .LVU130
  119:Core/Src/main.c ****   configASSERT(status == pdPASS);
- 576              		.loc 1 119 12 is_stmt 0 view .LVU128
- 577 0084 03AB     		add	r3, sp, #12
- 578 0086 0193     		str	r3, [sp, #4]
-ARM GAS  /tmp/ccCVDiEs.s 			page 25
-
-
- 579 0088 0223     		movs	r3, #2
- 580 008a 0093     		str	r3, [sp]
- 581 008c 0023     		movs	r3, #0
- 582 008e 4FF40072 		mov	r2, #512
- 583 0092 0F49     		ldr	r1, .L43+24
- 584 0094 0F48     		ldr	r0, .L43+28
- 585              	.LVL37:
+ 604              		.loc 1 119 12 is_stmt 0 view .LVU131
+ 605 0084 03AB     		add	r3, sp, #12
+ 606 0086 0193     		str	r3, [sp, #4]
+ 607 0088 0223     		movs	r3, #2
+ 608 008a 0093     		str	r3, [sp]
+ 609 008c 0023     		movs	r3, #0
+ 610 008e 4FF40072 		mov	r2, #512
+ 611 0092 0F49     		ldr	r1, .L45+24
+ 612 0094 0F48     		ldr	r0, .L45+28
+ 613              	.LVL38:
  119:Core/Src/main.c ****   configASSERT(status == pdPASS);
- 586              		.loc 1 119 12 view .LVU129
- 587 0096 FFF7FEFF 		bl	xTaskCreate
- 588              	.LVL38:
+ 614              		.loc 1 119 12 view .LVU132
+ 615 0096 FFF7FEFF 		bl	xTaskCreate
+ 616              	.LVL39:
  120:Core/Src/main.c **** 
- 589              		.loc 1 120 3 is_stmt 1 view .LVU130
- 590 009a 0128     		cmp	r0, #1
- 591 009c 08D0     		beq	.L39
+ 617              		.loc 1 120 3 is_stmt 1 view .LVU133
+ 618 009a 0128     		cmp	r0, #1
+ 619 009c 08D0     		beq	.L41
  120:Core/Src/main.c **** 
- 592              		.loc 1 120 3 discriminator 1 view .LVU131
- 593              	.LBB20:
- 594              	.LBI20:
+ 620              		.loc 1 120 3 discriminator 1 view .LVU134
+ 621              	.LBB20:
+ 622              	.LBI20:
  213:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** {
- 595              		.loc 3 213 30 view .LVU132
- 596              	.LBB21:
+ 623              		.loc 3 213 30 view .LVU135
+ 624              	.LBB21:
  215:common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h **** 
- 597              		.loc 3 215 5 view .LVU133
- 598              		.loc 3 217 5 view .LVU134
- 599              		.syntax unified
- 600              	@ 217 "common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h" 1
- 601 009e 4FF05003 		   mov r3, #80                                              
- 602 00a2 83F31188 	   msr basepri, r3                                         
- 603 00a6 BFF36F8F 	   isb                                                     
- 604 00aa BFF34F8F 	   dsb                                                     
- 605              	
- 606              	@ 0 "" 2
- 607              		.thumb
- 608              		.syntax unified
- 609              	.L40:
- 610              	.LBE21:
- 611              	.LBE20:
+ 625              		.loc 3 215 5 view .LVU136
+ 626              		.loc 3 217 5 view .LVU137
+ARM GAS  /tmp/cc4Hqu6O.s 			page 26
+
+
+ 627              		.syntax unified
+ 628              	@ 217 "common/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 629 009e 4FF05003 		   mov r3, #80                                              
+ 630 00a2 83F31188 	   msr basepri, r3                                         
+ 631 00a6 BFF36F8F 	   isb                                                     
+ 632 00aa BFF34F8F 	   dsb                                                     
+ 633              	
+ 634              	@ 0 "" 2
+ 635              		.thumb
+ 636              		.syntax unified
+ 637              	.L42:
+ 638              	.LBE21:
+ 639              	.LBE20:
  120:Core/Src/main.c **** 
- 612              		.loc 1 120 3 view .LVU135
- 613 00ae FEE7     		b	.L40
- 614              	.L39:
+ 640              		.loc 1 120 3 view .LVU138
+ 641 00ae FEE7     		b	.L42
+ 642              	.L41:
  120:Core/Src/main.c **** 
- 615              		.loc 1 120 33 view .LVU136
+ 643              		.loc 1 120 33 view .LVU139
  122:Core/Src/main.c ****   /* USER CODE END 2 */
- 616              		.loc 1 122 3 view .LVU137
- 617 00b0 FFF7FEFF 		bl	vTaskStartScheduler
- 618              	.LVL39:
- 619              	.L41:
+ 644              		.loc 1 122 3 view .LVU140
+ 645 00b0 FFF7FEFF 		bl	vTaskStartScheduler
+ 646              	.LVL40:
+ 647              	.L43:
  127:Core/Src/main.c ****   {
- 620              		.loc 1 127 3 view .LVU138
+ 648              		.loc 1 127 3 view .LVU141
  132:Core/Src/main.c ****   /* USER CODE END 3 */
- 621              		.loc 1 132 3 view .LVU139
+ 649              		.loc 1 132 3 view .LVU142
  127:Core/Src/main.c ****   {
- 622              		.loc 1 127 9 view .LVU140
- 623 00b4 FEE7     		b	.L41
- 624              	.L44:
-ARM GAS  /tmp/ccCVDiEs.s 			page 26
+ 650              		.loc 1 127 9 view .LVU143
+ 651 00b4 FEE7     		b	.L43
+ 652              	.L46:
+ 653 00b6 00BF     		.align	2
+ 654              	.L45:
+ 655 00b8 90D00300 		.word	250000
+ 656 00bc 001000E0 		.word	-536866816
+ 657 00c0 00000000 		.word	.LC3
+ 658 00c4 00000000 		.word	led_green_handler
+ 659 00c8 10000000 		.word	.LC4
+ 660 00cc 00000000 		.word	led_red_handler
+ 661 00d0 20000000 		.word	.LC5
+ 662 00d4 00000000 		.word	led_orange_handler
+ 663              		.cfi_endproc
+ 664              	.LFE233:
+ 666              		.text
+ 667              	.Letext0:
+ 668              		.file 4 "/usr/arm-none-eabi/include/machine/_default_types.h"
+ 669              		.file 5 "/usr/arm-none-eabi/include/sys/_stdint.h"
+ 670              		.file 6 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4
+ 671              		.file 7 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Device/ST/STM32L
+ 672              		.file 8 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/I
+ 673              		.file 9 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/I
+ 674              		.file 10 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/
+ 675              		.file 11 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/
+ 676              		.file 12 "common/ThirdParty/FreeRTOS/include/projdefs.h"
+ 677              		.file 13 "common/ThirdParty/FreeRTOS/include/task.h"
+ 678              		.file 14 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/
+ARM GAS  /tmp/cc4Hqu6O.s 			page 27
 
 
- 625 00b6 00BF     		.align	2
- 626              	.L43:
- 627 00b8 90D00300 		.word	250000
- 628 00bc 001000E0 		.word	-536866816
- 629 00c0 00000000 		.word	.LC3
- 630 00c4 00000000 		.word	led_green_handler
- 631 00c8 10000000 		.word	.LC4
- 632 00cc 00000000 		.word	led_red_handler
- 633 00d0 20000000 		.word	.LC5
- 634 00d4 00000000 		.word	led_orange_handler
- 635              		.cfi_endproc
- 636              	.LFE233:
- 638              		.text
- 639              	.Letext0:
- 640              		.file 4 "/usr/arm-none-eabi/include/machine/_default_types.h"
- 641              		.file 5 "/usr/arm-none-eabi/include/sys/_stdint.h"
- 642              		.file 6 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include/core_cm4
- 643              		.file 7 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Device/ST/STM32L
- 644              		.file 8 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/I
- 645              		.file 9 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/I
- 646              		.file 10 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/
- 647              		.file 11 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/
- 648              		.file 12 "common/ThirdParty/FreeRTOS/include/projdefs.h"
- 649              		.file 13 "common/ThirdParty/FreeRTOS/include/task.h"
- 650              		.file 14 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/
- 651              		.file 15 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/
- 652              		.file 16 "common/ThirdParty/Segger/SEGGER/SEGGER_SYSVIEW.h"
- 653              		.file 17 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/
- 654              		.file 18 "Core/Inc/usart.h"
- 655              		.file 19 "Core/Inc/gpio.h"
- 656              		.file 20 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/
- 657              		.file 21 "<built-in>"
-ARM GAS  /tmp/ccCVDiEs.s 			page 27
+ 679              		.file 15 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/
+ 680              		.file 16 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/
+ 681              		.file 17 "common/ThirdParty/Segger/SEGGER/SEGGER_SYSVIEW.h"
+ 682              		.file 18 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/
+ 683              		.file 19 "Core/Inc/usart.h"
+ 684              		.file 20 "Core/Inc/gpio.h"
+ 685              		.file 21 "/home/dominik/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/STM32L4xx_HAL_Driver/
+ 686              		.file 22 "<built-in>"
+ARM GAS  /tmp/cc4Hqu6O.s 			page 28
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 main.c
-     /tmp/ccCVDiEs.s:21     .rodata.led_orange_handler.str1.4:00000000 $d
-     /tmp/ccCVDiEs.s:25     .text.led_orange_handler:00000000 $t
-     /tmp/ccCVDiEs.s:30     .text.led_orange_handler:00000000 led_orange_handler
-     /tmp/ccCVDiEs.s:65     .text.led_orange_handler:00000020 $d
-     /tmp/ccCVDiEs.s:70     .rodata.led_red_handler.str1.4:00000000 $d
-     /tmp/ccCVDiEs.s:74     .text.led_red_handler:00000000 $t
-     /tmp/ccCVDiEs.s:79     .text.led_red_handler:00000000 led_red_handler
-     /tmp/ccCVDiEs.s:114    .text.led_red_handler:00000020 $d
-     /tmp/ccCVDiEs.s:119    .rodata.led_green_handler.str1.4:00000000 $d
-     /tmp/ccCVDiEs.s:123    .text.led_green_handler:00000000 $t
-     /tmp/ccCVDiEs.s:128    .text.led_green_handler:00000000 led_green_handler
-     /tmp/ccCVDiEs.s:163    .text.led_green_handler:00000020 $d
-     /tmp/ccCVDiEs.s:168    .text.vApplicationStackOverflowHook:00000000 $t
-     /tmp/ccCVDiEs.s:174    .text.vApplicationStackOverflowHook:00000000 vApplicationStackOverflowHook
-     /tmp/ccCVDiEs.s:213    .text.HAL_TIM_PeriodElapsedCallback:00000000 $t
-     /tmp/ccCVDiEs.s:219    .text.HAL_TIM_PeriodElapsedCallback:00000000 HAL_TIM_PeriodElapsedCallback
-     /tmp/ccCVDiEs.s:253    .text.HAL_TIM_PeriodElapsedCallback:00000014 $d
-     /tmp/ccCVDiEs.s:258    .text.Error_Handler:00000000 $t
-     /tmp/ccCVDiEs.s:264    .text.Error_Handler:00000000 Error_Handler
-     /tmp/ccCVDiEs.s:295    .text.SystemClock_Config:00000000 $t
-     /tmp/ccCVDiEs.s:301    .text.SystemClock_Config:00000000 SystemClock_Config
-     /tmp/ccCVDiEs.s:432    .rodata.main.str1.4:00000000 $d
-     /tmp/ccCVDiEs.s:442    .text.main:00000000 $t
-     /tmp/ccCVDiEs.s:448    .text.main:00000000 main
-     /tmp/ccCVDiEs.s:627    .text.main:000000b8 $d
+     /tmp/cc4Hqu6O.s:21     .rodata.led_orange_handler.str1.4:00000000 $d
+     /tmp/cc4Hqu6O.s:25     .text.led_orange_handler:00000000 $t
+     /tmp/cc4Hqu6O.s:30     .text.led_orange_handler:00000000 led_orange_handler
+     /tmp/cc4Hqu6O.s:65     .text.led_orange_handler:00000020 $d
+     /tmp/cc4Hqu6O.s:70     .rodata.led_red_handler.str1.4:00000000 $d
+     /tmp/cc4Hqu6O.s:74     .text.led_red_handler:00000000 $t
+     /tmp/cc4Hqu6O.s:79     .text.led_red_handler:00000000 led_red_handler
+     /tmp/cc4Hqu6O.s:114    .text.led_red_handler:00000020 $d
+     /tmp/cc4Hqu6O.s:119    .rodata.led_green_handler.str1.4:00000000 $d
+     /tmp/cc4Hqu6O.s:123    .text.led_green_handler:00000000 $t
+     /tmp/cc4Hqu6O.s:128    .text.led_green_handler:00000000 led_green_handler
+     /tmp/cc4Hqu6O.s:163    .text.led_green_handler:00000020 $d
+     /tmp/cc4Hqu6O.s:168    .text.vApplicationStackOverflowHook:00000000 $t
+     /tmp/cc4Hqu6O.s:174    .text.vApplicationStackOverflowHook:00000000 vApplicationStackOverflowHook
+     /tmp/cc4Hqu6O.s:213    .text.vApplicationIdleHook:00000000 $t
+     /tmp/cc4Hqu6O.s:219    .text.vApplicationIdleHook:00000000 vApplicationIdleHook
+     /tmp/cc4Hqu6O.s:241    .text.HAL_TIM_PeriodElapsedCallback:00000000 $t
+     /tmp/cc4Hqu6O.s:247    .text.HAL_TIM_PeriodElapsedCallback:00000000 HAL_TIM_PeriodElapsedCallback
+     /tmp/cc4Hqu6O.s:281    .text.HAL_TIM_PeriodElapsedCallback:00000014 $d
+     /tmp/cc4Hqu6O.s:286    .text.Error_Handler:00000000 $t
+     /tmp/cc4Hqu6O.s:292    .text.Error_Handler:00000000 Error_Handler
+     /tmp/cc4Hqu6O.s:323    .text.SystemClock_Config:00000000 $t
+     /tmp/cc4Hqu6O.s:329    .text.SystemClock_Config:00000000 SystemClock_Config
+     /tmp/cc4Hqu6O.s:460    .rodata.main.str1.4:00000000 $d
+     /tmp/cc4Hqu6O.s:470    .text.main:00000000 $t
+     /tmp/cc4Hqu6O.s:476    .text.main:00000000 main
+     /tmp/cc4Hqu6O.s:655    .text.main:000000b8 $d
 
 UNDEFINED SYMBOLS
 SEGGER_SYSVIEW_PrintfTarget
 HAL_GPIO_TogglePin
 vTaskDelay
+HAL_PWR_EnterSLEEPMode
 HAL_IncTick
 memset
 HAL_PWREx_ControlVoltageScaling

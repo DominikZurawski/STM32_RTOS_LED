@@ -218,8 +218,14 @@ static void led_red_handler(void* parameters)
   {
     SEGGER_SYSVIEW_PrintfTarget("Toggling red LED");
     HAL_GPIO_TogglePin(GPIOA, LED_RED_PIN);
-    vTaskDelay(pdMS_TO_TICKS(400)); 
+    vTaskDelay(pdMS_TO_TICKS(400)); // To jest blokujące zadanie
   }
+}
+
+void vApplicationIdleHook (void) 
+{
+  // właczenie Low power mode  w trakcie zadania bezczynności (przy blokującym zadaniu typu vTaskDelay) 
+  HAL_PWR_EnterSLEEPMode(PWR_MAINREGULATOR_ON, PWR_SLEEPENTRY_WFI); 
 }
 /* USER CODE END 4 */
 
